@@ -133,6 +133,27 @@ for (const lesson of classes) {
   }
 }
 
+/* ---------- topics: every topic page has one reasoning check ---------- */
+
+require(path.join(root, "assets", "topics.js"));
+const topics = global.window.WHYLINE_TOPICS;
+if (!topics) fail("topics.js did not define window.WHYLINE_TOPICS");
+else {
+  const topicIds = ["docker", "kubernetes", "git", "http", "testing"];
+  for (const id of topicIds) {
+    const topic = topics[id];
+    if (!topic) {
+      fail(`topic ${id} missing`);
+      continue;
+    }
+    if (!topic.check) fail(`topic ${id}: no reasoning check — the page would be read-only`);
+    else auditCheck(`topic ${id}`, topic.check);
+    if (typeof topic.tryIt !== "string" || !topic.tryIt.trim()) {
+      fail(`topic ${id}: needs a hands-on task, like the class pages`);
+    }
+  }
+}
+
 /* ---------- catalog: the tier a language claims matches what it has ---------- */
 
 const appSource = fs.readFileSync(path.join(root, "assets", "app.js"), "utf8");

@@ -30,6 +30,15 @@
     return box;
   }
 
+  /* The two-minute task that ends the reading on a class page and a topic
+     page, so the heading and caption are written once. */
+  function tryItSection(text) {
+    var section = node("section", "stack");
+    section.appendChild(node("h2", "section-title", "Try it"));
+    section.appendChild(calloutBox("info", "Two minutes with your hands", text));
+    return section;
+  }
+
   /* Orientation line. Pages write it once in HTML; a page whose state can
      contradict it rewrites only the sentence, keeping the bold label. */
   function setIntent(text) {
@@ -543,26 +552,10 @@
       group.appendChild(pre);
     }
 
-    function optionRow(labelText, value, correct, unsure) {
-      var label = node("label", "option");
-      var input = document.createElement("input");
-      input.type = "radio";
-      input.name = "answer";
-      input.value = value;
-      if (correct) input.setAttribute("data-correct", "true");
-      if (unsure) input.setAttribute("data-unsure", "true");
-      label.appendChild(input);
-      var mark = node("span", "option-mark");
-      mark.setAttribute("aria-hidden", "true");
-      label.appendChild(mark);
-      label.appendChild(node("span", "option-text", labelText));
-      group.appendChild(label);
-    }
-
     check.options.forEach(function (option, index) {
-      optionRow(option.label, String(index), option.correct === true, false);
+      optionRow(group, "answer", option.label, String(index), { correct: option.correct === true });
     });
-    if (check.unsure) optionRow(check.unsure.label, "unsure", false, true);
+    if (check.unsure) optionRow(group, "answer", check.unsure.label, "unsure", { unsure: true });
     form.appendChild(group);
 
     var hintNodes = [];
@@ -664,27 +657,7 @@
     feedback.appendChild(nextStage);
     host.appendChild(feedback);
 
-    function clearMarks() {
-      Array.prototype.forEach.call(form.querySelectorAll(".option"), function (label) {
-        label.classList.remove("is-correct", "is-wrong");
-        var old = label.querySelector(".option-verdict");
-        if (old) old.remove();
-      });
-    }
-
-    function markOptions(chosen, correct) {
-      clearMarks();
-      Array.prototype.forEach.call(form.querySelectorAll('input[name="answer"]'), function (input) {
-        var label = input.closest(".option");
-        if (!label) return;
-        var isCorrect = input.getAttribute("data-correct") === "true";
-        if (input === chosen) label.classList.add(correct ? "is-correct" : "is-wrong");
-        else if (isCorrect) label.classList.add("is-correct");
-        if (input === chosen || isCorrect) {
-          label.appendChild(node("span", "option-verdict", isCorrect ? "✓ Correct" : "✕ Your answer"));
-        }
-      });
-    }
+    var marks = markSheet(form, "answer");
 
     if (hintBtn) {
       hintBtn.addEventListener("click", function () {
@@ -709,7 +682,7 @@
 
     retry.addEventListener("click", function () {
       form.reset();
-      clearMarks();
+      marks.clear();
       feedback.hidden = true;
       body.textContent = "";
       attemptNote.hidden = true;
@@ -743,8 +716,8 @@
       var blocks = unsure ? (check.unsure.blocks || []) : (option.blocks || []);
       var explanation = answerExplanation(check, option);
 
-      if (unsure) clearMarks();
-      else markOptions(chosen, correct);
+      if (unsure) marks.clear();
+      else marks.mark(chosen, correct);
 
       heading.textContent = unsure
         ? "No problem — “not sure” is a useful answer"
@@ -2027,6 +2000,54 @@
     return block;
   }
 
+  /* One radio row, shared by the class check, the practice drill and the topic
+     check: hidden radio, drawn mark, option text. `flags` become data
+     attributes so a submit handler can find the correct and unsure answers. */
+  function optionRow(group, name, text, value, flags) {
+    flags = flags || {};
+    var label = node("label", "option");
+    var input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    if (flags.correct) input.setAttribute("data-correct", "true");
+    if (flags.unsure) input.setAttribute("data-unsure", "true");
+    var mark = node("span", "option-mark");
+    mark.setAttribute("aria-hidden", "true");
+    label.appendChild(input);
+    label.appendChild(mark);
+    label.appendChild(node("span", "option-text", text));
+    group.appendChild(label);
+  }
+
+  /* Practice and the topic check mark the chosen answer, show the right one
+     when the choice was wrong, and clear the marks when the learner retries.
+     A class check saves its answer instead of offering a retry, so it does not
+     use this. */
+  function markSheet(form, name) {
+    function clear() {
+      Array.prototype.forEach.call(form.querySelectorAll(".option"), function (label) {
+        label.classList.remove("is-correct", "is-wrong");
+        var old = label.querySelector(".option-verdict");
+        if (old) old.remove();
+      });
+    }
+    function mark(chosen, correct) {
+      clear();
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="' + name + '"]'), function (input) {
+        var label = input.closest(".option");
+        if (!label) return;
+        var isCorrect = input.getAttribute("data-correct") === "true";
+        if (input === chosen) label.classList.add(correct ? "is-correct" : "is-wrong");
+        else if (isCorrect) label.classList.add("is-correct");
+        if (input === chosen || isCorrect) {
+          label.appendChild(node("span", "option-verdict", isCorrect ? "✓ Correct" : "✕ Your answer"));
+        }
+      });
+    }
+    return { clear: clear, mark: mark };
+  }
+
   /* The same check is used on the class page and in placement, so resolving the
      language-specific variant happens once, here. `shared` says the wording is
      not this language's; `neutral` says the shown variant makes no language
@@ -2061,7 +2082,6 @@
   }
 
   function renderCheck(lesson, lang) {
-    var base = lesson.check;
     var resolved = resolveCheck(lesson, lang);
     var check = resolved.check;
     var code = resolved.code;
@@ -2088,17 +2108,7 @@
     }
     var name = "reason-" + lesson.id;
     check.options.forEach(function (option, index) {
-      var label = node("label", "option");
-      var input = document.createElement("input");
-      input.type = "radio";
-      input.name = name;
-      input.value = String(index);
-      var mark = node("span", "option-mark");
-      mark.setAttribute("aria-hidden", "true");
-      label.appendChild(input);
-      label.appendChild(mark);
-      label.appendChild(node("span", "option-text", option.label));
-      group.appendChild(label);
+      optionRow(group, name, option.label, String(index));
     });
     form.appendChild(group);
 
@@ -2663,10 +2673,7 @@
       trap.appendChild(calloutBox("warning", lesson.trap.claim, lesson.trap.explain));
       main.appendChild(trap);
 
-      var trySection = node("section", "stack");
-      trySection.appendChild(node("h2", "section-title", "Try it"));
-      trySection.appendChild(calloutBox("info", "Two minutes with your hands", lesson.tryIt));
-      main.appendChild(trySection);
+      main.appendChild(tryItSection(lesson.tryIt));
 
       main.appendChild(renderCheck(lesson, lang));
 
@@ -2755,6 +2762,100 @@
       });
     }
 
+    /* One short reasoning check per topic, with the same shape as a class
+       check: the chosen answer's reason, then the misconception blocks. Topic
+       answers are not saved — they do not count toward the six classes. */
+    function renderTopicCheck(topic, parent) {
+      var check = topic.check;
+      if (!check) return;
+
+      var section = node("section", "stack");
+      section.appendChild(node("h2", "section-title", "Quick check"));
+      section.appendChild(node("p", "muted",
+        "One question about the idea above. A wrong answer gets the thinking behind it — nothing is scored or saved."));
+
+      var form = node("form", "card card--pad-lg stack");
+      form.setAttribute("novalidate", "");
+      var group = node("fieldset", "option-group");
+      group.appendChild(node("legend", null, check.q));
+
+      check.options.forEach(function (option, index) {
+        optionRow(group, "topic-answer", option.label, String(index), { correct: option.correct === true });
+      });
+      if (check.unsure) optionRow(group, "topic-answer", check.unsure.label, "unsure", { unsure: true });
+      form.appendChild(group);
+
+      var actions = node("div", "spread");
+      var submit = node("button", "btn btn-primary", "Check answer");
+      submit.type = "submit";
+      actions.appendChild(submit);
+      form.appendChild(actions);
+      section.appendChild(form);
+
+      var feedback = node("section", "feedback stack");
+      feedback.hidden = true;
+      var heading = node("h3", "feedback__heading");
+      heading.setAttribute("tabindex", "-1");
+      feedback.appendChild(heading);
+      var body = node("div", "stack");
+      feedback.appendChild(body);
+      var again = node("button", "btn btn-secondary", "Answer again");
+      again.type = "button";
+      var feedbackActions = node("div", "feedback__actions");
+      feedbackActions.appendChild(again);
+      feedback.appendChild(feedbackActions);
+      section.appendChild(feedback);
+      parent.appendChild(section);
+
+      var marks = markSheet(form, "topic-answer");
+
+      again.addEventListener("click", function () {
+        form.reset();
+        marks.clear();
+        feedback.hidden = true;
+        body.textContent = "";
+        var firstInput = form.querySelector("input");
+        if (firstInput) firstInput.focus();
+        announce("Question reset.");
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var chosen = form.querySelector('input[name="topic-answer"]:checked');
+        if (!chosen) {
+          announce("Choose an answer to continue.");
+          var firstInput = form.querySelector("input");
+          if (firstInput) firstInput.focus();
+          return;
+        }
+
+        var unsure = chosen.getAttribute("data-unsure") === "true";
+        var option = unsure ? null : check.options[Number(chosen.value)];
+        var correct = !!(option && option.correct);
+        var blocks = unsure ? (check.unsure.blocks || []) : (option.blocks || []);
+
+        if (unsure) marks.clear();
+        else marks.mark(chosen, correct);
+
+        heading.textContent = unsure
+          ? "No problem — “not sure” is a useful answer"
+          : correct ? "✓ Correct — and here's why" : "✕ Not quite — here's what that answer tells us";
+        body.textContent = "";
+        if (!unsure) body.appendChild(node("p", null, option.why));
+        blocks.forEach(function (item) {
+          body.appendChild(feedbackBlock(item.title, item.text));
+        });
+        if (!blocks.length) body.appendChild(node("p", null, check.takeaway));
+
+        feedback.hidden = false;
+        feedback.setAttribute("data-tone", unsure ? "info" : correct ? "success" : "danger");
+        heading.focus();
+        feedback.scrollIntoView({ block: "nearest" });
+        announce(unsure ? "Marked not sure. Read the two steps."
+          : correct ? "Correct answer." : "Not quite. Read why this answer fails.");
+      });
+    }
+
     function render(id) {
       var topic = topics[id];
       if (!topic) return;
@@ -2767,7 +2868,7 @@
       head.appendChild(pills);
       head.appendChild(node("h1", "page-title", topic.title));
       head.appendChild(node("p", "page-lead", topic.tagline));
-      head.appendChild(node("p", "page-intent", "What you'll do: read one short introduction. Commands are shown for reading only — this prototype does not run them or install anything."));
+      head.appendChild(node("p", "page-intent", "What you'll do: read one short introduction, try a two-minute task, then answer one short reasoning question. Commands are shown for reading only — this prototype does not run them or install anything."));
       main.appendChild(head);
 
       var what = node("section", "stack");
@@ -2805,6 +2906,10 @@
         steps.appendChild(wrap);
       });
       main.appendChild(steps);
+
+      if (topic.tryIt) main.appendChild(tryItSection(topic.tryIt));
+
+      renderTopicCheck(topic, main);
 
       if (topic.related && topic.related.length) {
         var related = node("section", "stack");
