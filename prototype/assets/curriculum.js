@@ -720,7 +720,8 @@ window.WHYLINE_CURRICULUM = {
       variables: { code: ["let score: number = 10;", "score = 12;", "console.log(score);   // 12"], note: "The type is a promise the compiler checks; let still allows a new value." },
       decisions: { code: ["const score: number = 60;", "", "if (score >= 60) {", "  console.log(\"pass\");", "} else {", "  console.log(\"try again\");", "}"], note: "The type sits on the declaration; braces and parentheses are the same as JavaScript." },
       loops: { code: ["let total: number = 0;", "for (let i = 1; i < 5; i++) {", "  total += i;", "}", "console.log(total);   // 10"], note: "Same loop as JavaScript; the type only exists at build time." },
-      functions: { code: ["function add(a: number, b: number): number {", "  return a + b;", "}", "", "console.log(add(2, 3) + 1);   // 6"], note: "The return type catches a missing return before you run anything." }
+      functions: { code: ["function add(a: number, b: number): number {", "  return a + b;", "}", "", "console.log(add(2, 3) + 1);   // 6"], note: "The return type catches a missing return before you run anything." },
+      collections: { code: ["const scores: number[] = [10, 12, 9];", "", "console.log(scores.length);   // 3", "console.log(scores[2]);       // 9", "console.log(scores[3]);       // undefined — the type does not check the index"], note: "The type says the array holds numbers; it cannot promise index 3 exists." }
     },
     java: {
       start: { code: ["public class Main {", "    public static void main(String[] args) {", "        System.out.println(\"Hello, world\");", "    }", "}"], note: "Every Java program starts from a class with a main method." },
@@ -743,49 +744,56 @@ window.WHYLINE_CURRICULUM = {
       variables: { code: ["int score = 10;", "Console.WriteLine(score);   // 10", "", "score = 12;", "Console.WriteLine(score);   // 12"], note: "var would infer int; the rules are the same." },
       decisions: { code: ["int score = 60;", "", "if (score >= 60) {", "    Console.WriteLine(\"pass\");", "} else {", "    Console.WriteLine(\"try again\");", "}"], note: "Braces are the block, and the test goes in parentheses." },
       loops: { code: ["int total = 0;", "for (int i = 1; i < 5; i++) {", "    total += i;", "}", "Console.WriteLine(total);   // 10"], note: "The test is checked before each pass." },
-      functions: { code: ["static int Add(int a, int b) {", "    return a + b;", "}", "", "Console.WriteLine(Add(2, 3) + 1);   // 6"], note: "The return type is declared before the name." }
+      functions: { code: ["static int Add(int a, int b) {", "    return a + b;", "}", "", "Console.WriteLine(Add(2, 3) + 1);   // 6"], note: "The return type is declared before the name." },
+      collections: { code: ["var scores = new List<int> { 10, 12, 9 };", "", "Console.WriteLine(scores.Count);              // 3", "Console.WriteLine(scores[scores.Count - 1]);  // 9", "// scores[3] throws ArgumentOutOfRangeException"], note: "A List grows; an int[] is fixed in size." }
     },
     go: {
       start: { code: ["package main", "", "import \"fmt\"", "", "func main() {", "    fmt.Println(\"Hello, world\")", "}"], note: "A package, an import, a main function. Nothing is implicit." },
       variables: { code: ["score := 10", "fmt.Println(score)   // 10", "", "score = 12", "fmt.Println(score)   // 12"], note: ":= declares; = assigns to a name that already exists." },
       decisions: { code: ["score := 60", "", "if score >= 60 {", "    fmt.Println(\"pass\")", "} else {", "    fmt.Println(\"try again\")", "}"], note: "No parentheses around the test, and the opening brace must stay on the same line." },
       loops: { code: ["total := 0", "for i := 1; i < 5; i++ {", "    total += i", "}", "fmt.Println(total)   // 10"], note: "Go has one loop keyword; while-style loops drop the other clauses." },
-      functions: { code: ["func add(a int, b int) int {", "    return a + b", "}", "", "fmt.Println(add(2, 3) + 1)   // 6"], note: "The return type comes after the parameters." }
+      functions: { code: ["func add(a int, b int) int {", "    return a + b", "}", "", "fmt.Println(add(2, 3) + 1)   // 6"], note: "The return type comes after the parameters." },
+      collections: { code: ["scores := []int{10, 12, 9}", "", "fmt.Println(len(scores))   // 3", "fmt.Println(scores[2])     // 9", "// scores[3] panics: index out of range"], note: "A slice carries its length, so Go checks the index and panics." }
     },
     rust: {
       start: { code: ["fn main() {", "    println!(\"Hello, world\");", "}"], note: "The ! marks a macro, not a function call." },
       variables: { code: ["let mut score = 10;", "println!(\"{score}\");   // 10", "", "score = 12;", "println!(\"{score}\");   // 12"], note: "let is immutable by default; mut opts into a new value." },
       decisions: { code: ["let score = 60;", "", "if score >= 60 {", "    println!(\"pass\");", "} else {", "    println!(\"try again\");", "}"], note: "if is an expression, so it can produce a value instead of just running a block." },
       loops: { code: ["let mut total = 0;", "for i in 1..5 {", "    total += i;", "}", "println!(\"{total}\");   // 10"], note: "1..5 stops before 5, exactly like Python's range." },
-      functions: { code: ["fn add(a: i32, b: i32) -> i32 {", "    a + b", "}", "", "println!(\"{}\", add(2, 3) + 1);   // 6"], note: "The last expression is the return value — no return keyword needed." }
+      functions: { code: ["fn add(a: i32, b: i32) -> i32 {", "    a + b", "}", "", "println!(\"{}\", add(2, 3) + 1);   // 6"], note: "The last expression is the return value — no return keyword needed." },
+      collections: { code: ["let scores = vec![10, 12, 9];", "", "println!(\"{}\", scores.len());   // 3", "println!(\"{}\", scores[2]);      // 9", "// scores[3] panics; scores.get(3) returns None instead"], note: "Use .get() when the index might be out of range: it gives an Option, not a panic." }
     },
     php: {
       start: { code: ["<?php", "echo \"Hello, world\\n\";"], note: "A file starts in HTML mode; <?php switches to code." },
       variables: { code: ["$score = 10;", "echo $score, \"\\n\";   // 10", "", "$score = 12;", "echo $score, \"\\n\";   // 12"], note: "Every variable name carries a $." },
       decisions: { code: ["$score = 60;", "", "if ($score >= 60) {", "    echo \"pass\\n\";", "} else {", "    echo \"try again\\n\";", "}"], note: "Braces are optional for a single statement; write them anyway." },
       loops: { code: ["$total = 0;", "for ($i = 1; $i < 5; $i++) {", "    $total += $i;", "}", "echo $total, \"\\n\";   // 10"], note: "Same three-part for as C and Java." },
-      functions: { code: ["function add(int $a, int $b): int {", "    return $a + $b;", "}", "", "echo add(2, 3) + 1, \"\\n\";   // 6"], note: "Types are optional but worth writing." }
+      functions: { code: ["function add(int $a, int $b): int {", "    return $a + $b;", "}", "", "echo add(2, 3) + 1, \"\\n\";   // 6"], note: "Types are optional but worth writing." },
+      collections: { code: ["$scores = [10, 12, 9];", "", "echo count($scores), \"\\n\";            // 3", "echo $scores[2], \"\\n\";               // 9", "echo $scores[3] ?? \"missing\", \"\\n\";   // missing, no error"], note: "An array here is an ordered map, so a missing index is an absent key, not a crash." }
     },
     ruby: {
       start: { code: ["puts \"Hello, world\""], note: "No parentheses, no semicolon, no import." },
       variables: { code: ["score = 10", "puts score   # 10", "", "score = 12", "puts score   # 12"], note: "Plain names are local variables; @score would belong to an object." },
       decisions: { code: ["score = 60", "", "if score >= 60", "  puts \"pass\"", "else", "  puts \"try again\"", "end"], note: "No parentheses and no colon; end closes the block." },
       loops: { code: ["total = 0", "(1...5).each do |i|", "  total += i", "end", "", "puts total   # 10"], note: "Three dots excludes 5; two dots would include it." },
-      functions: { code: ["def add(a, b)", "  a + b", "end", "", "puts add(2, 3) + 1   # 6"], note: "The last expression is returned automatically." }
+      functions: { code: ["def add(a, b)", "  a + b", "end", "", "puts add(2, 3) + 1   # 6"], note: "The last expression is returned automatically." },
+      collections: { code: ["scores = [10, 12, 9]", "", "puts scores.length   # 3", "puts scores[2]       # 9", "p scores[3]          # nil — past the end is nil, not an error"], note: "fetch raises instead when a missing index should stop you." }
     },
     kotlin: {
       start: { code: ["fun main() {", "    println(\"Hello, world\")", "}"], note: "Kotlin keeps the JVM but drops the class-and-static ceremony for entry points." },
       variables: { code: ["var score = 10", "println(score)   // 10", "", "score = 12", "println(score)   // 12"], note: "val is read-only; var can change." },
       decisions: { code: ["val score = 60", "", "if (score >= 60) {", "    println(\"pass\")", "} else {", "    println(\"try again\")", "}"], note: "if is an expression here too, so it can hand a value back." },
       loops: { code: ["var total = 0", "for (i in 1 until 5) {", "    total += i", "}", "println(total)   // 10"], note: "until excludes the end; 1..5 would include 5." },
-      functions: { code: ["fun add(a: Int, b: Int): Int {", "    return a + b", "}", "", "println(add(2, 3) + 1)   // 6"], note: "A single-expression function can be written as fun add(a: Int, b: Int) = a + b." }
+      functions: { code: ["fun add(a: Int, b: Int): Int {", "    return a + b", "}", "", "println(add(2, 3) + 1)   // 6"], note: "A single-expression function can be written as fun add(a: Int, b: Int) = a + b." },
+      collections: { code: ["val scores = listOf(10, 12, 9)", "", "println(scores.size)          // 3", "println(scores[2])            // 9", "println(scores.getOrNull(3))  // null — scores[3] would throw"], note: "getOrNull asks the same question and answers with null instead of an exception." }
     },
     swift: {
       start: { code: ["print(\"Hello, world\")"], note: "Plain text output needs no import." },
       variables: { code: ["var score = 10", "print(score)   // 10", "", "score = 12", "print(score)   // 12"], note: "let is a constant; var can change." },
       decisions: { code: ["let score = 60", "", "if score >= 60 {", "    print(\"pass\")", "} else {", "    print(\"try again\")", "}"], note: "Parentheses around the test are optional; the braces are not." },
       loops: { code: ["var total = 0", "for i in 1..<5 {", "    total += i", "}", "print(total)   // 10"], note: "1..<5 excludes 5; 1...5 includes it." },
-      functions: { code: ["func add(_ a: Int, _ b: Int) -> Int {", "    return a + b", "}", "", "print(add(2, 3) + 1)   // 6"], note: "The underscore drops the argument label at the call site." }
+      functions: { code: ["func add(_ a: Int, _ b: Int) -> Int {", "    return a + b", "}", "", "print(add(2, 3) + 1)   // 6"], note: "The underscore drops the argument label at the call site." },
+      collections: { code: ["let scores = [10, 12, 9]", "", "print(scores.count)                  // 3", "print(scores[2])                     // 9", "print(scores.indices.contains(3))    // false — scores[3] would trap"], note: "Check indices first when the position comes from outside your code." }
     },
     r: {
       start: { code: ["cat(\"Hello, world\\n\")"], note: "cat writes text; print shows a value with R's own formatting." }

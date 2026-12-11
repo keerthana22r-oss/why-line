@@ -178,8 +178,8 @@ for (const lang of catalog) {
   if (lang.tier === "soon" && authored(lang.id) !== 1) {
     fail(`catalog: ${lang.name} is labelled “first program only” but has ${authored(lang.id)} samples`);
   }
-  if (lang.tier === "sample" && authored(lang.id) < 5) {
-    fail(`catalog: ${lang.name} is labelled “reading mode” but has only ${authored(lang.id)} samples`);
+  if (lang.tier === "sample" && authored(lang.id) !== classes.length) {
+    fail(`catalog: ${lang.name} is labelled “reading mode” but has only ${authored(lang.id)} of ${classes.length} samples`);
   }
   for (const id of ["functions", "collections"]) {
     const lesson = classes.find((c) => c.id === id);
