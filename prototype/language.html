@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language introduction · Whyline prototype</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css?v=14">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17.5h5l3-5.5h4l3.8-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg></span>
+    Whyline <span class="pill">prototype</span>
+  </a>
+  <nav class="site-nav" aria-label="Prototype screens">
+    <a href="start.html" aria-current="page">Start</a>
+    <a href="course.html">Classes</a>
+    <a href="start-result.html">Result</a>
+    <a href="lesson.html">Lesson</a>
+    <a href="practice.html">Practice</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <div class="header-tools">
+    <div data-search-mount></div>
+    <div data-session-mount></div>
+    <div data-account-mount></div>
+    <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="container" data-language-intro>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="start.html">Start</a>
+    <span aria-hidden="true">/</span>
+    <span>Language</span>
+    <span aria-hidden="true">/</span>
+    <span data-intro-name>Python</span>
+  </nav>
+
+  <div class="intro-layout" style="margin-block-start: var(--space-4)">
+    <article class="stack stack--lg">
+      <header class="stack">
+        <div class="cluster">
+          <span class="pill">Introduction · 2 min</span>
+          <span class="pill" data-intro-tier>Interactive today</span>
+          <div data-language-catalog="compact"></div>
+        </div>
+        <h1 class="page-title" data-intro-name>Python</h1>
+        <p class="page-lead" data-intro-tagline></p>
+        <p class="page-intent"><strong>What you'll do:</strong> read what <span data-lang-current>this language</span> is for — about two minutes — then open class 2 below, or take the six-question check if you already code.</p>
+      </header>
+
+      <section class="callout callout--info" aria-labelledby="welcome-title">
+        <p class="callout__title" id="welcome-title">Class 1 of 6 · no install, no account</p>
+        <p>This page is the first class: what the language is and one line you can read. After it come variables, decisions, loops, functions and collections — in that order, like a tutor would teach them. Nothing is timed, and nothing is locked.</p>
+      </section>
+
+      <section class="stack" aria-labelledby="what-title">
+        <h2 class="section-title" id="what-title">What is <span data-intro-name>Python</span>?</h2>
+        <div class="prose stack">
+          <p data-intro-what></p>
+        </div>
+      </section>
+
+      <section class="stack" aria-labelledby="uses-title">
+        <h2 class="section-title" id="uses-title">What people use it for</h2>
+        <div class="cluster" data-intro-uses></div>
+        <p class="caption">A few common uses, not the whole story. You do not need to pick one now.</p>
+      </section>
+
+      <section class="stack" aria-labelledby="look-title">
+        <h2 class="section-title" id="look-title">A first look at the code</h2>
+        <div data-intro-code-wrap>
+          <pre class="code"><code data-intro-code></code></pre>
+          <p class="caption" data-intro-code-note></p>
+        </div>
+        <div class="callout callout--info" data-intro-no-code hidden>
+          <p class="callout__title">No code sample yet — and no fake code</p>
+          <p>The written introduction and your learning path are ready. An authored code sample for <strong data-intro-name>this language</strong> is not in this prototype yet, so this page does not invent one.</p>
+        </div>
+        <div data-intro-viz></div>
+      </section>
+
+      <section class="stack" aria-labelledby="path-title">
+        <h2 class="section-title" id="path-title">Your six classes</h2>
+        <p class="muted">This page is class 1. After it, each class adds one idea, in the order a tutor would teach them. Skip to any class you need — nothing is locked, and the search box understands “variables in Java”.</p>
+        <div class="stack" data-intro-classes></div>
+        <p><a class="link-quiet" href="course.html" data-intro-path-lang>Open the class list for <span data-intro-name>Python</span> →</a></p>
+      </section>
+
+      <div class="stack">
+        <a class="btn btn-primary btn-lg" href="course.html?lang=python&amp;class=variables" data-intro-start>Next: class 2 · Variables · 3 min</a>
+        <a class="btn btn-secondary" href="placement.html">I already code — check what I know</a>
+        <p class="caption">Class 1 is this page. Class 2 gives a value a name and changes it safely. No score is shown, and you can switch language at any time.</p>
+      </div>
+    </article>
+
+    <aside class="intro-aside stack" aria-label="Language context">
+      <section class="card stack" aria-labelledby="at-a-glance-title">
+        <h2 class="card__title" id="at-a-glance-title">This language</h2>
+        <dl class="keyterms">
+          <dt>Level</dt><dd data-intro-tier-note>Beginner-friendly</dd>
+          <dt>Runs here</dt><dd data-intro-runs>Six classes, the step-by-step lab and the practice question are authored here.</dd>
+          <dt>Code sample</dt><dd data-intro-sample-status>Included</dd>
+        </dl>
+      </section>
+
+      <section class="card stack" aria-labelledby="route-title">
+        <h2 class="card__title" id="route-title">Your route</h2>
+        <div class="subgoal"><span class="subgoal__n">1</span><span>Read this introduction — class 1.</span></div>
+        <div class="subgoal"><span class="subgoal__n">2</span><span>Variables, decisions, loops — classes 2 to 4.</span></div>
+        <div class="subgoal"><span class="subgoal__n">3</span><span>Functions, collections, then one question.</span></div>
+        <p class="caption">Nothing is locked. Skip ahead, stop, switch language, or repeat a class.</p>
+      </section>
+
+      <p class="callout callout--info" id="language-scope" hidden></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer" id="demo-note">
+  <div class="container">
+    Static prototype · demo data only · <code>tokens.css</code> is generated by <code>scripts/build_tokens.py</code>.
+  </div>
+</footer>
+
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<script src="assets/language-intros.js" defer></script>
+  <script src="assets/curriculum.js?v=20" defer></script>
+  <script src="assets/topics.js" defer></script>
+  <script src="assets/visuals.js?v=2" defer></script>
+<script src="assets/app.js?v=45" defer></script>
+</body>
+</html>

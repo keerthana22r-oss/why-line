@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Whyline prototype</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css?v=14">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17.5h5l3-5.5h4l3.8-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg></span>
+    Whyline <span class="pill">prototype</span>
+  </a>
+  <nav class="site-nav" aria-label="Prototype screens">
+    <a href="start.html">Start</a>
+    <a href="course.html">Classes</a>
+    <a href="start-result.html">Result</a>
+    <a href="lesson.html">Lesson</a>
+    <a href="practice.html">Practice</a>
+    <a href="dashboard.html" aria-current="page">Dashboard</a>
+  </nav>
+  <div class="header-tools">
+    <div data-search-mount></div>
+    <div data-session-mount></div>
+    <div data-account-mount></div>
+    <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="container stack stack--lg">
+  <header class="stack">
+    <h1 class="page-title">Your progress</h1>
+    <p class="page-lead" data-dash-lead>3 of 6 classes mastered. Here is the one thing worth doing next.</p>
+    <p class="page-intent"><strong>Sample data:</strong> the “Demo learner” cards below are made up. Your next step, counts and review come from answers saved in this browser; nothing is uploaded.</p>
+  </header>
+
+  <div class="demo-bar">
+    <span>Demo state</span>
+    <button class="btn btn-secondary btn-sm" type="button" id="empty-toggle" aria-pressed="false">Show new learner</button>
+  </div>
+
+  <section class="card card--pad-lg stack" id="dashboard-live" aria-labelledby="live-title">
+    <div class="spread">
+      <h2 class="card__title" id="live-title">Saved on this device</h2>
+      <span class="pill">real, not demo</span>
+    </div>
+    <div class="live-grid">
+      <div>
+        <p class="stat__value" data-live-month>0 min</p>
+        <p class="caption">locked in this month · <span data-live-sessions>0</span> sessions</p>
+      </div>
+      <div>
+        <p class="stat__value" data-live-attempts>0</p>
+        <p class="caption">answers saved in <span data-live-attempts-lang>Python</span> · <span data-live-correct>0</span> correct</p>
+      </div>
+      <div>
+        <p class="stat__value" data-live-mastered>0</p>
+        <p class="caption"><span data-live-mastered-word>classes</span> cleared <span data-live-mastered-lang>in Python</span> — 2 correct, different days</p>
+      </div>
+    </div>
+    <p class="caption" data-live-recent-note>Latest answers in Python.</p>
+    <ul class="list-plain list-plain--dated" data-live-recent></ul>
+    <div class="cluster">
+      <button class="btn btn-secondary btn-sm" type="button" data-export>Export my data</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-reset>Clear saved data</button>
+    </div>
+    <p class="caption" data-reset-note hidden></p>
+    <p class="caption">Stored in this browser only (<code>cl-results</code>, <code>cl-sessions</code>). Clearing site data removes it. The demo learner cards below are the only made-up part.</p>
+  </section>
+
+  <div id="dashboard-real" class="stack stack--lg">
+    <section class="card card--pad-lg stack" aria-labelledby="real-next-title">
+      <p class="eyebrow">Next up · <span data-real-lang>Python</span></p>
+      <h2 class="section-title" id="real-next-title" data-real-next-title>Start with class 1</h2>
+      <p class="muted" data-real-next-why>No answers saved yet.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="course.html" data-real-next>Open class 1</a>
+        <a class="btn btn-secondary" href="practice.html" data-real-practice>Practise class 1</a>
+      </div>
+      <p class="caption" data-real-resume-line hidden>Last answer saved <span data-real-resume-when>—</span> · <a href="dashboard.html" data-real-resume>resume</a></p>
+    </section>
+
+    <section class="card card--pad-lg stack" id="real-last" aria-labelledby="real-last-title" data-real-last hidden>
+      <p class="eyebrow">Your last answer · <span data-real-last-where>Class 1</span></p>
+      <h2 class="card__title" id="real-last-title" data-real-last-title>Why your last answer was wrong</h2>
+      <p class="muted" data-real-last-question hidden></p>
+      <p class="attempt-note" data-real-last-answer>You answered: —</p>
+      <div class="feedback__block" data-real-last-why-wrap>
+        <h3 data-real-last-why-title>Why that answer fails</h3>
+        <p data-real-last-why></p>
+      </div>
+      <div class="feedback__block" data-real-last-truth-wrap hidden>
+        <h3>What actually happens</h3>
+        <p data-real-last-truth></p>
+      </div>
+      <p class="caption" data-real-last-missing hidden>This answer was saved before explanations were kept. Open the class to see the reasoning again.</p>
+      <p class="caption">Saved with the answer on this device. <a href="practice.html" data-real-last-practice>Practise this class again</a></p>
+    </section>
+
+    <div class="stat-grid">
+      <section class="card stack" aria-labelledby="real-mastered-title">
+        <h2 class="card__title" id="real-mastered-title">Mastered</h2>
+        <p class="stat__value"><span data-real-mastered>0</span> <span class="muted" style="font-size: var(--text-body)">of 6</span></p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="0 of 6 classes mastered" data-real-progress>
+          <span class="progress__fill" style="width: 0%"></span>
+        </div>
+        <p class="caption">A class counts once its check is answered correctly, twice, on different days.</p>
+      </section>
+
+      <section class="card stack" aria-labelledby="real-review-title">
+        <h2 class="card__title" id="real-review-title">Review due</h2>
+        <p class="stat__value" data-real-review-count>0</p>
+        <p class="caption" data-real-review-note>nothing to redo right now</p>
+        <a class="btn btn-secondary" href="practice.html" data-real-review hidden>Review now</a>
+      </section>
+    </div>
+
+    <section class="card card--pad-lg stack" aria-labelledby="real-path-title">
+      <h2 class="card__title" id="real-path-title">Your path</h2>
+      <div class="stack" data-real-path></div>
+      <p class="caption" data-real-empty>Nothing saved yet. Open class 1, or take the six-question check to start from what you know.</p>
+    </section>
+  </div>
+
+  <div id="dashboard-full" class="stack stack--lg">
+    <p class="eyebrow">Demo learner · made-up numbers</p>
+    <section class="card card--pad-lg stack" aria-labelledby="next-title">
+      <p class="eyebrow">Next up</p>
+      <h2 class="section-title" id="next-title">Range boundaries</h2>
+      <p class="muted">You've missed this twice, and it unlocks functions. About 6 minutes.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="variables.html">Start · variables first</a>
+        <a class="btn btn-secondary" href="practice.html?concept=loops" data-practice-concept="loops">Jump to practice</a>
+      </div>
+    </section>
+
+    <div class="stat-grid">
+      <section class="card stack" aria-labelledby="review-title">
+        <h2 class="card__title" id="review-title">Review due</h2>
+        <p class="stat__value">2</p>
+        <p class="caption">classes scheduled for today</p>
+        <a class="btn btn-secondary btn-sm" href="practice.html?concept=loops" data-practice-concept="loops">Review now</a>
+      </section>
+
+      <section class="card stack" aria-labelledby="mastered-title">
+        <h2 class="card__title" id="mastered-title">Mastered</h2>
+        <p class="stat__value">3 <span class="muted" style="font-size: var(--text-body)">of 6</span></p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="3 of 6 classes mastered">
+          <span class="progress__fill" style="width: 50%"></span>
+        </div>
+        <p class="caption">A class counts once its reasoning check is answered correctly, twice, on different days.</p>
+      </section>
+
+      <section class="card stack" aria-labelledby="weak-title">
+        <h2 class="card__title" id="weak-title">Weakest concepts</h2>
+        <ul class="list-plain">
+          <li><a href="lesson.html">References vs values</a></li>
+          <li><a href="lesson.html">Loop boundaries</a></li>
+        </ul>
+        <p class="caption">Ordered by recent errors, not by time spent.</p>
+      </section>
+    </div>
+
+    <section class="card card--pad-lg stack" aria-labelledby="path-title">
+      <h2 class="card__title" id="path-title">Path progress</h2>
+
+      <div class="module-row">
+        <span style="min-width: 5.5rem; font-weight: 600">Class 1</span>
+        <span class="cluster" aria-hidden="true"><span class="dot dot--done"></span></span>
+        <span class="sr-only">First program: mastered</span>
+        <span class="caption">First program</span>
+      </div>
+
+      <div class="module-row">
+        <span style="min-width: 5.5rem; font-weight: 600">Class 2</span>
+        <span class="cluster" aria-hidden="true"><span class="dot dot--done"></span></span>
+        <span class="sr-only">Variables: mastered</span>
+        <span class="caption">Variables and values</span>
+      </div>
+
+      <div class="module-row">
+        <span style="min-width: 5.5rem; font-weight: 600">Class 3</span>
+        <span class="cluster" aria-hidden="true"><span class="dot dot--done"></span></span>
+        <span class="sr-only">Decisions: mastered</span>
+        <span class="caption">Making decisions</span>
+      </div>
+
+      <div class="module-row">
+        <span style="min-width: 5.5rem; font-weight: 600">Class 4</span>
+        <span class="cluster" aria-hidden="true"><span class="dot dot--part"></span></span>
+        <span class="sr-only">Loops: in progress</span>
+        <span class="caption">Loops and boundaries</span>
+      </div>
+
+      <div class="module-row">
+        <span style="min-width: 5.5rem; font-weight: 600">Class 5</span>
+        <span class="cluster" aria-hidden="true"><span class="dot"></span></span>
+        <span class="sr-only">Functions: not started</span>
+        <span class="caption">Functions and return values</span>
+      </div>
+
+      <div class="module-row">
+        <span style="min-width: 5.5rem; font-weight: 600">Class 6</span>
+        <span class="cluster" aria-hidden="true"><span class="dot"></span></span>
+        <span class="sr-only">Collections: not started</span>
+        <span class="caption">Collections</span>
+      </div>
+    </section>
+
+    <section class="card card--pad-lg stack" aria-labelledby="recent-title">
+      <h2 class="card__title" id="recent-title">Recent</h2>
+      <ul class="list-plain list-plain--dated">
+        <li><span class="pill">2 days ago</span> Loops: prediction — you missed the boundary, then corrected it</li>
+        <li><span class="pill">3 days ago</span> Decisions: if and else — completed</li>
+        <li><span class="pill">5 days ago</span> Variables: reassignment — review passed</li>
+      </ul>
+      <p class="caption">No streak, no XP, no leaderboard. Progress is the only metric shown.</p>
+    </section>
+  </div>
+
+  <div id="dashboard-empty" class="stack stack--lg" hidden>
+    <section class="card card--pad-lg stack" aria-labelledby="empty-title">
+      <p class="eyebrow">Nothing here yet</p>
+      <h2 class="card__title" id="empty-title">Start with one concept</h2>
+      <p class="muted">About 6 minutes. You'll answer one question, see where it goes, and we'll take it from there.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="variables.html">Open the first concept</a>
+        <a class="btn btn-secondary" href="start.html">Check what I know first</a>
+      </div>
+    </section>
+    <p class="caption">Charts, progress and recommendations appear only when there is real data behind them.</p>
+  </div>
+</main>
+
+<footer class="site-footer" id="demo-note">
+  <div class="container">
+    Static prototype · demo data only · <code>tokens.css</code> is generated by <code>scripts/build_tokens.py</code>.
+  </div>
+</footer>
+
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  <script src="assets/curriculum.js?v=20" defer></script>
+  <script src="assets/topics.js" defer></script>
+<script src="assets/app.js?v=45" defer></script>
+</body>
+</html>

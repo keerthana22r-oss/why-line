@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whyline — learn programming by understanding why</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="description" content="Whyline names the misconception behind your answer, then keeps you on the concept until you can prove it.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whyline">
+  <meta property="og:title" content="Whyline — learn programming by understanding why">
+  <meta property="og:description" content="Every answer has a reason. Find yours. Concept-first practice in 42 languages, mastery-gated.">
+  <meta property="og:image" content="assets/social/whyline-share-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whyline — learn programming by understanding why">
+  <meta name="twitter:description" content="Every answer has a reason. Find yours. Concept-first practice in 42 languages, mastery-gated.">
+  <meta name="twitter:image" content="assets/social/whyline-share-1200x630.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css?v=14">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17.5h5l3-5.5h4l3.8-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg></span>
+    Whyline <span class="pill">prototype</span>
+  </a>
+  <nav class="site-nav" aria-label="Prototype screens">
+    <a href="start.html">Start</a>
+    <a href="course.html">Classes</a>
+    <a href="start-result.html">Result</a>
+    <a href="lesson.html">Lesson</a>
+    <a href="practice.html">Practice</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <div class="header-tools">
+    <div data-search-mount></div>
+    <div data-session-mount></div>
+    <div data-account-mount></div>
+    <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="container stack stack--lg">
+  <section class="hero hero--split">
+    <div class="stack">
+      <p class="eyebrow">Welcome to Whyline · static prototype</p>
+      <h1 class="hero__title">Learn programming by understanding <em>why</em>.</h1>
+      <p class="hero__lead">
+        Pick a language and read a short introduction first — what it is, what it is used for, and a first look at the code.
+        Then learn one small idea at a time, starting with variables. When an answer is wrong, Whyline explains the thinking behind it.
+      </p>
+      <p class="page-intent"><strong>What happens next:</strong> you choose one of 42 languages, read a two-minute introduction — that page is class 1 — then continue to class 2. Nothing is installed, timed or scored.</p>
+      <div class="cluster">
+        <a class="btn btn-primary btn-lg" href="start.html">Choose a language</a>
+        <a class="btn btn-secondary btn-lg" href="#how">How it works</a>
+      </div>
+      <ul class="hero__facts">
+        <li><strong>42</strong> language introductions</li>
+        <li><strong>2 min</strong> before any question</li>
+        <li><strong>0</strong> accounts required</li>
+        <li><strong>1</strong> idea at a time</li>
+      </ul>
+      <p class="demo-bar">Start with variables, then loops. No score, no streak, no account.</p>
+    </div>
+    <aside class="hero-card" aria-label="Example of misconception feedback">
+      <div class="hero-card__bar"><span class="pill">Loops · Predict</span><span>item 2 of 4</span></div>
+      <pre class="code"><code>total = 0
+for i in range(1, 5):
+    total += i</code></pre>
+      <div class="mini-feedback">
+        <strong>✕ Not yet — here's what that answer tells us</strong>
+        <p style="margin: var(--space-1) 0 0">You chose 5. That is what you would get if the stop value ran. It doesn't — so the body runs 4 times.</p>
+      </div>
+      <a class="link-quiet" href="practice.html">Try the question →</a>
+    </aside>
+  </section>
+
+  <section class="stack" id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <div class="stack" style="gap: var(--space-1)">
+        <p class="eyebrow">What this is</p>
+        <h2 class="section-title" id="how-title">Whyline in three steps</h2>
+      </div>
+      <span class="caption">Introduction, one idea, then a question</span>
+    </div>
+    <p class="page-lead">Whyline is a practice app for programming fundamentals. It assumes you are new, explains an idea before asking you to answer, and never turns progress into a score.</p>
+    <div class="screen-grid">
+      <div class="card stack">
+        <span class="pill">Step 1 · 2 minutes</span>
+        <h3 class="card__title">Pick a language and read the introduction</h3>
+        <p class="muted">Every one of the 42 languages opens with what it is, what people build with it, and a first program you can read. No install.</p>
+      </div>
+      <div class="card stack">
+        <span class="pill">Step 2 · six classes</span>
+        <h3 class="card__title">Learn one small idea</h3>
+        <p class="muted">First program, variables, decisions, loops, functions, collections — in that order for every language, with the common trap named before any question. Skip to any class you need.</p>
+      </div>
+      <div class="card stack">
+        <span class="pill">Step 3 · practise</span>
+        <h3 class="card__title">Understand the wrong answer</h3>
+        <p class="muted">One question at a time. A wrong answer becomes a named misconception and a trace, not a red cross. Mastery needs two correct answers on different days.</p>
+      </div>
+    </div>
+    <div class="cluster">
+      <a class="btn btn-primary" href="start.html">Choose a language</a>
+      <a class="btn btn-secondary" href="course.html">See the six classes</a>
+      <a class="btn btn-ghost" href="language.html?lang=python">Start with Python</a>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="screens-title">
+    <h2 class="section-title" id="screens-title">The screens in this prototype</h2>
+    <div class="screen-grid">
+      <a class="card card__link" href="start.html">
+        <div class="stack" style="gap: var(--space-2)">
+          <span class="pill">1 · Start</span>
+          <h3 class="card__title">Language picker</h3>
+          <p class="muted">Every language opens with a two-minute introduction, then a short path: variables, loops, functions.</p>
+          <p class="caption">Look for: intro before any question, honest no-code states.</p>
+        </div>
+      </a>
+      <a class="card card__link" href="intro.html">
+        <div class="stack" style="gap: var(--space-2)">
+          <span class="pill">2 · Primer</span>
+          <h3 class="card__title">Concept primer</h3>
+          <p class="muted">The model, a worked trace, the common trap and key terms — before the first question.</p>
+          <p class="caption">Look for: one primary action (start practising) and a language picker that keeps your choice.</p>
+        </div>
+      </a>
+      <a class="card card__link" href="start-result.html">
+        <div class="stack" style="gap: var(--space-2)">
+          <span class="pill">3 · Placement</span>
+          <h3 class="card__title">Six-question check</h3>
+          <p class="muted">One question per class, then a starting point built from your own answers: strengths first, no score, a CTA that names the class.</p>
+          <p class="caption">Look for: no percentage anywhere, and a result page that says nothing at all until you have answered.</p>
+        </div>
+      </a>
+      <a class="card card__link" href="lesson.html">
+        <div class="stack" style="gap: var(--space-2)">
+          <span class="pill">4 · Lesson</span>
+          <h3 class="card__title">Three depth layers</h3>
+          <p class="muted">One page for a first-timer and a senior developer; depth by time, not ability.</p>
+          <p class="caption">Look for: depth switch, language tabs, predict-then-reveal lab.</p>
+        </div>
+      </a>
+      <a class="card card__link" href="practice.html">
+        <div class="stack" style="gap: var(--space-2)">
+          <span class="pill">5 · Practice</span>
+          <h3 class="card__title">Practice feedback</h3>
+          <p class="muted">A wrong answer becomes a named misconception, a trace, and a simpler case.</p>
+          <p class="caption">Look for: hint ladder, gated solution, focus handling.</p>
+        </div>
+      </a>
+      <a class="card card__link" href="dashboard.html">
+        <div class="stack" style="gap: var(--space-2)">
+          <span class="pill">6 · Dashboard</span>
+          <h3 class="card__title">“What next?”</h3>
+          <p class="muted">One recommendation with a data-derived reason. No XP, no streak, no leaderboard.</p>
+          <p class="caption">Look for: the new-learner state toggle.</p>
+        </div>
+      </a>
+    </div>
+    <p class="caption">This pass also adds <a href="course.html">the six-class course</a>, <a href="language.html?lang=python">the language introduction</a>, <a href="variables.html">the Variables primer</a> and <a href="topic.html?topic=docker">tool topics like Docker and Kubernetes</a>.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="decisions-title">
+    <h2 class="section-title" id="decisions-title">Decisions worth reviewing</h2>
+    <ul class="stack" style="gap: var(--space-2)">
+      <li><strong>One page, three depths.</strong> “In a minute / Standard / Deep dive” are about time and purpose. No learner has to declare a level.</li>
+      <li><strong>Feedback is a contract.</strong> What happened → the model → see it → a simpler case → what next. The full solution stays locked until three hints.</li>
+      <li><strong>No gamification exists.</strong> Progress is “3 of 6 classes mastered”, with a text alternative on the bar.</li>
+      <li><strong>Colour never carries meaning alone.</strong> Correctness uses icon + word + colour; contrast was measured, not eyeballed.</li>
+      <li><strong>Cards use borders, not shadows.</strong> Shadows are reserved for overlays, so the reading surface stays flat.</li>
+    </ul>
+  </section>
+
+  <section class="stack" id="notes" aria-labelledby="notes-title">
+    <h2 class="section-title" id="notes-title">What is real, and what is not</h2>
+    <div class="screen-grid">
+      <div class="card stack">
+        <h3 class="card__title">Real</h3>
+        <ul style="margin: 0">
+          <li>Tokens generated from <code>docs/design/tokens.json</code></li>
+          <li>Search over 42 languages, six classes each, five tool topics and every screen</li>
+          <li>Language choice, saved attempts and focus time persist on this device</li>
+          <li>Monthly locked-in total, shown in the dialog and on the dashboard</li>
+          <li>Keyboard support, focus handling and live-region announcements</li>
+          <li>Dark mode, reduced motion, 320 px layout</li>
+        </ul>
+      </div>
+      <div class="card stack">
+        <h3 class="card__title">Demo</h3>
+        <ul style="margin: 0">
+          <li>All content, progress and dates</li>
+          <li>One question and one lab only</li>
+          <li>No code execution: the lab is a fixed script</li>
+          <li>Progress counts and lesson content are static</li>
+        </ul>
+      </div>
+      <div class="card stack">
+        <h3 class="card__title">Specs</h3>
+        <p class="muted" style="margin: 0">The requirements behind these screens live in <code>docs/design/core-screens.md</code>, <code>docs/design/design-system.md</code> and <code>docs/product/PRD.md</code>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="demo-note">
+  <div class="container">
+    Static prototype · demo data only · <code>tokens.css</code> is generated by <code>scripts/build_tokens.py</code>.
+  </div>
+</footer>
+
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  <script src="assets/curriculum.js?v=20" defer></script>
+  <script src="assets/topics.js" defer></script>
+<script src="assets/app.js?v=45" defer></script>
+</body>
+</html>

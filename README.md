@@ -1,0 +1,91 @@
+# Whyline
+
+> **Mission:** help students move from confusion → understanding → practice → real-world confidence — for learners anywhere, in the languages they are actually expected to use.
+>
+> **Naming:** *Whyline* is the product name. *Concept Lab* survives only as the internal codename for the static prototype and repo identifiers — it is not learner-facing copy.
+
+**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) drafted in [docs/product/PRD.md](docs/product/PRD.md); Phase 3 static prototype of the six core screens plus a six-class beginner course in [prototype/](prototype/README.md). No application code yet, by design.**
+
+This repository holds the research and planning artefacts that should exist *before* the first line of product code. Phase 2 (Product Definition) needs a small number of decisions from you; they are at the end of this file.
+
+---
+
+## Documents
+
+| Document | What it answers |
+|---|---|
+| [01-competitor-analysis.md](docs/research/01-competitor-analysis.md) | Who the competitors are, what they ship, what learners complain about, where the real gaps are |
+| [02-learning-science-evidence.md](docs/research/02-learning-science-evidence.md) | What actually makes people learn (and what is decorative), including AI-tutoring evidence and its limits |
+| [03-market-and-differentiation.md](docs/research/03-market-and-differentiation.md) | Market reality, demand signals, positioning, moat, business-model options, risks |
+| [04-mvp-and-technical-plan.md](docs/research/04-mvp-and-technical-plan.md) | MVP wedge, scope in/out, content model, data model, API, stack, security, execution, AI, cost, roadmap |
+| [05-differentiation-playbook.md](docs/research/05-differentiation-playbook.md) | **20 concrete ways to be better than the incumbents**, the eight worth building first, and cheap experiments to prove each |
+| [06-global-and-language-strategy.md](docs/research/06-global-and-language-strategy.md) | Global audience, language tiers with evidence, the concept-first model that makes breadth affordable, i18n, compliance, PPP pricing |
+| **[PRD.md](docs/product/PRD.md)** | **Phase 2 product definition:** four learner journeys, the shared lesson page, the onboarding diagnostic, functional requirements and release criteria |
+| **[design-system.md](docs/design/design-system.md)** | **Design system:** tokens, measured contrast, typography, components, patterns, accessibility contract |
+| **[core-screens.md](docs/design/core-screens.md)** | **Implementation spec for the core screens**, with wireframes, states, keyboard behaviour, acceptance criteria, the concept primer and stored-progress rules |
+| **[prototype/](prototype/README.md)** | **Clickable static prototype of the six core screens** — token-driven, dependency-free, plus global search, a 42-language catalog, a six-class tutor course (first program → variables → decisions → loops → functions → collections) with code in 12 languages, five tool topics (Docker, Kubernetes, Git, HTTP, testing), saved attempts, a focus-session dialog and a monthly locked-in total |
+
+---
+
+## Run the prototype
+
+```bash
+python3 scripts/build_tokens.py                 # regenerate prototype/assets/tokens.css
+cd prototype && python3 -m http.server 3000 --bind 0.0.0.0
+```
+
+Open <http://localhost:3000>. No dependencies and no build step; start at `index.html` for the review guide. `prototype/assets/tokens.css` is generated from `docs/design/tokens.json` — edit the JSON, not the CSS.
+
+---
+
+## How to read the evidence
+
+- **[V]** *Verified* — vendor page, official docs, peer-reviewed paper, primary dataset. Link included.
+- **[R]** *Reported* — credible third party (review site, press, individual complaint). Signal, not proof of a pattern.
+- **[E]** *Estimate* — my calculation; assumptions stated.
+- **[H]** *Hypothesis* — a belief to test, not a finding.
+
+Prices and feature sets were checked in **November 2026** and will drift. Re-check before quoting anything to a user.
+
+---
+
+## The short version
+
+1. **The gap is diagnosis, not content or AI.** Every major platform tells you *that* you were wrong. Almost none tells you *why your specific reasoning* was wrong. That is the wedge.
+2. **Visual learning is not automatically better.** Visualisation has a moderate effect (g ≈ 0.44), but a later meta-analysis found visualisations alone produce **no reliable overall advantage**. What works is **prediction and interaction**. Build predict-then-reveal, not animation.
+3. **AI is infrastructure, not a differentiator.** Harvard's RCT showed large AI-tutoring gains; Khanmigo's two-year, 18-school trial showed ~0.06–0.08 SD/year and concluded the constraint is **engagement, not access**. Hint-first, grounded, deterministic-by-default.
+4. **Breadth is affordable only through the content model.** One concept graph, many language variants: language #2 costs ~35% of #1, language #6 ~15–20%. Without that, "all languages" means twenty curricula and a dead project.
+5. **The most expensive part is content, not code.** A defensible lesson with misconception-keyed questions costs 4–8 expert hours.
+6. **Your feature list is ten products.** The MVP is one vertical slice — deliberately.
+
+---
+
+## The wedge
+
+> **Misconception-aware, comprehension-first practice for anyone learning a technical topic** — one concept graph, many languages, starting executable in Python and JavaScript.
+
+**Who it is for:** a 16-year-old writing their first loop, a university student between courses, a career switcher, and a working developer revising fundamentals. All four land on the same lesson page; the product adapts to what they can already do, not to what year they are in. There is no semester, intake or cohort model, and no topic is reserved for a particular qualification. **Progression is mastery-gated: clear a concept, move to the next.**
+
+Three pillars, each tied to evidence in doc 02:
+
+1. **"Why your answer was wrong"** — every distractor maps to an authored misconception; feedback names the model, then repairs it.
+2. **Predict-then-reveal labs + faded Parsons problems** — commit to an outcome, step the real machine state; arrange and complete code rather than staring at it. Both are auto-gradable, cheap to author, mobile-friendly and language-portable.
+3. **Prerequisite-aware "what next"** — mastery gates ("clear this concept, then move on") plus spaced, interleaved review of *code*, not flashcards.
+
+Plus the trust layer (reviewer, last-reviewed, changelog, published item stats) that the incumbents cannot credibly claim.
+
+Deliberately **not** in v1: community, certificates, a multi-language judge, video, gamification, a chat sidebar. Reasons in docs 04 and 05.
+
+---
+
+## Decisions needed before Phase 2
+
+| # | Decision | My recommendation |
+|---|---|---|
+| 1 | **Tier-0 languages** | Python + JavaScript executable; Java + C++ as read-only variants to prove the variant model |
+| 2 | **Second axis of breadth:** more programming languages vs. non-language technical tracks (DSA, OS, DBMS, networks, system design) | Non-language tracks after the first path — they add breadth with **zero** execution-adapter cost |
+| 3 | **Build shape** | Django + DRF + Next.js if ≥13 weeks part-time; Django + HTMX islands if you need to ship in 7 |
+| 4 | **Localisation policy** | English at launch; UI + misconception feedback translated by measured demand, content only after that |
+| 5 | **Public or private pilot** | Private pilot first (10–20 learners), then public with real outcome data |
+
+Once settled, Phase 2 produces: one-page PRD, three user journeys, design tokens, and the final concept/variant schema — still no product code.

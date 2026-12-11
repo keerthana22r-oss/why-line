@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables and values · first concept · Whyline prototype</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css?v=14">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17.5h5l3-5.5h4l3.8-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg></span>
+    Whyline <span class="pill">prototype</span>
+  </a>
+  <nav class="site-nav" aria-label="Prototype screens">
+    <a href="start.html" aria-current="page">Start</a>
+    <a href="course.html">Classes</a>
+    <a href="start-result.html">Result</a>
+    <a href="lesson.html">Lesson</a>
+    <a href="practice.html">Practice</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <div class="header-tools">
+    <div data-search-mount></div>
+    <div data-session-mount></div>
+    <div data-account-mount></div>
+    <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="start.html">Programming fundamentals</a>
+    <span aria-hidden="true">/</span>
+    <a href="language.html?lang=python">Language introduction</a>
+    <span aria-hidden="true">/</span>
+    <span>Variables and values</span>
+  </nav>
+
+  <div class="intro-layout" style="margin-block-start: var(--space-4)">
+    <article class="stack stack--lg">
+      <header class="stack">
+        <div class="cluster">
+          <span class="pill">Class 2 of 6 · the longer read</span>
+          <span class="pill">Primer · 2 min</span>
+          <span class="pill">Python example</span>
+        </div>
+        <h1 class="page-title">Variables and values</h1>
+        <p class="page-lead">A variable is a name for a value, so you can write it once and use it later. The part that trips people up is that assigning again replaces what the name means.</p>
+        <p class="page-intent"><strong>What you'll do:</strong> read a two-minute explanation with a worked example traced step by step, then answer the check at the end — it explains your reasoning, not just the right answer.</p>
+      </header>
+
+      <section class="callout callout--info" aria-labelledby="why-title">
+        <p class="callout__title" id="why-title">Why this is worth 2 minutes</p>
+        <p>Most beginner bugs are not about clever syntax. They are about a value being different from what you assumed, because it changed earlier. Once you can follow a name through a few assignments, the rest of programming gets calmer.</p>
+      </section>
+
+      <section class="stack" aria-labelledby="model-title">
+        <h2 class="section-title" id="model-title">The model</h2>
+        <div class="prose stack">
+          <p>A variable is a <strong>name attached to a value</strong>. In <code>score = 10</code>, the right side is evaluated first, then the name <code>score</code> is attached to the result.</p>
+          <p>A later <code>score = 12</code> does not edit the number 10. It moves the name to a new value. Anything that reads <code>score</code> afterwards sees 12.</p>
+        </div>
+        <pre class="code"><code>score = 10
+print(score)   # 10
+
+score = 12
+print(score)   # 12 — the name now points at 12</code></pre>
+        <p class="caption">Read the right side first. The name on the left is the label, not an equation.</p>
+        <div class="viz-mount" data-viz="variables"></div>
+      </section>
+
+      <section class="worked-example" aria-labelledby="trace-title">
+        <h2 class="subsection-title" id="trace-title">Trace it before you run it</h2>
+        <div class="subgoal"><span class="subgoal__n">1</span><span>Evaluate the right side: <code>10</code>.</span></div>
+        <div class="subgoal"><span class="subgoal__n">2</span><span>Attach the name <code>score</code> to that value.</span></div>
+        <div class="subgoal"><span class="subgoal__n">3</span><span>On the second line, evaluate <code>12</code> and move the name to it.</span></div>
+        <div class="subgoal"><span class="subgoal__n">4</span><span>Anything reading <code>score</code> now gets 12, not 10.</span></div>
+      </section>
+
+      <section class="stack" aria-labelledby="trap-title">
+        <h2 class="section-title" id="trap-title">Where people slip</h2>
+        <div class="callout callout--warning">
+          <p class="callout__title">“<code>x = x + 1</code> looks like an equation.”</p>
+          <p>It is not. It means: read the current value of <code>x</code>, add 1, then attach the name <code>x</code> to the result. Assignment uses one equals sign; comparison uses two.</p>
+        </div>
+        <pre class="code"><code>lives = lives - 1   # update: assign a new value
+if lives == 0:      # compare: ask a question</code></pre>
+      </section>
+
+      <div data-check="variables"></div>
+
+      <section class="stack" aria-labelledby="able-title">
+        <h2 class="section-title" id="able-title">After this, you can</h2>
+        <ul class="list-plain">
+          <li><span class="badge__mark" aria-hidden="true">✓</span> Predict the final value after a short sequence of assignments.</li>
+          <li><span class="badge__mark" aria-hidden="true">✓</span> Explain why <code>x = x + 1</code> updates a value instead of stating an equation.</li>
+          <li><span class="badge__mark" aria-hidden="true">✓</span> Tell assignment (<code>=</code>) apart from comparison (<code>==</code>).</li>
+        </ul>
+      </section>
+
+      <div class="stack">
+        <a class="btn btn-primary btn-lg" href="course.html?lang=python&amp;class=decisions" data-start-cta>Next: class 3 · Making decisions</a>
+        <div class="cluster">
+          <a class="btn btn-secondary" href="intro.html?concept=loops" data-start-cta>Read the loops primer instead</a>
+          <a class="btn btn-ghost" href="course.html?lang=python">All six classes</a>
+        </div>
+        <p class="caption">The code is a Python example; the idea of naming a value is the same in every language, even when the syntax differs.</p>
+      </div>
+    </article>
+
+    <aside class="intro-aside stack" aria-label="Concept context">
+      <section class="card stack" aria-labelledby="terms-title">
+        <h2 class="card__title" id="terms-title">Key terms</h2>
+        <dl class="keyterms">
+          <dt>variable</dt><dd>A name that refers to a value.</dd>
+          <dt>assignment</dt><dd>Attaching a name to the result on the right.</dd>
+          <dt>rebinding</dt><dd>Pointing the same name at a new value.</dd>
+          <dt>comparison</dt><dd>Asking whether two values are equal (<code>==</code>).</dd>
+        </dl>
+      </section>
+
+      <section class="card stack" aria-labelledby="position-title">
+        <h2 class="card__title" id="position-title">Path position</h2>
+        <p class="caption">Class 2 of 6 · variables</p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" aria-valuetext="Class 2 of 6">
+          <span class="progress__fill" style="width: 33.3%"></span>
+        </div>
+        <p class="caption">Next is class 3, making decisions. Loops are class 4.</p>
+      </section>
+
+      <p class="callout callout--info">You can stop here. Nothing is timed, and revisiting this page later will not reset anything.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer" id="demo-note">
+  <div class="container">
+    Static prototype · demo data only · <code>tokens.css</code> is generated by <code>scripts/build_tokens.py</code>.
+  </div>
+</footer>
+
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  <script src="assets/curriculum.js?v=20" defer></script>
+  <script src="assets/topics.js" defer></script>
+  <script src="assets/visuals.js?v=2" defer></script>
+<script src="assets/app.js?v=45" defer></script>
+</body>
+</html>

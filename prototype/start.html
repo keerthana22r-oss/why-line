@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start · pick a language · Whyline prototype</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css?v=14">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17.5h5l3-5.5h4l3.8-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg></span>
+    Whyline <span class="pill">prototype</span>
+  </a>
+  <nav class="site-nav" aria-label="Prototype screens">
+    <a href="start.html" aria-current="page">Start</a>
+    <a href="course.html">Classes</a>
+    <a href="start-result.html">Result</a>
+    <a href="lesson.html">Lesson</a>
+    <a href="practice.html">Practice</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <div class="header-tools">
+    <div data-search-mount></div>
+    <div data-session-mount></div>
+    <div data-account-mount></div>
+    <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="container container--narrow stack stack--lg">
+  <header class="stack">
+    <p class="eyebrow">Step 1 · no account needed</p>
+    <h1 class="page-title">Pick a language to start.</h1>
+    <p class="page-lead">Every language starts with class 1: what it is, and a first program you can read. Then variables, decisions, loops, functions and collections — one idea at a time, in the order a tutor would teach them. No score, no account, and you can skip to any class.</p>
+    <p class="page-intent"><strong>What you'll do:</strong> pick one language from the list below. It opens that language's introduction — not a quiz — and you can switch language on any later page.</p>
+    <p><a class="link-quiet" href="index.html#how">New here? See how Whyline works in three steps</a></p>
+  </header>
+
+  <section class="catalog" data-language-catalog="grid" aria-labelledby="lang-title">
+    <div class="section-head">
+      <h2 class="subsection-title" id="lang-title">Which language?</h2>
+      <span class="caption"><span data-lang-count>42</span> languages · each opens with an introduction</span>
+    </div>
+    <div class="catalog-search">
+      <label class="sr-only" for="lang-filter">Find a language</label>
+      <input class="input" id="lang-filter" type="search" placeholder="Find your language — Rust, SQL, Haskell…" data-lang-filter autocomplete="off">
+      <span class="caption" data-lang-filter-status>Showing all 42 languages.</span>
+    </div>
+    <p class="caption">Tap any language to read its two-minute introduction. Nothing is installed or run.</p>
+    <div data-lang-groups></div>
+    <p class="callout callout--info">Every language gets the same six classes and a first program. Code samples run deeper for Python, JavaScript, Java, C++, C#, Go, Rust, TypeScript, PHP, Ruby, Kotlin and Swift, and every class ends with a reasoning check written in Python. Where a sample is missing, the class says so instead of showing invented code.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="next-title">
+    <h2 class="section-title" id="next-title">What happens after you pick</h2>
+    <div class="screen-grid">
+      <div class="card stack">
+        <span class="pill">Class 1 · 2 minutes</span>
+        <h3 class="card__title">Introduction and first program</h3>
+        <p class="muted">What the language is, what people build with it, and one line that prints something.</p>
+      </div>
+      <div class="card stack">
+        <span class="pill">Classes 2–4 · variables, decisions, loops</span>
+        <h3 class="card__title">One idea at a time</h3>
+        <p class="muted">The same teaching for all 42 languages, with code in yours: naming values, choosing a branch, stopping a loop at the right place.</p>
+      </div>
+      <div class="card stack">
+        <span class="pill">Classes 5–6 · functions, collections</span>
+        <h3 class="card__title">Then understand the wrong answer</h3>
+        <p class="muted">Package a step, keep many values, and meet one question that explains why an answer was wrong instead of just marking it wrong.</p>
+      </div>
+    </div>
+    <p class="caption">Already know some of it? Skip any class, or open the class list and pick one. The search box understands “variables in Java” and “Docker”.</p>
+  </section>
+
+  <div class="stack">
+    <a class="btn btn-primary btn-lg" href="language.html?lang=python" data-start-cta><span data-start-label>Start with Python · introduction first</span></a>
+    <a class="link-quiet" href="placement.html">I already code — check what I know instead</a>
+    <p class="caption" data-start-resume hidden></p>
+    <p class="caption">New to programming? Pick any language and read its introduction. Python is the gentlest first choice if you have no preference.</p>
+  </div>
+</main>
+
+<footer class="site-footer" id="demo-note">
+  <div class="container">
+    Static prototype · demo data only · <code>tokens.css</code> is generated by <code>scripts/build_tokens.py</code>.
+  </div>
+</footer>
+
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  <script src="assets/curriculum.js?v=20" defer></script>
+  <script src="assets/topics.js" defer></script>
+<script src="assets/app.js?v=45" defer></script>
+</body>
+</html>

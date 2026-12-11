@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Range boundaries · concept primer · Whyline prototype</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css?v=14">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 17.5h5l3-5.5h4l3.8-5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2.2" fill="currentColor"/></svg></span>
+    Whyline <span class="pill">prototype</span>
+  </a>
+  <nav class="site-nav" aria-label="Prototype screens">
+    <a href="start.html">Start</a>
+    <a href="course.html">Classes</a>
+    <a href="start-result.html">Result</a>
+    <a href="lesson.html">Lesson</a>
+    <a href="practice.html">Practice</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <div class="header-tools">
+    <div data-search-mount></div>
+    <div data-session-mount></div>
+    <div data-account-mount></div>
+    <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="dashboard.html">Programming fundamentals</a>
+    <span aria-hidden="true">/</span>
+    <a href="course.html">Class 4 · Loops</a>
+    <span aria-hidden="true">/</span>
+    <span>Range boundaries</span>
+  </nav>
+
+  <div class="intro-layout" style="margin-block-start: var(--space-4)">
+    <article class="stack stack--lg">
+      <header class="stack">
+        <div class="cluster">
+          <span class="pill">Loops · class 4 of 6</span>
+          <span class="pill">Primer · 2 min</span>
+          <div data-language-catalog="compact"></div>
+        </div>
+        <h1 class="page-title">Range boundaries</h1>
+        <p class="page-lead">The number you write in a loop bound is the first number that does <em>not</em> run. Get this one rule and most off-by-one bugs stop happening.</p>
+        <p class="page-intent"><strong>What you'll do:</strong> read why a loop stops one short and follow a four-step trace — about two minutes — then take one question on the next screen. No score.</p>
+        <p class="caption" id="code-note" hidden></p>
+      </header>
+
+      <section class="callout callout--info" aria-labelledby="why-title">
+        <p class="callout__title" id="why-title">Why this is worth 2 minutes</p>
+        <p>Boundary errors are the most common loop bug, and they survive tests that use friendly numbers. This rule also unlocks functions, collections, and every “walk the list” pattern after them.</p>
+      </section>
+
+      <section class="stack" aria-labelledby="model-title">
+        <h2 class="section-title" id="model-title">The model</h2>
+        <div class="prose stack">
+          <p><code>range(start, stop)</code> produces <code>start</code>, <code>start + 1</code>, … and stops <strong>before</strong> <code>stop</code>. So <code>range(1, 5)</code> gives 1, 2, 3, 4 — four values, four runs of the body.</p>
+        </div>
+        <pre class="code"><code>for i in range(1, 5):
+    print(i)      # 1, 2, 3, 4 — never 5
+print("done")    # runs once, after the loop</code></pre>
+        <p class="caption">The loop asks “is <code>i &lt; 5</code>?” before every pass. At 5 the answer is no, so the body is skipped: the value is reached, not run.</p>
+        <div class="viz-mount" data-viz="loops"></div>
+      </section>
+
+      <section class="worked-example" aria-labelledby="worked-title">
+        <h2 class="subsection-title" id="worked-title">Trace it before you run it</h2>
+        <div class="subgoal"><span class="subgoal__n">1</span><span>Write the values the range produces: 1, 2, 3, 4.</span></div>
+        <div class="subgoal"><span class="subgoal__n">2</span><span>Count them. Four values means four passes of the body.</span></div>
+        <div class="subgoal"><span class="subgoal__n">3</span><span>Check the moment before the fifth pass: <code>i</code> is 5, the test fails, the loop exits.</span></div>
+        <div class="subgoal"><span class="subgoal__n">4</span><span>Predict the total: 1 + 2 + 3 + 4 = 10, not 15.</span></div>
+      </section>
+
+      <section class="stack" aria-labelledby="trap-title">
+        <h2 class="section-title" id="trap-title">Where people slip</h2>
+        <div class="callout callout--warning">
+          <p class="callout__title">“It reaches 5, so it runs 5 times.”</p>
+          <p>Reaching a value is not running with it. The loop reaches 5 only to fail the check. If you need five runs, the bound must be 6 — or the condition <code>i &lt;= 5</code> in the languages that use one.</p>
+        </div>
+      </section>
+
+      <section class="stack" aria-labelledby="able-title">
+        <h2 class="section-title" id="able-title">After this, you can</h2>
+        <ul class="list-plain">
+          <li><span class="badge__mark" aria-hidden="true">✓</span> Predict the run count of a <code>range</code> loop without executing it.</li>
+          <li><span class="badge__mark" aria-hidden="true">✓</span> Spot the off-by-one when a sum is short by one term.</li>
+          <li><span class="badge__mark" aria-hidden="true">✓</span> Translate the rule across Python, JavaScript, Java and C++.</li>
+        </ul>
+      </section>
+
+      <div class="stack">
+        <a class="btn btn-primary btn-lg" href="practice.html?concept=loops" data-start-cta>Start with one question</a>
+        <div class="cluster">
+          <a class="btn btn-secondary" href="lesson.html" data-start-cta>Open the interactive lesson</a>
+          <a class="btn btn-ghost" href="practice.html?concept=loops" data-start-cta>I know this — test me</a>
+        </div>
+        <p class="caption">One question, then the reason behind your answer. Your result is saved on this device and appears on the dashboard.</p>
+      </div>
+    </article>
+
+    <aside class="intro-aside stack" aria-label="Concept context">
+      <section class="card stack" aria-labelledby="terms-title">
+        <h2 class="card__title" id="terms-title">Key terms</h2>
+        <dl class="keyterms">
+          <dt>start</dt><dd>First value produced. Included.</dd>
+          <dt>stop</dt><dd>Boundary. Never produced.</dd>
+          <dt>exclusive bound</dt><dd>A bound that is not part of the range.</dd>
+          <dt>iteration</dt><dd>One pass of the loop body.</dd>
+        </dl>
+      </section>
+
+      <section class="card stack" aria-labelledby="position-title">
+        <h2 class="card__title" id="position-title">Path position</h2>
+        <p class="caption">Class 4 of 6 · Loops and boundaries</p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="3 of 6 classes cleared">
+          <span class="progress__fill" style="width: 50%"></span>
+        </div>
+        <p class="caption">Three classes are behind you. Functions and collections come after this one.</p>
+      </section>
+
+      <p class="callout callout--info" id="intro-scope" hidden></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer" id="demo-note">
+  <div class="container">
+    Static prototype · demo data only · <code>tokens.css</code> is generated by <code>scripts/build_tokens.py</code>.
+  </div>
+</footer>
+
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  <script src="assets/curriculum.js?v=20" defer></script>
+  <script src="assets/topics.js" defer></script>
+  <script src="assets/visuals.js?v=2" defer></script>
+<script src="assets/app.js?v=45" defer></script>
+</body>
+</html>
