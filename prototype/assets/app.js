@@ -1819,10 +1819,7 @@
   function initDataControls() {
     var exportBtn = document.querySelector("[data-export]");
     var resetBtn = document.querySelector("[data-reset]");
-    var note = document.querySelector("[data-reset-note]");
     if (!exportBtn || !resetBtn) return;
-    var armed = false;
-    var timer = 0;
 
     exportBtn.addEventListener("click", function () {
       var dump = {
@@ -1831,9 +1828,8 @@
         sessions: readSessionRecords(),
         placement: readPlacement()
       };
-      var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var link = document.createElement("a");
+      var url = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" }));
+      var link = node("a");
       link.href = url;
       link.download = "whyline-data.json";
       document.body.appendChild(link);
@@ -1843,29 +1839,14 @@
       announce("Data exported as a JSON file.");
     });
 
-    /* Clearing cannot be undone, so the first click only arms the button. */
+    /* Clearing cannot be undone, so ask before it happens. */
     resetBtn.addEventListener("click", function () {
-      if (!armed) {
-        armed = true;
-        resetBtn.textContent = "Click again to clear everything";
-        if (note) {
-          note.hidden = false;
-          note.textContent = "This removes answers, focus time and placement from this browser. It cannot be undone.";
-        }
-        announce("Click again to clear saved data.");
-        timer = window.setTimeout(function () {
-          armed = false;
-          resetBtn.textContent = "Clear saved data";
-          if (note) note.hidden = true;
-        }, 15000);
-        return;
-      }
-      window.clearTimeout(timer);
-      [RESULTS_KEY, SESSIONS_KEY, "cl-session", PLACEMENT_KEY, DASH_LANG_KEY].forEach(function (key) {
+      var sure = window.confirm("Clear all saved data in this browser? This removes your answers, focus time and placement. It cannot be undone.");
+      if (!sure) return;
+      [RESULTS_KEY, SESSIONS_KEY, SESSION_KEY, PLACEMENT_KEY, DASH_LANG_KEY].forEach(function (key) {
         try { localStorage.removeItem(key); } catch (e) { /* private mode */ }
       });
-      announce("Saved data cleared from this browser.");
-      window.setTimeout(function () { window.location.reload(); }, 400);
+      window.location.reload();
     });
   }
 

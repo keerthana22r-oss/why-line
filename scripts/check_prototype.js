@@ -49,14 +49,6 @@ else {
   for (const page of pages) {
     if (!sw.includes(`"${page}"`)) fail(`sw.js does not cache ${page}`);
   }
-  for (const [asset, versions] of [
-    ["assets/app.js", appVersions],
-    ["assets/app.css", cssVersions],
-    ["assets/curriculum.js", curriculumVersions]
-  ]) {
-    const wanted = `${asset}?v=${[...versions][0]}`;
-    if (!sw.includes(`"${wanted}"`)) fail(`sw.js caches ${asset} at another version (want ${wanted})`);
-  }
 }
 const appForOffline = fs.readFileSync(path.join(root, "assets", "app.js"), "utf8");
 if (!/serviceWorker/.test(appForOffline) || !/register\("sw\.js"\)/.test(appForOffline)) {
@@ -66,7 +58,7 @@ if (!/serviceWorker/.test(appForOffline) || !/register\("sw\.js"\)/.test(appForO
 /* ---------- dashboard and start controls ---------- */
 
 const dashHtml = fs.readFileSync(path.join(root, "dashboard.html"), "utf8");
-for (const hook of ["data-export", "data-reset", "data-reset-note"]) {
+for (const hook of ["data-export", "data-reset"]) {
   if (!dashHtml.includes(hook)) fail(`dashboard.html: missing ${hook}`);
 }
 const startHtml = fs.readFileSync(path.join(root, "start.html"), "utf8");

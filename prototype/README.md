@@ -17,7 +17,7 @@ Then open <http://localhost:3000/>. The index page links to all six screens plus
 
 No install, no build tool, no framework, no network calls.
 
-Once one page has loaded, `sw.js` keeps the pages and assets on the device, so the prototype also opens with no connection. HTML is network-first and assets are cache-first with a background refresh, so a new build shows at once and an edited `?v=` arrives on the next visit.
+Once one page has loaded, `sw.js` keeps the twelve pages at install and every other file a page loads on first use, so the prototype also opens with no connection. HTML is network-first and assets are cache-first with a background refresh, so a new build shows at once. A link with `?concept=…` or `?lang=…` opens the same cached page offline, because the query stays in the address bar and the page reads it.
 
 ## Screens
 
@@ -58,7 +58,7 @@ Every page shares three pieces of chrome, added from the founder sketch and spec
 - Checking a practice answer writes a real record to `cl-results` on the device: concept, class title and number, language, answer, correctness, unsure flag, hints used, timestamp — and the explanation the learner was shown (the question, why the chosen answer fails, what is true instead, the rule to keep), so the dashboard can repeat it later. Re-submitting the same answer does not add a second record. The feedback panel names what was saved and what is still needed for mastery.
 - A correct answer reveals the **next class** as the next stage (or the course page after collections). Mastery still needs two correct answers on different days.
 - **Returning to the start page** shows “Continue class N · language” for the last class answered on the device, with a note naming it; choosing another language there switches the button back to that language's introduction.
-- **The saved-data card** on the dashboard offers an **export** (one JSON file of answers, focus time and placement) and a two-click **clear**, which removes answers, focus time and placement from the browser. Clearing cannot be undone, and the second click says so.
+- **The saved-data card** on the dashboard offers an **export** (one JSON file of answers, focus time and placement) and a **clear**. Clear asks for confirmation, then removes answers, focus time and placement from the browser; it cannot be undone.
 - **The six-question check feeds the dashboard.** With no saved answers, the next-up card starts at the first class the check left shaky, then the first one left blank, in the language of the check, and says which it is.
 - Every finished or ended lock-in appends to `cl-sessions`; the dialog and the dashboard show the **total time locked in this calendar month**.
 
@@ -99,7 +99,7 @@ Every class and topic carries a diagram next to the prose, because some ideas su
 
 ## Checks
 
-`node scripts/check_prototype.js` from the repository root needs no dependencies: it validates every page's asset references and cache versions, the offline cache in `sw.js` (every page listed, versions matching), the dashboard's export and clear controls, the start button's resume hooks, the shape of all six checks (and each per-language variant: exactly one correct option, real feedback, a caption on every shared/neutral variant), and that each catalog tier matches the samples behind it. It exits non-zero with a list of problems.
+`node scripts/check_prototype.js` from the repository root needs no dependencies: it validates every page's asset references and cache versions, the offline cache in `sw.js` (every page listed), the dashboard's export and clear controls, the start button's resume hooks, the shape of all six checks (and each per-language variant: exactly one correct option, real feedback, a caption on every shared/neutral variant), and that each catalog tier matches the samples behind it. It exits non-zero with a list of problems.
 
 ## Known gaps (deliberate)
 

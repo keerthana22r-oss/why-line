@@ -1,13 +1,11 @@
-/* Whyline offline cache. The prototype is static, so after one visit every
-   page and asset it uses can be kept on the device.
-   HTML is network-first, so a new build shows at once. Assets are served from
-   the cache and refreshed in the background, so a changed ?v= arrives on the
-   next visit. No request leaves this origin. */
+/* Whyline offline cache. The twelve pages are kept at install. Anything else a
+   page loads — CSS, JS, fonts, images — is kept the first time it is fetched.
+   HTML is network-first, so a new build shows at once. No request leaves this
+   origin. */
 
 const CACHE = "whyline-v1";
 
-const CORE = [
-  "./",
+const PAGES = [
   "index.html",
   "start.html",
   "language.html",
@@ -19,26 +17,14 @@ const CORE = [
   "intro.html",
   "lesson.html",
   "practice.html",
-  "dashboard.html",
-  "assets/tokens.css",
-  "assets/app.css?v=14",
-  "assets/curriculum.js?v=20",
-  "assets/topics.js",
-  "assets/language-intros.js",
-  "assets/visuals.js?v=2",
-  "assets/app.js?v=45",
-  "assets/favicon.svg",
-  "site.webmanifest",
-  "assets/icons/favicon-32.png",
-  "assets/apple-touch-icon.png"
+  "dashboard.html"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.all(CORE.map((url) =>
-        fetch(url).then((response) => response.ok ? cache.put(url, response) : null).catch(() => null)
-      )))
+      /* One page at a time, so one slow or missing file cannot stop the rest. */
+      .then((cache) => Promise.all(PAGES.map((page) => cache.add(page).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -63,7 +49,9 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match(request).then((hit) => hit || caches.match("index.html")))
+        /* A cached page answers any query string: ?concept=… and ?lang=…
+           stay in the address bar and the page reads them itself. */
+        .catch(() => caches.match(request, { ignoreSearch: true }).then((hit) => hit || caches.match("index.html")))
     );
     return;
   }
