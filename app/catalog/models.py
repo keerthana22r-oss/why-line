@@ -40,6 +40,7 @@ class Concept(models.Model):
     task = models.TextField(blank=True)
     takeaway = models.TextField(blank=True)
     terms = models.JSONField(default=list, help_text="List of [term, definition] pairs.")
+    deep = models.JSONField(default=dict, blank=True, help_text="Optional {'href', 'label'} link to a longer primer.")
     prerequisites = models.ManyToManyField("self", blank=True, symmetrical=False)
     review_after_days = models.PositiveSmallIntegerField(default=3)
 
@@ -64,6 +65,7 @@ class Variant(models.Model):
     concept = models.ForeignKey(Concept, on_delete=models.CASCADE, related_name="variants")
     language = models.ForeignKey(Language, on_delete=models.CASCADE, related_name="variants")
     code = models.JSONField(default=list, help_text="Lines of code.")
+    check_code = models.JSONField(default=list, blank=True, help_text="Check snippet, when it differs from the class sample.")
     note = models.TextField(blank=True)
     reference = models.CharField(max_length=40, blank=True, help_text="Interpreter or compiler the sample was checked against.")
     checked_on = models.DateField(null=True, blank=True)

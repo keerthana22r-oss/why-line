@@ -82,6 +82,9 @@ class Command(BaseCommand):
             for pair in concept.get("terms") or []:
                 if not isinstance(pair, list) or len(pair) != 2:
                     errors.append(f"{name}: every term must be a [term, definition] pair")
+            deep = concept.get("deep")
+            if deep and (not isinstance(deep, dict) or not deep.get("href") or not deep.get("label")):
+                errors.append(f"{name}: deep needs a href and a label")
 
             variant_languages = set()
             for variant in concept.get("variants") or []:

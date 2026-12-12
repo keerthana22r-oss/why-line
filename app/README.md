@@ -1,7 +1,7 @@
 # M1 — Django + DRF skeleton
 
-The first application code. It holds the content schema as models, imports the
-prototype's authored lessons, and renders one class page from the database.
+The first application code. It holds the content schema as models, projects
+the YAML content into the database, and renders one class page from the database.
 
 ## Run it
 
@@ -10,7 +10,7 @@ cd app
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python manage.py migrate
-.venv/bin/python manage.py import_content     # needs node, reads ../prototype/assets
+.venv/bin/python manage.py import_content     # reads ../content YAML
 .venv/bin/python manage.py runserver 8000
 ```
 
@@ -49,6 +49,8 @@ python manage.py lint_content     # check before import; non-zero on error
 python manage.py lint_content --strict   # warnings become errors
 python manage.py import_content   # YAML -> database
 python manage.py export_content   # database -> YAML (overwrites the files)
+python manage.py build_curriculum # YAML -> prototype/assets/curriculum.js
+python manage.py test catalog     # import, lint, export and the generated file
 ```
 
 The linter enforces the rules in [content-schema.md](../docs/product/content-schema.md) §5:
@@ -64,21 +66,27 @@ language has no variant. Seventy-two options on the language and neutral
 variants are still unkeyed; `lint_content` reports them as warnings, so the gap
 is visible instead of hidden. They are the next authoring job.
 
-## How the import works
+## YAML is the only source
 
-`scripts/dump_content.js` loads `prototype/assets/curriculum.js` and the
-language catalog from `app.js` in node, and prints JSON. The
-`import_content` command projects that JSON onto the models:
+The prototype keeps no lessons of its own. `build_curriculum` reads `content/`
+and writes `prototype/assets/curriculum.js`, so the page and the database show
+the same content. The generated file says so at the top; edit the YAML and run
+the command again.
 
-- `Concept` ← `classes[]` (prose, trap, task, terms, takeaway)
-- `Variant` ← `samples[lang][class]` (102 rows: 42 first programs, 12 for classes 2–6)
-- `Question` ← each class check: one base (Python's form), one neutral form where
-  the class has `shared`, and one per language in `checkBy` (30 questions)
+The import projects the YAML onto the models:
+
+- `Concept` ← the concept file (prose, trap, task, terms, takeaway, deep link)
+- `Variant` ← `variants[]` (102 rows: 42 first programs, 12 for classes 2–6)
+- `Question` ← `questions[]`: one base, one neutral form where the class has one,
+  and one per language form (30 questions)
 - `Option` ← the authored choices with their `why` text (120 rows)
 
-The prototype stays the source of truth for M1, so the two cannot disagree.
+A language variant can carry `check_code`: the snippet the shared check shows
+in that language when the code differs from the class sample. The generator
+uses it for `codeBy`.
+
 A re-import replaces a concept's variants and questions instead of duplicating
-them. Move authoring into YAML when M2 starts.
+them.
 
 ## What is real
 
@@ -95,17 +103,19 @@ them. Move authoring into YAML when M2 starts.
 - No submit button on the page and no feedback panel; saving from the page is M3.
 - No accounts: `learner_key` is a device string for now.
 - 72 of the 90 wrong options still have no misconception key (see above).
-- The prototype still holds a copy of the content; `export_content` is the way
-  to see when the two drift. In M2's second half the prototype becomes
-  read-only and YAML is the only source.
-- No tests, no Postgres, no deploy config.
+- No Postgres, no deploy config.
 
 ## Checks run
 
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
+.venv/bin/python manage.py test catalog            # 2 tests: round trip, generated file
+.venv/bin/python manage.py build_curriculum --check
 ```
+
+The round-trip test imports the YAML, lints it and exports it to a temporary
+folder. The exported tree must be byte-for-byte the same as `content/`.
 
 All six class pages, the index and the three read endpoints returned 200; the
 attempt route returned 201 with the authored `why` text.

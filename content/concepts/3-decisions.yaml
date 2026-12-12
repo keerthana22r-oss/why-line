@@ -35,6 +35,16 @@ variants:
   - '} else {'
   - '    Console.WriteLine("try again");'
   - '}'
+  check_code:
+  - int score = 60;
+  - ''
+  - if (score > 60) {
+  - '    Console.WriteLine("A");'
+  - '} else if (score > 50) {'
+  - '    Console.WriteLine("B");'
+  - '} else {'
+  - '    Console.WriteLine("C");'
+  - '}'
   note: Braces are the block, and the test goes in parentheses.
   reference: ''
   checked_on: null
@@ -46,6 +56,16 @@ variants:
   - '    std::cout << "pass\n";'
   - '} else {'
   - '    std::cout << "try again\n";'
+  - '}'
+  check_code:
+  - int score = 60;
+  - ''
+  - if (score > 60) {
+  - '    std::cout << "A\n";'
+  - '} else if (score > 50) {'
+  - '    std::cout << "B\n";'
+  - '} else {'
+  - '    std::cout << "C\n";'
   - '}'
   note: Braces are the block; a single statement can omit them, which invites bugs.
   reference: ''
@@ -59,6 +79,16 @@ variants:
   - '} else {'
   - '    fmt.Println("try again")'
   - '}'
+  check_code:
+  - score := 60
+  - ''
+  - if score > 60 {
+  - '    fmt.Println("A")'
+  - '} else if score > 50 {'
+  - '    fmt.Println("B")'
+  - '} else {'
+  - '    fmt.Println("C")'
+  - '}'
   note: No parentheses around the test, and the opening brace must stay on the same line.
   reference: ''
   checked_on: null
@@ -70,6 +100,16 @@ variants:
   - '    System.out.println("pass");'
   - '} else {'
   - '    System.out.println("try again");'
+  - '}'
+  check_code:
+  - int score = 60;
+  - ''
+  - if (score > 60) {
+  - '    System.out.println("A");'
+  - '} else if (score > 50) {'
+  - '    System.out.println("B");'
+  - '} else {'
+  - '    System.out.println("C");'
   - '}'
   note: Braces are the block, and the test goes in parentheses.
   reference: ''
@@ -83,6 +123,16 @@ variants:
   - '} else {'
   - '  console.log("try again");'
   - '}'
+  check_code:
+  - const score = 60;
+  - ''
+  - if (score > 60) {
+  - '  console.log("A");'
+  - '} else if (score > 50) {'
+  - '  console.log("B");'
+  - '} else {'
+  - '  console.log("C");'
+  - '}'
   note: Braces are the block, and the test goes in parentheses.
   reference: ''
   checked_on: null
@@ -95,6 +145,16 @@ variants:
   - '} else {'
   - '    println("try again")'
   - '}'
+  check_code:
+  - val score = 60
+  - ''
+  - if (score > 60) {
+  - '    println("A")'
+  - '} else if (score > 50) {'
+  - '    println("B")'
+  - '} else {'
+  - '    println("C")'
+  - '}'
   note: if is an expression here too, so it can hand a value back.
   reference: ''
   checked_on: null
@@ -106,6 +166,16 @@ variants:
   - '    echo "pass\n";'
   - '} else {'
   - '    echo "try again\n";'
+  - '}'
+  check_code:
+  - $score = 60;
+  - ''
+  - if ($score > 60) {
+  - '    echo "A\n";'
+  - '} elseif ($score > 50) {'
+  - '    echo "B\n";'
+  - '} else {'
+  - '    echo "C\n";'
   - '}'
   note: Braces are optional for a single statement; write them anyway.
   reference: ''
@@ -130,6 +200,16 @@ variants:
   - else
   - '  puts "try again"'
   - end
+  check_code:
+  - score = 60
+  - ''
+  - if score > 60
+  - '  puts "A"'
+  - elsif score > 50
+  - '  puts "B"'
+  - else
+  - '  puts "C"'
+  - end
   note: No parentheses and no colon; end closes the block.
   reference: ''
   checked_on: null
@@ -141,6 +221,16 @@ variants:
   - '    println!("pass");'
   - '} else {'
   - '    println!("try again");'
+  - '}'
+  check_code:
+  - let score = 60;
+  - ''
+  - if score > 60 {
+  - '    println!("A");'
+  - '} else if score > 50 {'
+  - '    println!("B");'
+  - '} else {'
+  - '    println!("C");'
   - '}'
   note: if is an expression, so it can produce a value instead of just running a block.
   reference: ''
@@ -154,6 +244,16 @@ variants:
   - '} else {'
   - '    print("try again")'
   - '}'
+  check_code:
+  - let score = 60
+  - ''
+  - if score > 60 {
+  - '    print("A")'
+  - '} else if score > 50 {'
+  - '    print("B")'
+  - '} else {'
+  - '    print("C")'
+  - '}'
   note: Parentheses around the test are optional; the braces are not.
   reference: ''
   checked_on: null
@@ -165,6 +265,16 @@ variants:
   - '  console.log("pass");'
   - '} else {'
   - '  console.log("try again");'
+  - '}'
+  check_code:
+  - 'const score: number = 60;'
+  - ''
+  - if (score > 60) {
+  - '  console.log("A");'
+  - '} else if (score > 50) {'
+  - '  console.log("B");'
+  - '} else {'
+  - '  console.log("C");'
   - '}'
   note: The type sits on the declaration; braces and parentheses are the same as JavaScript.
   reference: ''

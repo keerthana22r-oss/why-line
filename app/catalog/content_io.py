@@ -23,7 +23,7 @@ MISCONCEPTIONS_FILE = pathlib.Path("content") / "misconceptions.yaml"
 
 
 def concept_to_dict(concept) -> dict:
-    return {
+    data = {
         "slug": concept.slug,
         "number": concept.number,
         "short": concept.short,
@@ -36,19 +36,34 @@ def concept_to_dict(concept) -> dict:
         "task": concept.task,
         "takeaway": concept.takeaway,
         "terms": [list(pair) for pair in (concept.terms or [])],
-        "review_after_days": concept.review_after_days,
-        "variants": [
-            {
-                "language": variant.language_id,
-                "code": list(variant.code or []),
-                "note": variant.note,
-                "reference": variant.reference,
-                "checked_on": variant.checked_on.isoformat() if variant.checked_on else None,
-            }
-            for variant in concept.variants.select_related("language").order_by("language__name")
-        ],
-        "questions": [question_to_dict(question) for question in _ordered_questions(concept)],
     }
+    if concept.deep:
+        data["deep"] = dict(concept.deep)
+    data.update(
+        {
+            "review_after_days": concept.review_after_days,
+            "variants": [
+                variant_to_dict(variant)
+                for variant in concept.variants.select_related("language").order_by("language__name")
+            ],
+            "questions": [question_to_dict(question) for question in _ordered_questions(concept)],
+        }
+    )
+    return data
+
+
+def variant_to_dict(variant) -> dict:
+    data = {"language": variant.language_id, "code": list(variant.code or [])}
+    if variant.check_code:
+        data["check_code"] = list(variant.check_code)
+    data.update(
+        {
+            "note": variant.note,
+            "reference": variant.reference,
+            "checked_on": variant.checked_on.isoformat() if variant.checked_on else None,
+        }
+    )
+    return data
 
 
 def question_to_dict(question) -> dict:
@@ -184,6 +199,7 @@ def apply_concept(data, misconceptions: dict) -> dict:
             "task": data.get("task", ""),
             "takeaway": data.get("takeaway", ""),
             "terms": data.get("terms") or [],
+            "deep": data.get("deep") or {},
             "review_after_days": data.get("review_after_days", 3),
         },
     )
@@ -199,6 +215,7 @@ def apply_concept(data, misconceptions: dict) -> dict:
             concept=concept,
             language=language,
             code=variant.get("code") or [],
+            check_code=variant.get("check_code") or [],
             note=variant.get("note", ""),
             reference=variant.get("reference", ""),
             checked_on=variant.get("checked_on"),
@@ -246,73 +263,3 @@ def apply_concept(data, misconceptions: dict) -> dict:
 
     return {"concepts": 1, "variants": variants, "questions": questions, "options": options}
 
-
-# ------------------------------------------------- from the prototype
-
-
-def concept_from_lesson(lesson, samples) -> dict:
-    """Convert one prototype class into the YAML shape, so M1 content moves across."""
-    check = lesson.get("check") or {}
-    trap = lesson.get("trap") or {}
-    variants = []
-    for language_id, pack in samples.items():
-        sample = pack.get(lesson["id"])
-        if not sample or not sample.get("code"):
-            continue
-        variants.append({"language": language_id, "code": sample["code"], "note": sample.get("note", "")})
-
-    questions = [_question_from_check(check, None, "base")]
-    if check.get("shared"):
-        questions.append(_question_from_check(check["shared"], None, "neutral"))
-    for language_id, own in (check.get("checkBy") or {}).items():
-        questions.append(_question_from_check(own, language_id, "language"))
-
-    return {
-        "slug": lesson["id"],
-        "number": lesson["n"],
-        "short": lesson.get("short", ""),
-        "title": lesson.get("title", ""),
-        "kicker": lesson.get("kicker", ""),
-        "minutes": lesson.get("minutes", 5),
-        "goal": lesson.get("goal", ""),
-        "teach": lesson.get("teach") or [],
-        "trap": {"claim": trap.get("claim", ""), "explain": trap.get("explain", "")},
-        "task": lesson.get("tryIt", ""),
-        "takeaway": check.get("takeaway", ""),
-        "terms": lesson.get("terms") or [],
-        "review_after_days": 3,
-        "variants": variants,
-        "questions": questions,
-    }
-
-
-def _question_from_check(check, language_id, kind) -> dict:
-    unsure = check.get("unsure") or {}
-    solution = check.get("solution") or {}
-    return {
-        "kind": kind,
-        "language": language_id,
-        "answer_type": "multiple_choice",
-        "prompt": check.get("q") or check.get("prompt", ""),
-        "code": check.get("code") or [],
-        "note": check.get("note", ""),
-        "unsure": {"label": unsure.get("label", ""), "blocks": unsure.get("blocks") or []}
-        if isinstance(unsure, dict) and unsure.get("label")
-        else None,
-        "hints": check.get("hints") or [],
-        "solution": {"code": solution.get("code") or [], "note": solution.get("note", "")}
-        if isinstance(solution, dict) and (solution.get("code") or solution.get("note"))
-        else None,
-        "takeaway": check.get("takeaway", ""),
-        "reasoning_only": kind == "neutral",
-        "options": [
-            {
-                "label": option.get("label", ""),
-                "correct": option.get("correct") is True,
-                "why": option.get("why", ""),
-                "blocks": option.get("blocks") or [],
-                "misconception": None,
-            }
-            for option in check.get("options") or []
-        ],
-    }

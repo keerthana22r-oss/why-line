@@ -4,7 +4,7 @@
 >
 > **Naming:** *Whyline* is the product name. *Concept Lab* survives only as the internal codename for the static prototype and repo identifiers — it is not learner-facing copy.
 
-**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) signed off — [PRD](docs/product/PRD.md) plus the five decisions in [decisions.md](docs/product/decisions.md); Phase 3 (UI/UX) delivered as the static prototype in [prototype/](prototype/README.md); Phase 4 (Architecture) fixes the stack, data model and content schema in [content-schema.md](docs/product/content-schema.md); Phase 5 has begun — **M1 is running in [app/](app/README.md)**: Django + DRF, the schema as models, the prototype content imported, and one class page rendered from the database. M2 has started: content now lives as YAML in [content/](content/), with `lint_content`, `import_content` and `export_content` around it, and 17 authored misconception keys.**
+**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) signed off — [PRD](docs/product/PRD.md) plus the five decisions in [decisions.md](docs/product/decisions.md); Phase 3 (UI/UX) delivered as the static prototype in [prototype/](prototype/README.md); Phase 4 (Architecture) fixes the stack, data model and content schema in [content-schema.md](docs/product/content-schema.md); Phase 5 has begun — **M1 is running in [app/](app/README.md)**: Django + DRF, the schema as models, the prototype content imported, and one class page rendered from the database. M2 has started: content now lives as YAML in [content/](content/), and that YAML is the only authoring source. `lint_content`, `import_content` and `export_content` sit around it, and `build_curriculum` generates the prototype's lesson file from it. 17 misconception keys are authored.**
 
 This repository holds the research and planning artefacts that should exist *before* the first line of product code. Phase 2 (Product Definition) needs a small number of decisions from you; they are at the end of this file.
 
@@ -25,7 +25,7 @@ This repository holds the research and planning artefacts that should exist *bef
 | **[content-schema.md](docs/product/content-schema.md)** | **Final content schema:** concept, variant, question, misconception, tables and API — the contract M1 is built on |
 | **[design-system.md](docs/design/design-system.md)** | **Design system:** tokens, measured contrast, typography, components, patterns, accessibility contract |
 | **[core-screens.md](docs/design/core-screens.md)** | **Implementation spec for the core screens**, with wireframes, states, keyboard behaviour, acceptance criteria, the concept primer and stored-progress rules |
-| **[app/](app/README.md)** | **M1 application skeleton:** Django + DRF, content models, the importer that reads the prototype, and the first database-rendered class page |
+| **[app/](app/README.md)** | **M1 application skeleton:** Django + DRF, content models, the importer that reads the content YAML, and the first database-rendered class page |
 | **[prototype/](prototype/README.md)** | **Clickable static prototype of the six core screens** — token-driven, dependency-free, plus global search, a 42-language catalog, a six-class tutor course (first program → variables → decisions → loops → functions → collections) with code in 12 languages, five tool topics (Docker, Kubernetes, Git, HTTP, testing), saved attempts, a focus-session dialog and a monthly locked-in total |
 
 ---
@@ -37,7 +37,7 @@ python3 scripts/build_tokens.py                 # regenerate prototype/assets/to
 cd prototype && python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Open <http://localhost:3000>. No dependencies and no build step; start at `index.html` for the review guide. `prototype/assets/tokens.css` is generated from `docs/design/tokens.json` — edit the JSON, not the CSS.
+Open <http://localhost:3000>. No dependencies and no build step; start at `index.html` for the review guide. `prototype/assets/tokens.css` is generated from `docs/design/tokens.json` — edit the JSON, not the CSS. `prototype/assets/curriculum.js` is generated from `content/` by the Django command `build_curriculum` — edit the YAML, not the JS.
 
 ---
 

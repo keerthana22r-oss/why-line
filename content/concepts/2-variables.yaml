@@ -28,6 +28,9 @@ terms:
   - Pointing the same name at a new value.
 - - comparison
   - Asking whether two values are equal.
+deep:
+  href: variables.html
+  label: Variables and values — the longer primer
 review_after_days: 3
 variants:
 - language: csharp
@@ -37,6 +40,10 @@ variants:
   - ''
   - score = 12;
   - Console.WriteLine(score);   // 12
+  check_code:
+  - int points = 3;
+  - points = points + 2;
+  - points = points * 2;
   note: var would infer int; the rules are the same.
   reference: ''
   checked_on: null
@@ -47,6 +54,10 @@ variants:
   - ''
   - score = 12;
   - std::cout << score << "\n";   // 12
+  check_code:
+  - int points = 3;
+  - points = points + 2;
+  - points = points * 2;
   note: The type is fixed at the declaration.
   reference: ''
   checked_on: null
@@ -57,6 +68,10 @@ variants:
   - ''
   - score = 12
   - fmt.Println(score)   // 12
+  check_code:
+  - points := 3
+  - points = points + 2
+  - points = points * 2
   note: := declares; = assigns to a name that already exists.
   reference: ''
   checked_on: null
@@ -67,6 +82,10 @@ variants:
   - ''
   - score = 12;
   - System.out.println(score);   // 12
+  check_code:
+  - int points = 3;
+  - points = points + 2;
+  - points = points * 2;
   note: The type is written once, at the declaration.
   reference: ''
   checked_on: null
@@ -77,6 +96,10 @@ variants:
   - ''
   - score = 12;
   - console.log(score);   // 12
+  check_code:
+  - let points = 3;
+  - points = points + 2;
+  - points = points * 2;
   note: let allows a new value; const would not.
   reference: ''
   checked_on: null
@@ -87,6 +110,10 @@ variants:
   - ''
   - score = 12
   - println(score)   // 12
+  check_code:
+  - var points = 3
+  - points = points + 2
+  - points = points * 2
   note: val is read-only; var can change.
   reference: ''
   checked_on: null
@@ -97,6 +124,10 @@ variants:
   - ''
   - $score = 12;
   - echo $score, "\n";   // 12
+  check_code:
+  - $points = 3;
+  - $points = $points + 2;
+  - $points = $points * 2;
   note: Every variable name carries a $.
   reference: ''
   checked_on: null
@@ -117,6 +148,10 @@ variants:
   - ''
   - score = 12
   - 'puts score   # 12'
+  check_code:
+  - points = 3
+  - points = points + 2
+  - points = points * 2
   note: Plain names are local variables; @score would belong to an object.
   reference: ''
   checked_on: null
@@ -127,6 +162,10 @@ variants:
   - ''
   - score = 12;
   - println!("{score}");   // 12
+  check_code:
+  - let mut points = 3;
+  - points = points + 2;
+  - points = points * 2;
   note: let is immutable by default; mut opts into a new value.
   reference: ''
   checked_on: null
@@ -137,6 +176,10 @@ variants:
   - ''
   - score = 12
   - print(score)   // 12
+  check_code:
+  - var points = 3
+  - points = points + 2
+  - points = points * 2
   note: let is a constant; var can change.
   reference: ''
   checked_on: null
@@ -145,6 +188,10 @@ variants:
   - 'let score: number = 10;'
   - score = 12;
   - console.log(score);   // 12
+  check_code:
+  - 'let points: number = 3;'
+  - points = points + 2;
+  - points = points * 2;
   note: The type is a promise the compiler checks; let still allows a new value.
   reference: ''
   checked_on: null

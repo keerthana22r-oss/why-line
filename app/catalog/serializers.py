@@ -14,7 +14,7 @@ class VariantSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Variant
-        fields = ("language", "code", "note", "reference", "checked_on")
+        fields = ("language", "code", "check_code", "note", "reference", "checked_on")
 
 
 class QuestionSerializer(serializers.ModelSerializer):
@@ -32,7 +32,7 @@ class ConceptSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Concept
-        fields = ("slug", "number", "short", "title", "kicker", "minutes", "goal", "teach", "trap_claim", "trap_explain", "task", "takeaway", "terms", "review_after_days", "variants", "questions")
+        fields = ("slug", "number", "short", "title", "kicker", "minutes", "goal", "teach", "trap_claim", "trap_explain", "task", "takeaway", "terms", "deep", "review_after_days", "variants", "questions")
 
 
 class ConceptSummarySerializer(serializers.ModelSerializer):
