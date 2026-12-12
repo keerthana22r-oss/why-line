@@ -12,6 +12,9 @@ REPO = BASE_DIR.parent
 SECRET_KEY = "dev-only-not-a-secret"
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
+# The preview proxy serves the app from its own host. CSRF needs that origin;
+# this list is for development only and production reads it from the environment.
+CSRF_TRUSTED_ORIGINS = ["https://*.freebuff.site", "https://*.agent37.app"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",

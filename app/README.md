@@ -1,7 +1,9 @@
-# M1 — Django + DRF skeleton
+# Whyline app — Django + DRF
 
-The first application code. It holds the content schema as models, projects
-the YAML content into the database, and renders one class page from the database.
+The application code. It holds the content schema as models, projects the YAML
+content into the database, and renders the class pages. M3 adds the check:
+submit an answer, read the authored feedback, save the attempt and update
+mastery.
 
 ## Run it
 
@@ -22,7 +24,8 @@ Open <http://localhost:8000/>. `admin/` needs a superuser
 | Route | What it does |
 |---|---|
 | `/` | The six classes, with counts from the database |
-| `/class/<n>/?lang=<id>` | One class: prose, the language sample, the trap, the task, terms and the read-only check |
+| `/class/<n>/?lang=<id>` | One class: prose, the language sample, the trap, the task, terms and the reasoning check |
+| `POST /class/<n>/?lang=<id>` | Saves the check answer, shows the authored feedback and updates mastery |
 | `/api/concepts/` | All concepts, with `sampled` for `?lang=` |
 | `/api/concepts/<slug>/` | One concept with every variant and question |
 | `/api/courses/<lang>/` | The six classes for a language |
@@ -93,14 +96,21 @@ them.
   migration is checked in.
 - The class page reads concepts, variants, questions and options from SQLite.
   A language with no sample shows the labelled Python version, as the
-  prototype does. A language with its own check gets its own question.
+  prototype does. A language with its own check gets its own question; one
+  without it gets the neutral form.
+- Submitting the check saves an `Attempt` with the explanation it showed and
+  the misconception key when one applies. A wrong answer shows the option's
+  `why`, the misconception name and repair, and the rule to keep.
+- Mastery is held in `ConceptState` per device and concept: a wrong or unsure
+  answer makes it shaky; a correct answer makes it shaky with high confidence;
+  a correct answer on another day makes it solid. No score is stored.
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
-  returns 201. No score is stored.
+  returns 201.
 
 ## Not built yet (on purpose)
 
-- No submit button on the page and no feedback panel; saving from the page is M3.
-- No accounts: `learner_key` is a device string for now.
+- No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
+- No hints, review queue or dashboard; those are later milestones.
 - No Postgres, no deploy config.
 
 ## Checks run
@@ -108,12 +118,13 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 2 tests: round trip, generated file
+.venv/bin/python manage.py test catalog            # 8 tests: content round trip, class check, mastery
 .venv/bin/python manage.py build_curriculum --check
 ```
 
 The round-trip test imports the YAML, lints it and exports it to a temporary
 folder. The exported tree must be byte-for-byte the same as `content/`.
 
-All six class pages, the index and the three read endpoints returned 200; the
-attempt route returned 201 with the authored `why` text.
+The class-page tests cover a wrong answer (authored repair shown), an unsure
+answer, an empty submit, a neutral fallback, and mastery turning solid after
+two correct answers on different days.

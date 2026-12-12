@@ -1,11 +1,16 @@
-"""Server-rendered pages. M1 proves one class page reads from the database."""
+"""Server-rendered pages. M3 makes the class check save an attempt and update mastery."""
+
+import uuid
 
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from . import models
 
 DEFAULT_LANGUAGE = "python"
+LEARNER_COOKIE = "whyline-learner"
+COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 
 def _language(request):
@@ -16,6 +21,31 @@ def _language(request):
     if language is None:
         raise Http404("No languages imported yet. Run: python manage.py import_content")
     return language
+
+
+def _learner_key(request):
+    """A device key until accounts arrive. The client gets it as a cookie."""
+    return request.COOKIES.get(LEARNER_COOKIE) or uuid.uuid4().hex
+
+
+def _question_for(concept, language):
+    """The language's own check, else the neutral form, else the base check."""
+    own = concept.questions.filter(language=language).prefetch_related("options").first()
+    if own:
+        return own
+    if language.id != DEFAULT_LANGUAGE:
+        neutral = concept.questions.filter(kind="neutral").prefetch_related("options").first()
+        if neutral:
+            return neutral
+    return concept.questions.filter(kind="base").prefetch_related("options").first()
+
+
+def _mastery_note(state):
+    if state.state == "solid":
+        return "This concept is solid: two correct answers on different days."
+    if state.confidence == "high":
+        return "One correct answer saved. A correct answer on another day makes this solid."
+    return "Saved. This concept is worth another look."
 
 
 def index(request):
@@ -35,23 +65,39 @@ def index(request):
 def class_page(request, number):
     language = _language(request)
     concept = get_object_or_404(models.Concept, number=number)
+    learner_key = _learner_key(request)
 
     variant = concept.variants.select_related("language").filter(language=language).first()
     fallback = None
     if variant is None:
         fallback = concept.variants.select_related("language").filter(language_id=DEFAULT_LANGUAGE).first()
 
-    question = (
-        concept.questions.filter(language=language).prefetch_related("options").first()
-        or concept.questions.filter(language__isnull=True).prefetch_related("options").first()
-    )
-    options = list(question.options.all()) if question else []
+    question = _question_for(concept, language)
+    options = list(question.options.select_related("misconception").all()) if question else []
 
-    sampled = (
-        models.Language.objects.filter(variants__concept=concept).order_by("name").distinct()
-    )
+    sampled = models.Language.objects.filter(variants__concept=concept).order_by("name").distinct()
 
-    return render(
+    feedback = None
+    selected = ""
+    correct_position = None
+    if request.method == "POST" and question:
+        selected = request.POST.get("choice", "")
+        feedback = _record_answer(request, concept, language, question, options, selected, learner_key)
+        if feedback["saved"]:
+            correct_position = next((o.position for o in options if o.correct), None)
+
+    state = models.ConceptState.objects.filter(learner_key=learner_key, concept=concept).first()
+    choices = [
+        {
+            "position": option.position,
+            "label": option.label,
+            "chosen": str(option.position) == selected,
+            "is_correct": correct_position == option.position,
+        }
+        for option in options
+    ]
+
+    response = render(
         request,
         "catalog/class.html",
         {
@@ -60,13 +106,96 @@ def class_page(request, number):
             "variant": variant,
             "fallback": fallback,
             "question": question,
-            "options": options,
+            "choices": choices,
+            "selected": selected,
+            "feedback": feedback,
+            "mastery": state,
+            "mastery_note": _mastery_note(state) if state else "",
             "sampled": sampled,
             "language_count": models.Language.objects.count(),
             "next_concept": concept.next_concept,
             "previous_concept": concept.previous_concept,
         },
     )
+    if request.COOKIES.get(LEARNER_COOKIE) != learner_key:
+        response.set_cookie(LEARNER_COOKIE, learner_key, max_age=COOKIE_MAX_AGE, httponly=True, samesite="Lax")
+    return response
+
+
+def _record_answer(request, concept, language, question, options, choice, learner_key):
+    """Save one attempt and update the concept's state. Feedback is authored."""
+    option = next((item for item in options if str(item.position) == choice), None)
+    unsure = choice == "unsure"
+
+    if not option and not unsure:
+        return {
+            "tone": "warning",
+            "title": "Pick an answer first.",
+            "saved": False,
+            "message": "Choose one option, then submit again.",
+        }
+    if unsure and not question.unsure_label:
+        return {
+            "tone": "warning",
+            "title": "This question has no “not sure” answer.",
+            "saved": False,
+            "message": "Choose one option, then submit again.",
+        }
+
+    misconception = option.misconception if option else None
+    blocks = list(option.blocks or []) if option else list(question.unsure_blocks or [])
+    attempt = models.Attempt.objects.create(
+        question=question,
+        learner_key=learner_key,
+        language=language,
+        choice=choice,
+        correct=bool(option and option.correct),
+        unsure=unsure,
+        hints_used=0,
+        explanation={
+            "question": question.prompt,
+            "why": option.why if option else "",
+            "blocks": blocks,
+            "takeaway": question.takeaway,
+            "misconception": misconception.key if misconception else "",
+        },
+    )
+
+    state, _ = models.ConceptState.objects.get_or_create(learner_key=learner_key, concept=concept)
+    if attempt.correct:
+        earlier_day = (
+            models.Attempt.objects.filter(
+                question__concept=concept,
+                learner_key=learner_key,
+                correct=True,
+                created_at__date__lt=timezone.localdate(),
+            )
+            .exclude(pk=attempt.pk)
+            .exists()
+        )
+        state.state = "solid" if earlier_day else "shaky"
+        state.confidence = "high"
+    else:
+        state.state = "shaky"
+        state.confidence = "low"
+    state.save()
+
+    if unsure:
+        tone, title = "info", "You are not sure yet."
+    elif attempt.correct:
+        tone, title = "info", "That is right."
+    else:
+        tone, title = "warning", "That is not right yet."
+    return {
+        "tone": tone,
+        "title": title,
+        "saved": True,
+        "why": option.why if option else "",
+        "blocks": blocks,
+        "takeaway": question.takeaway,
+        "misconception": misconception,
+        "mastery_note": _mastery_note(state),
+    }
 
 
 def start(request):

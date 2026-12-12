@@ -88,24 +88,61 @@
       <p class="muted">Pick the answer closest to your thinking. The feedback starts there, not at the right answer.</p>
       {% if question.note %}<p class="caption muted">{{ question.note }}</p>{% endif %}
 
-      <fieldset class="card pad stack">
-        <legend class="legend">{{ question.prompt }}</legend>
-        {% if question.code_text %}
-          <pre class="code"><code>{{ question.code_text }}</code></pre>
-        {% endif %}
-        <ul class="opts">
-          {% for option in options %}
-            <li class="opt">{{ option.label }}</li>
-          {% endfor %}
-          {% if question.unsure_label %}
-            <li class="opt opt--unsure">{{ question.unsure_label }}</li>
+      <form method="post" action="?lang={{ language.id }}" class="stack">
+        {% csrf_token %}
+        <fieldset class="card pad stack">
+          <legend class="legend">{{ question.prompt }}</legend>
+          {% if question.code_text %}
+            <pre class="code"><code>{{ question.code_text }}</code></pre>
           {% endif %}
-        </ul>
-        <p class="caption muted">
-          Read-only in M1. The write route is live at <code>POST /api/attempts</code>;
-          feedback and saving arrive with M3.
-        </p>
-      </fieldset>
+          <ul class="opts">
+            {% for option in choices %}
+              <li>
+                <label class="opt{% if option.chosen %} opt--chosen{% endif %}{% if option.is_correct %} opt--correct{% endif %}">
+                  <input type="radio" name="choice" value="{{ option.position }}"{% if option.chosen %} checked{% endif %}>
+                  <span>{{ option.label }}</span>
+                  {% if option.chosen %}<span class="opt__tag">Your answer</span>{% endif %}
+                  {% if option.is_correct and feedback.saved %}<span class="opt__tag">Correct answer</span>{% endif %}
+                </label>
+              </li>
+            {% endfor %}
+            {% if question.unsure_label %}
+              <li>
+                <label class="opt opt--unsure{% if selected == 'unsure' %} opt--chosen{% endif %}">
+                  <input type="radio" name="choice" value="unsure"{% if selected == 'unsure' %} checked{% endif %}>
+                  <span>{{ question.unsure_label }}</span>
+                  {% if selected == 'unsure' %}<span class="opt__tag">Your answer</span>{% endif %}
+                </label>
+              </li>
+            {% endif %}
+          </ul>
+          <div class="spread">
+            <p class="caption muted">Saved on this device. You can change your answer at any time.</p>
+            <button class="btn btn-primary" type="submit">Check my reasoning</button>
+          </div>
+        </fieldset>
+      </form>
+
+      {% if feedback %}
+        <div class="callout callout--{{ feedback.tone }}" role="status">
+          <p class="callout__title">{{ feedback.title }}</p>
+          {% if feedback.message %}<p>{{ feedback.message }}</p>{% endif %}
+          {% if feedback.why %}<p>{{ feedback.why }}</p>{% endif %}
+          {% if feedback.misconception %}
+            <p class="callout__title">{{ feedback.misconception.name }}</p>
+            <p>{{ feedback.misconception.repair }}</p>
+          {% endif %}
+          {% for block in feedback.blocks %}
+            <p><strong>{{ block.title }}.</strong> {{ block.text }}</p>
+          {% endfor %}
+          {% if feedback.takeaway %}<p><strong>The rule to keep.</strong> {{ feedback.takeaway }}</p>{% endif %}
+          {% if feedback.saved %}<p class="caption">{{ feedback.mastery_note }}</p>{% endif %}
+        </div>
+      {% endif %}
+
+      {% if mastery %}
+        <p class="caption muted">Your state for this class: {{ mastery.get_state_display }}{% if mastery.confidence %} · confidence {{ mastery.get_confidence_display|lower }}{% endif %}.</p>
+      {% endif %}
     </section>
   {% endif %}
 

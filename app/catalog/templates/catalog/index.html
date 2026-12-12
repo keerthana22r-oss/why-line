@@ -4,7 +4,7 @@
 
 {% block main %}
   <h1 class="headline">The six classes, read from the database</h1>
-  <p class="lede">This is the M1 skeleton. The content was imported from the prototype; the page reads it from SQLite through the models in <code>docs/product/content-schema.md</code>.</p>
+  <p class="lede">This is the M3 skeleton. The content comes from the YAML in <code>content/</code>; the page reads it from SQLite through the models in <code>docs/product/content-schema.md</code>.</p>
 
   <ul class="stack list">
     {% for concept in concepts %}
@@ -22,5 +22,5 @@
 
   <h2 class="section-title">What is in the database</h2>
   <p class="muted">{{ language_count }} languages, {{ variant_count }} code variants, {{ question_count }} questions.</p>
-  <p class="muted">Scoring, saved attempts and the review queue arrive in M3. The page and the read API are real; the submit button is not built yet.</p>
+  <p class="muted">Each class check now saves an attempt on this device and updates mastery. The review queue and the dashboard arrive in M5.</p>
 {% endblock %}
