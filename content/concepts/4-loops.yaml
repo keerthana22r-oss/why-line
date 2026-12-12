@@ -28,6 +28,134 @@ terms:
 deep:
   href: intro.html?concept=loops
   label: Range boundaries — the longer primer
+lab:
+  title: Step through the loop
+  goal: Run one pass at a time and watch the counter reach the stop value without adding it.
+  adapters:
+    python:
+      code:
+      - total = 0
+      - 'for i in range(1, 5):'
+      - '    total += i'
+      - ''
+      - print(total)
+      steps:
+      - line: 1
+        note: Start with an empty total. Nothing has been added yet.
+      - line: 2
+        variables:
+          i: 1
+          total: 0
+        note: The loop starts at 1. 1 is less than 5, so the body runs.
+      - line: 3
+        variables:
+          i: 1
+          total: 1
+        note: Add the current i to the total. 0 + 1 is 1.
+      - line: 2
+        variables:
+          i: 2
+          total: 1
+        note: The loop moves to the next value and asks again. 2 is less than 5.
+      - line: 3
+        variables:
+          i: 2
+          total: 3
+        note: Add 2. The total is now 3.
+      - line: 2
+        variables:
+          i: 3
+          total: 3
+        note: The loop asks about 3. The test still passes.
+      - line: 3
+        variables:
+          i: 3
+          total: 6
+        note: Add 3. The total is now 6.
+      - line: 2
+        variables:
+          i: 4
+          total: 6
+        note: The loop asks about 4. The test still passes.
+      - line: 3
+        variables:
+          i: 4
+          total: 10
+        note: Add 4. The total is now 10.
+      - line: 2
+        variables:
+          i: 5
+          total: 10
+        note: The loop asks about 5. 5 is not less than 5, so the body is skipped.
+      - line: 5
+        variables:
+          i: 5
+          total: 10
+        output:
+        - '10'
+        note: The program continues after the loop and prints the total.
+    javascript:
+      code:
+      - let total = 0;
+      - for (let i = 1; i < 5; i++) {
+      - '  total += i;'
+      - '}'
+      - console.log(total);
+      steps:
+      - line: 1
+        note: Start with an empty total. Nothing has been added yet.
+      - line: 2
+        variables:
+          i: 1
+          total: 0
+        note: The loop creates i with 1 and tests it. 1 is less than 5, so the body runs.
+      - line: 3
+        variables:
+          i: 1
+          total: 1
+        note: Add the current i to the total. 0 + 1 is 1.
+      - line: 2
+        variables:
+          i: 2
+          total: 1
+        note: After the body, i++ raises i to 2. The test passes again.
+      - line: 3
+        variables:
+          i: 2
+          total: 3
+        note: Add 2. The total is now 3.
+      - line: 2
+        variables:
+          i: 3
+          total: 3
+        note: The loop asks about 3. The test still passes.
+      - line: 3
+        variables:
+          i: 3
+          total: 6
+        note: Add 3. The total is now 6.
+      - line: 2
+        variables:
+          i: 4
+          total: 6
+        note: The loop asks about 4. The test still passes.
+      - line: 3
+        variables:
+          i: 4
+          total: 10
+        note: Add 4. The total is now 10.
+      - line: 2
+        variables:
+          i: 5
+          total: 10
+        note: The loop asks about 5. 5 is not less than 5, so the body is skipped.
+      - line: 5
+        variables:
+          i: 5
+          total: 10
+        output:
+        - '10'
+        note: The program continues after the loop and prints the total.
 review_after_days: 3
 variants:
 - language: csharp

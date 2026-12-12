@@ -26,6 +26,7 @@ Open <http://localhost:8000/>. `admin/` needs a superuser
 | `/` | The six classes, with counts from the database |
 | `/class/<n>/?lang=<id>` | One class: prose, the language sample, the trap, the task, terms and the reasoning check |
 | `POST /class/<n>/?lang=<id>` | Saves the check answer, shows the authored feedback and updates mastery |
+| `/class/<n>/lab/?lang=<id>&step=<k>` | The authored step-through lab, one step per page |
 | `/api/concepts/` | All concepts, with `sampled` for `?lang=` |
 | `/api/concepts/<slug>/` | One concept with every variant and question |
 | `/api/courses/<lang>/` | The six classes for a language |
@@ -109,12 +110,17 @@ them.
   appears only after every hint, so the ladder keeps its order.
 - The same answer is one record per day. Submitting it again shows the feedback
   without a duplicate; another day counts as a new attempt, which mastery needs.
+- Class 4 has a step-through lab: the code, the current line, the variables, the
+  output and one note per step. Python and JavaScript adapters are authored; a
+  language without one gets the Python trace with a clear note. Every control is
+  a link, so the lab works with the keyboard and without JavaScript.
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
+- Only one lab (loops) and two adapters (Python, JavaScript).
 - No review queue or dashboard; those come in M5.
 - No Postgres, no deploy config.
 
@@ -123,7 +129,7 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 14 tests: content, class check, mastery, hints, solution
+.venv/bin/python manage.py test catalog            # 21 tests: content, class check, mastery, hints, lab
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -133,4 +139,6 @@ folder. The exported tree must be byte-for-byte the same as `content/`.
 The class-page tests cover a wrong answer (authored repair shown), an unsure
 answer, an empty submit, a neutral fallback, mastery turning solid after two
 correct answers on different days, the hint ladder, and a wrong answer on
-every one of the 22 language checks.
+every one of the 22 language checks. The lab tests cover the link, the current
+line, values, output, step clamping, the JavaScript adapter, the fallback and a
+class with no lab.

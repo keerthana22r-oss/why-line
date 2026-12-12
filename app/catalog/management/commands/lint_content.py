@@ -85,6 +85,31 @@ class Command(BaseCommand):
             deep = concept.get("deep")
             if deep and (not isinstance(deep, dict) or not deep.get("href") or not deep.get("label")):
                 errors.append(f"{name}: deep needs a href and a label")
+            lab = concept.get("lab")
+            if lab:
+                if not isinstance(lab, dict) or not lab.get("title") or not lab.get("goal"):
+                    errors.append(f"{name}: lab needs a title and a goal")
+                adapters = lab.get("adapters") if isinstance(lab, dict) else None
+                if not isinstance(adapters, dict) or not adapters:
+                    errors.append(f"{name}: lab needs at least one adapter")
+                for language, adapter in (adapters or {}).items():
+                    where = f"{name}/lab/{language}"
+                    if language not in language_ids:
+                        errors.append(f"{where}: adapter language is not in languages.yaml")
+                    code = (adapter or {}).get("code") or []
+                    steps = (adapter or {}).get("steps") or []
+                    if not code:
+                        errors.append(f"{where}: no code")
+                    if not steps:
+                        errors.append(f"{where}: no steps")
+                    for index, step in enumerate(steps, start=1):
+                        line = step.get("line")
+                        if not isinstance(line, int) or not 1 <= line <= len(code):
+                            errors.append(f"{where}: step {index} has no valid line")
+                        if not step.get("note"):
+                            errors.append(f"{where}: step {index} has no note")
+                        if not isinstance(step.get("variables") or {}, dict):
+                            errors.append(f"{where}: step {index} variables must be a mapping")
 
             variant_languages = set()
             for variant in concept.get("variants") or []:

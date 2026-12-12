@@ -1,0 +1,67 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ lab.title }} — {{ concept.title }} — Whyline{% endblock %}
+
+{% block main %}
+  <p class="crumbs muted">
+    <a href="{% url 'catalog:class' number=concept.number %}?lang={{ language.id }}">Class {{ concept.number }}: {{ concept.short }}</a>
+    <span aria-hidden="true">/</span>
+    Lab
+  </p>
+
+  <p class="kicker muted">{{ concept.title }} · step-through lab</p>
+  <h1 class="headline">{{ lab.title }}</h1>
+  <p class="lede">{{ lab.goal }}</p>
+
+  {% if fell_back %}
+    <div class="callout callout--info">
+      <p class="callout__title">No {{ language.name }} adapter yet.</p>
+      <p>This lab runs in {{ adapter_language.name }} and says so, instead of inventing a trace.</p>
+    </div>
+  {% endif %}
+
+  <section class="stack" aria-labelledby="code-title">
+    <h2 class="section-title" id="code-title">{{ adapter_language.name }} code</h2>
+    <pre class="code lab-code" aria-label="The code, with the current line marked"><code>{% for line in code_lines %}<span class="code-line{% if line.current %} code-line--current{% endif %}"{% if line.current %} aria-current="step"{% endif %}><span class="line-no" aria-hidden="true">{{ line.number }}</span>{{ line.text }}{% if not forloop.last %}
+{% endif %}</span>{% endfor %}</code></pre>
+  </section>
+
+  <section class="card pad stack" aria-labelledby="step-title">
+    <p class="kicker muted">Step {{ current }} of {{ total }}</p>
+    <h2 class="section-title" id="step-title" tabindex="-1">What happens here</h2>
+    <p class="prose">{{ step.note }}</p>
+
+    {% if variables %}
+      <dl class="vars">
+        {% for name, value in variables %}
+          <dt>{{ name }}</dt>
+          <dd>{{ value }}</dd>
+        {% endfor %}
+      </dl>
+    {% else %}
+      <p class="caption muted">No variables hold a value yet.</p>
+    {% endif %}
+
+    {% if output %}
+      <div class="stack">
+        <h3 class="section-title">Output</h3>
+        <pre class="code"><code>{% for line in output %}{{ line }}
+{% endfor %}</code></pre>
+      </div>
+    {% endif %}
+
+    <nav class="pager" aria-label="Lab steps">
+      {% if previous_step %}
+        <a class="btn btn-secondary" href="?lang={{ language.id }}&step={{ previous_step }}">← Previous step</a>
+      {% else %}<span></span>{% endif %}
+      <a class="pill" href="?lang={{ language.id }}&step=1">Start over</a>
+      {% if next_step %}
+        <a class="btn btn-primary" href="?lang={{ language.id }}&step={{ next_step }}">Next step →</a>
+      {% endif %}
+    </nav>
+  </section>
+
+  <p class="muted">
+    <a href="{% url 'catalog:class' number=concept.number %}?lang={{ language.id }}">Back to the class and its check</a>
+  </p>
+{% endblock %}

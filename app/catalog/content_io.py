@@ -39,6 +39,8 @@ def concept_to_dict(concept) -> dict:
     }
     if concept.deep:
         data["deep"] = dict(concept.deep)
+    if concept.lab:
+        data["lab"] = dict(concept.lab)
     data.update(
         {
             "review_after_days": concept.review_after_days,
@@ -200,6 +202,7 @@ def apply_concept(data, misconceptions: dict) -> dict:
             "takeaway": data.get("takeaway", ""),
             "terms": data.get("terms") or [],
             "deep": data.get("deep") or {},
+            "lab": data.get("lab") or {},
             "review_after_days": data.get("review_after_days", 3),
         },
     )

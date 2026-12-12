@@ -58,6 +58,10 @@ content/misconceptions.yaml   26 keys: key, name, repair
 content/concepts/1-start.yaml one concept: prose, variants, questions, options
 ```
 
+A concept may also carry a `lab` key: a title, a goal and one adapter per
+language. An adapter holds its code and the ordered steps (line, variables,
+output, note) that the step-through page shows.
+
 `manage.py lint_content` enforces §5 below. `import_content` reads the YAML.
 `export_content` writes the database back out, and `manage.py test catalog`
 checks that the round trip leaves `content/` byte-for-byte unchanged. The

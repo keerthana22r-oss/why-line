@@ -91,5 +91,12 @@ a:hover { color: var(--color-brand-hover); }
 .spread { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
 .spread p { margin: 0; }
 
+.lab-code .code-line { display: block; white-space: pre; }
+.lab-code .line-no { display: inline-block; width: 2.5ch; margin-inline-end: var(--space-3); color: var(--color-text-muted); user-select: none; }
+.code-line--current { background: var(--color-brand-subtle); }
+.vars { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; font-family: var(--font-code); }
+.vars dt { color: var(--color-text-secondary); }
+.vars dd { margin: 0; }
+
 .pager { display: flex; justify-content: space-between; margin-block-start: var(--space-4); }
 .footer { padding-block: var(--space-5); border-block-start: 1px solid var(--color-border); font-size: var(--text-body-sm); }

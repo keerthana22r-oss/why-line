@@ -32,7 +32,7 @@ class ConceptSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Concept
-        fields = ("slug", "number", "short", "title", "kicker", "minutes", "goal", "teach", "trap_claim", "trap_explain", "task", "takeaway", "terms", "deep", "review_after_days", "variants", "questions")
+        fields = ("slug", "number", "short", "title", "kicker", "minutes", "goal", "teach", "trap_claim", "trap_explain", "task", "takeaway", "terms", "deep", "lab", "review_after_days", "variants", "questions")
 
 
 class ConceptSummarySerializer(serializers.ModelSerializer):

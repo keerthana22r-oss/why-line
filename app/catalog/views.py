@@ -253,5 +253,55 @@ def _record_answer(request, concept, language, question, options, choice, learne
     }
 
 
+def lab_page(request, number):
+    """One authored step-through lab, in the language's adapter or Python's."""
+    language = _language(request)
+    concept = get_object_or_404(models.Concept, number=number)
+    lab = concept.lab or {}
+    adapters = lab.get("adapters") or {}
+    adapter = adapters.get(language.id)
+    fell_back = False
+    if adapter is None:
+        adapter = adapters.get(DEFAULT_LANGUAGE)
+        fell_back = adapter is not None
+    if not adapter:
+        raise Http404("No lab for this class yet.")
+
+    code = list(adapter.get("code") or [])
+    steps = list(adapter.get("steps") or [])
+    try:
+        current = int(request.GET.get("step", 1))
+    except (TypeError, ValueError):
+        current = 1
+    current = max(1, min(current, len(steps))) if steps else 1
+    step = steps[current - 1] if steps else {"line": 0, "note": "", "variables": {}, "output": []}
+    line_number = step.get("line")
+    code_lines = [
+        {"number": index + 1, "text": text, "current": index + 1 == line_number}
+        for index, text in enumerate(code)
+    ]
+    adapter_language = language if not fell_back else models.Language.objects.filter(pk=DEFAULT_LANGUAGE).first()
+
+    return render(
+        request,
+        "catalog/lab.html",
+        {
+            "concept": concept,
+            "language": language,
+            "adapter_language": adapter_language,
+            "fell_back": fell_back,
+            "lab": lab,
+            "code_lines": code_lines,
+            "step": step,
+            "variables": list((step.get("variables") or {}).items()),
+            "output": step.get("output") or [],
+            "current": current,
+            "total": len(steps),
+            "previous_step": current - 1 if current > 1 else None,
+            "next_step": current + 1 if current < len(steps) else None,
+        },
+    )
+
+
 def start(request):
     return redirect("catalog:class", number=1)

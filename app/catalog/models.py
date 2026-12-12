@@ -41,6 +41,7 @@ class Concept(models.Model):
     takeaway = models.TextField(blank=True)
     terms = models.JSONField(default=list, help_text="List of [term, definition] pairs.")
     deep = models.JSONField(default=dict, blank=True, help_text="Optional {'href', 'label'} link to a longer primer.")
+    lab = models.JSONField(default=dict, blank=True, help_text="Optional step-through lab: adapters, code and steps.")
     prerequisites = models.ManyToManyField("self", blank=True, symmetrical=False)
     review_after_days = models.PositiveSmallIntegerField(default=3)
 

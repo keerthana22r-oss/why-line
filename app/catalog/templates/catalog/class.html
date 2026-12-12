@@ -70,6 +70,14 @@
     </section>
   {% endif %}
 
+  {% if concept.lab %}
+    <section class="stack" aria-labelledby="lab-title">
+      <h2 class="section-title" id="lab-title">Step through it</h2>
+      <p class="prose">{{ concept.lab.goal }}</p>
+      <p><a class="pill" href="{% url 'catalog:lab' number=concept.number %}?lang={{ language.id }}">{{ concept.lab.title }}</a></p>
+    </section>
+  {% endif %}
+
   {% if concept.terms %}
     <section class="stack" aria-labelledby="terms-title">
       <h2 class="section-title" id="terms-title">Key terms</h2>
