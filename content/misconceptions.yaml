@@ -4,6 +4,12 @@
 - key: checked_read_is_quiet
   name: A past-the-end read expected to give a value
   repair: A checked read raises. An unchecked read gives whatever lies there, which is not a value.
+- key: compile_error_as_runtime
+  name: A rejected line expected to run
+  repair: The compiler stops at the assignment, so the print never happens and no memory is read.
+- key: compile_time_bounds_check
+  name: A bounds check expected before the program runs
+  repair: The size is often known only at run time. A compiler cannot check a position it cannot compute.
 - key: count_as_last_index
   name: The length used as the last index
   repair: Positions start at 0, so the last index is length − 1.
@@ -13,6 +19,13 @@
 - key: else_means_any_failure
   name: else read as “the first test failed”
   repair: else runs only after every earlier test has failed.
+- key: expects_bounds_error
+  name: A lenient read expected to fail loudly
+  repair: Not every read checks. Some return an empty value and some read past the end; name the operation
+    first.
+- key: false_for_no_value
+  name: A missing value read as false
+  repair: false is a real boolean answer. A missing return is its own no-value, not a failed result.
 - key: line_proves_language
   name: One line proves the language
   repair: A run proves the statement, not the language. Name the rules this line did not touch.
@@ -23,6 +36,13 @@
 - key: missing_return_is_zero
   name: No value read as zero
   repair: No value is not zero. Zero is a real number you could add to.
+- key: no_value_type_missing
+  name: A no-value type expected not to exist
+  repair: Unit and Void are real types. You can store them; the mistake is using one as a number or text.
+- key: null_for_no_value
+  name: A missing value read as null
+  repair: null is a value someone writes on purpose. A function that returns nothing gives its language's
+    own no-value.
 - key: off_by_one_early
   name: One pass too few
   repair: Check the value just below the stop. It passes the test, so it runs.
@@ -32,6 +52,9 @@
 - key: print_becomes_return
   name: Printed output read as the return value
   repair: The screen and the caller are different places. print writes to one; return hands to the other.
+- key: read_as_write
+  name: A read expected to create the missing item
+  repair: Only an assignment adds a key. Reading a missing one gives a warning and no value.
 - key: real_program_needs_setup
   name: A real program needs setup
   repair: One statement is a whole program. The next step is a name for a value, not hidden setup.
@@ -50,3 +73,10 @@
 - key: strict_gt_read_as_gte
   name: '> read as “or more”'
   repair: '> excludes its value; >= includes it.'
+- key: trapped_read_is_catchable
+  name: A trap expected to be catchable
+  repair: A trap stops the program at once. do/catch only sees errors that a function throws.
+- key: types_erased_before_check
+  name: A type check assumed to vanish
+  repair: Types are checked before the code runs. A promised number that never comes back is rejected
+    then, not left undefined.

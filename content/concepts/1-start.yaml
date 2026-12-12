@@ -378,7 +378,13 @@ questions:
   code:
   - print("Hello, world")
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: 'Read the line out loud as: this language prints this text. Nothing else happens yet.'
+    - title: Then check
+      text: Name the one rule this line used, then name a rule it did not touch.
   hints: []
   solution: null
   takeaway: One line proves the tool works. Understanding starts when you can predict what a change will

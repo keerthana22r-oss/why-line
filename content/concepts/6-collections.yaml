@@ -157,7 +157,14 @@ questions:
   code:
   - scores = [10, 12, 9]
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = length − 1. Asking at length is past the end; the language decides whether that
@@ -198,7 +205,14 @@ questions:
   note: 'Reasoning only — this question and its feedback name no language. Positions count from 0 everywhere,
     but what happens past the end differs: an error, an empty value, or an unchecked read. None of that
     is assumed here.'
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last position = count − 1. Asking at the count is past the end; how the language reacts differs,
@@ -216,7 +230,7 @@ questions:
     why: You counted the items but read the count as a position. The count says how many there are; positions
       start at 0, so the last position is count − 1.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Position 2 is last; asking for position 3 is safe, because the language returns an empty value
       instead of complaining.
     correct: false
@@ -224,14 +238,14 @@ questions:
       some read whatever memory comes next — in none of them is the value an item you stored, so the mistake
       resurfaces later, far from the line that caused it.
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
   - label: Position 2 is last; asking for position 3 is caught before the program runs.
     correct: false
     why: A compiler can only reject a position when the size is known in advance. When the position is
       worked out at run time, any check — if the language makes one — happens while the program runs,
       or not at all.
     blocks: []
-    misconception: null
+    misconception: compile_time_bounds_check
 - kind: language
   language: cpp
   answer_type: multiple_choice
@@ -239,7 +253,14 @@ questions:
   code:
   - std::vector<int> scores = {10, 12, 9};
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = size() − 1. With [] going past the end is undefined behaviour; .at() checks and
@@ -257,19 +278,19 @@ questions:
     why: You used the size as the last position. size() counts 3 items; the last position is size() −
       1, which is 2.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] throws an out-of-range error
     correct: false
     why: That is scores.at(3), which does check and throws std::out_of_range. Bracket access is the unchecked
       one — the same line with [] gives no error at all, which is exactly why the bug is hard to find.
     blocks: []
-    misconception: null
+    misconception: expects_bounds_error
   - label: Index 3 is last; scores[3] is undefined behaviour
     correct: false
     why: You have the danger right and the position wrong. The vector holds three items, so the last index
       is 2; index 3 is already past the end before anything undefined happens.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
 - kind: language
   language: csharp
   answer_type: multiple_choice
@@ -277,7 +298,14 @@ questions:
   code:
   - int[] scores = {10, 12, 9};
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = Length − 1. C# checks every array read, so index 3 throws instead of returning
@@ -295,19 +323,19 @@ questions:
     why: You used the Length as the last position. Length counts 3 items; the positions are 0, 1 and 2,
       so index 3 is one past the end.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] returns 0
     correct: false
     why: You expected the default value. 0 is what a newly created int[] holds in elements you never set;
       a read past the end is checked and throws instead of returning anything.
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
   - label: Index 2 is last; scores[3] does not compile
     correct: false
     why: Half right, and the wrong kind of error. The last index is 2, but the compiler does not know
       the array's length here — the check happens at run time and throws IndexOutOfRangeException.
     blocks: []
-    misconception: null
+    misconception: compile_time_bounds_check
 - kind: language
   language: go
   answer_type: multiple_choice
@@ -315,7 +343,14 @@ questions:
   code:
   - scores := []int{10, 12, 9}
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = len − 1. Go checks indexes at run time and panics; a missing element is never
@@ -333,20 +368,20 @@ questions:
     why: You used the length as the last position. len(scores) counts 3 items; the last position is len(scores)
       − 1, which is 2.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] is 0
     correct: false
     why: 'You expected the zero value. Elements of a new slice are 0 until you set them, but there is
       no fourth element to read: the index is checked and the program panics rather than handing back
       0.'
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
   - label: Index 2 is last; scores[3] does not compile
     correct: false
     why: Half right, and the wrong kind of error. The compiler cannot prove the length for an index it
       is given — it compiles, and the panic happens when that line runs.
     blocks: []
-    misconception: null
+    misconception: compile_time_bounds_check
 - kind: language
   language: java
   answer_type: multiple_choice
@@ -354,7 +389,14 @@ questions:
   code:
   - int[] scores = {10, 12, 9};
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = length − 1. Java checks every array read, so index 3 throws instead of returning
@@ -372,21 +414,21 @@ questions:
     why: You used the length as the last position. The length is 3 items; the positions are 0, 1 and 2,
       so index 3 is already past the item you wanted.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] returns 0
     correct: false
     why: 'You expected the read to be answered quietly, with a default. Array reads are checked: Java
       throws before any value is produced. 0 only appears as a default in a newly created array whose
       elements you never set.'
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
   - label: Index 2 is last; scores[3] doesn't compile
     correct: false
     why: Half right, and the wrong kind of error. The last index is 2, but the compiler only knows that
       scores is an int[] — the length is known when the program runs. So the line compiles and fails with
       ArrayIndexOutOfBoundsException.
     blocks: []
-    misconception: null
+    misconception: compile_time_bounds_check
 - kind: language
   language: javascript
   answer_type: multiple_choice
@@ -394,7 +436,14 @@ questions:
   code:
   - const scores = [10, 12, 9];
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = length − 1. In JavaScript index 3 is a missing property, so you get undefined
@@ -412,21 +461,21 @@ questions:
     why: You used the length as the last position. Length is how many items there are; the last index
       is length − 1, because counting starts at 0.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] throws an error
     correct: false
     why: 'You expected a bounds check, as Python raises IndexError. JavaScript has none here: reading
       index 3 quietly gives undefined, which is why the bug shows up later as NaN rather than at this
       line.'
     blocks: []
-    misconception: null
+    misconception: expects_bounds_error
   - label: Index 3 is last; scores[3] is undefined
     correct: false
     why: The undefined part is right, the index is not. Index 3 is one past the end; the last item sits
       at index 2. You can also write scores[scores.length - 1] so the position is computed rather than
       typed.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
 - kind: language
   language: kotlin
   answer_type: multiple_choice
@@ -434,7 +483,14 @@ questions:
   code:
   - val scores = intArrayOf(10, 12, 9)
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = size − 1. Kotlin checks array indexes and throws; getOrNull(3) is the form that
@@ -452,19 +508,19 @@ questions:
     why: You used the size as the last position. size counts 3 items; the positions are 0, 1 and 2, so
       index 3 is one past the end.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] gives 0
     correct: false
     why: 'You expected the default. A new IntArray is filled with 0, but there is no fourth slot here:
       the read is checked and throws instead of handing back a value.'
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
   - label: Index 2 is last; scores[3] gives null
     correct: false
     why: An IntArray holds primitive ints and cannot hold null, so null is never the answer. When an index
       might be missing, scores.getOrNull(3) returns null on purpose and makes you handle it.
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
 - kind: language
   language: php
   answer_type: multiple_choice
@@ -472,7 +528,14 @@ questions:
   code:
   - $scores = [10, 12, 9];
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = count − 1. Reading a missing key warns and gives null in PHP 8; only a write
@@ -491,19 +554,19 @@ questions:
     why: You used the count as the last position. count($scores) is 3 items; the keys are 0, 1 and 2,
       so 3 is one past the end.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; $scores[3] throws an exception
     correct: false
     why: You expected a hard stop. A missing key is a warning plus null, not an exception — which is exactly
       why it is easy to miss. Check array_key_exists or isset first when a key may not be there.
     blocks: []
-    misconception: null
+    misconception: expects_bounds_error
   - label: Index 2 is last; $scores[3] creates the key and gives 0
     correct: false
     why: 'Writing does that: $scores[3] = 0 adds a fourth element. Reading it creates nothing — it warns
       and gives null.'
     blocks: []
-    misconception: null
+    misconception: read_as_write
 - kind: language
   language: ruby
   answer_type: multiple_choice
@@ -511,7 +574,14 @@ questions:
   code:
   - scores = [10, 12, 9]
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = length − 1. Bracket access past the end gives nil; fetch raises IndexError.
@@ -529,19 +599,19 @@ questions:
     why: You used the length as the last position. scores.length is 3 items; the last item sits at length
       - 1, which is 2.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] raises IndexError
     correct: false
     why: 'That is scores.fetch(3). Bracket access is the lenient one: it gives nil and keeps going. fetch
       is worth reaching for when a missing index should be loud.'
     blocks: []
-    misconception: null
+    misconception: expects_bounds_error
   - label: Index 2 is last; scores[3] gives 0
     correct: false
     why: 0 is the value of the items you stored, not a default Ruby supplies. A missing index is nil,
       and nil is not a number — adding to it raises NoMethodError.
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
 - kind: language
   language: rust
   answer_type: multiple_choice
@@ -550,7 +620,14 @@ questions:
   - let scores = [10, 12, 9];
   - println!("{:?}", scores.get(3));
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = len − 1. scores[3] panics; scores.get(3) returns None, and the compiler makes
@@ -569,20 +646,20 @@ questions:
     why: You used the length as the last position. The array holds three items at 0, 1 and 2, so get(3)
       has nothing to hand back; scores.get(2) is the one that gives Some(9).
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; get(3) panics
     correct: false
     why: 'You are thinking of scores[3] with brackets, which does panic at run time. get is the checked
       form: it returns None instead of stopping the program, which is why it is the one to reach for when
       the index comes from somewhere else.'
     blocks: []
-    misconception: null
+    misconception: expects_bounds_error
   - label: Index 2 is last; get(3) gives Some(0)
     correct: false
     why: None means “no item at this index”, not “an item worth 0”. Some(0) would claim a fourth element
       that holds 0, and this array has no fourth element.
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
 - kind: language
   language: swift
   answer_type: multiple_choice
@@ -590,7 +667,14 @@ questions:
   code:
   - let scores = [10, 12, 9]
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: Last index = count − 1. Swift traps on a bad index — nothing catches it; scores.last is the
@@ -609,19 +693,19 @@ questions:
     why: You used the count as the last position. count is 3 items; the last position is count − 1, which
       is 2.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] throws an error you can catch with do/catch
     correct: false
     why: 'Swift''s errors come from throws, and subscripting does not throw. This is a trap: no do/catch
       sees it, the program simply stops. Check scores.indices.contains(3) before reading instead.'
     blocks: []
-    misconception: null
+    misconception: trapped_read_is_catchable
   - label: Index 2 is last; scores[3] gives nil
     correct: false
     why: nil needs an optional, and scores[3] is typed Int. scores.last is the optional one — Optional(9)
       here, because an empty array has no last. A missing index traps rather than giving nil.
     blocks: []
-    misconception: null
+    misconception: checked_read_is_quiet
 - kind: language
   language: typescript
   answer_type: multiple_choice
@@ -629,7 +713,14 @@ questions:
   code:
   - 'const scores: number[] = [10, 12, 9];'
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the three items with their positions, starting at 0. Do not reach for the length yet.
+    - title: Then check
+      text: Compare the last position with the count, then ask what this language does one position past
+        it.
   hints: []
   solution: null
   takeaway: 'Last index = length − 1. Types are erased, so at run time TypeScript behaves like JavaScript:
@@ -648,18 +739,18 @@ questions:
     why: You used the length as the last position. The array holds 3 items at 0, 1 and 2, so index 3 is
       already past the item you wanted.
     blocks: []
-    misconception: null
+    misconception: count_as_last_index
   - label: Index 2 is last; scores[3] is a compile error
     correct: false
     why: The type says number[], and by default TypeScript trusts that any number is a valid index, so
       this compiles. Turn on noUncheckedIndexedAccess and the type becomes number | undefined, which makes
       you deal with the missing item before it runs.
     blocks: []
-    misconception: null
+    misconception: compile_time_bounds_check
   - label: Index 2 is last; scores[3] throws an error
     correct: false
     why: 'You expected a bounds check. A type is a build-time promise, not a run-time guard: the line
       compiles and quietly gives undefined, which is why the bug turns up later as NaN rather than at
       this line.'
     blocks: []
-    misconception: null
+    misconception: expects_bounds_error

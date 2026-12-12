@@ -46,6 +46,19 @@ window.WHYLINE_CURRICULUM = {
           },
         ],
         takeaway: "One line proves the tool works. Understanding starts when you can predict what a change will do.",
+        unsure: {
+          label: "Not sure yet",
+          blocks: [
+            {
+              title: "Start here",
+              text: "Read the line out loud as: this language prints this text. Nothing else happens yet.",
+            },
+            {
+              title: "Then check",
+              text: "Name the one rule this line used, then name a rule it did not touch.",
+            },
+          ],
+        },
         codeBy: {
           ada: [
             "with Ada.Text_IO;",
@@ -214,6 +227,19 @@ window.WHYLINE_CURRICULUM = {
           },
         ],
         takeaway: "Read assignment one line at a time: evaluate the right side with the current value, then move the name.",
+        unsure: {
+          label: "Not sure yet",
+          blocks: [
+            {
+              title: "Start here",
+              text: "Write the value of points after each line on its own row. Do not combine the lines yet.",
+            },
+            {
+              title: "Then check",
+              text: "Compare the last row with your answer. The final row is the only one the question asks for.",
+            },
+          ],
+        },
         codeBy: {
           csharp: ["int points = 3;", "points = points + 2;", "points = points * 2;"],
           cpp: ["int points = 3;", "points = points + 2;", "points = points * 2;"],
@@ -288,6 +314,19 @@ window.WHYLINE_CURRICULUM = {
           },
         ],
         takeaway: "In an if / else-if chain, order decides. The first true test wins and the rest are skipped.",
+        unsure: {
+          label: "Not sure yet",
+          blocks: [
+            {
+              title: "Start here",
+              text: "Test 60 against each condition in order, from the top, and stop at the first true one.",
+            },
+            {
+              title: "Then check",
+              text: "Compare the branch you stopped at with your answer. The branches below it never run.",
+            },
+          ],
+        },
         codeBy: {
           csharp: [
             "int score = 60;",
@@ -626,6 +665,19 @@ window.WHYLINE_CURRICULUM = {
           },
         ],
         takeaway: "print talks to a human; return talks to the program. No return gives None — undefined, null or void elsewhere.",
+        unsure: {
+          label: "Not sure yet",
+          blocks: [
+            {
+              title: "Start here",
+              text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+            },
+            {
+              title: "Then check",
+              text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+            },
+          ],
+        },
         shared: {
           q: "A function prints 7 and returns nothing. What does the code that called it receive?",
           note: "Reasoning only — this question and its feedback name no language. Printing and returning go to different places, and how a language spells “no value” (or whether it refuses the line) varies, so none of that is assumed here.",
@@ -649,6 +701,19 @@ window.WHYLINE_CURRICULUM = {
             },
           ],
           takeaway: "Printing talks to a person; returning hands a value to the program. A function with no return hands back no value — how your language says that is its own business.",
+          unsure: {
+            label: "Not sure yet",
+            blocks: [
+              {
+                title: "Start here",
+                text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+              },
+              {
+                title: "Then check",
+                text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+              },
+            ],
+          },
         },
         checkBy: {
           cpp: {
@@ -674,6 +739,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "A void function returns nothing. C++ refuses the assignment at compile time rather than guess a value.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           csharp: {
             q: "What happens when this runs?",
@@ -698,6 +776,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "void means no value. Printing is a side effect, not a result — the compiler catches the mix-up for you.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           go: {
             q: "What happens when this runs?",
@@ -722,6 +813,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "A function with no results returns nothing — not 0, not nil. Go makes you state what comes back.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           java: {
             q: "What happens when this runs?",
@@ -746,6 +850,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "void means no value. print writes to the screen; nothing comes back, so the compiler stops you before the program runs.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           javascript: {
             q: "What is x after this runs?",
@@ -770,6 +887,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "console.log talks to a human; return talks to the program. No return gives undefined — not null, and never the printed text.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           kotlin: {
             q: "What does the last line print?",
@@ -794,6 +924,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Unit is Kotlin's no-value, and it is a real object. The printed 7 is not the call's result.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           php: {
             q: "What is $x after this runs?",
@@ -818,6 +961,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "echo talks to a human; return talks to the program. No return gives null — not false, and never the echoed text.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           ruby: {
             q: "What is x after this runs?",
@@ -842,6 +998,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Ruby returns the last expression; puts returns nil. Printing is not passing a value back.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           rust: {
             q: "What does the last line print?",
@@ -866,6 +1035,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "No return type means (), the unit value. Rust has no null — nothing is still something you can store.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           swift: {
             q: "What does the last line print?",
@@ -890,6 +1072,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Void is (), a real value. No return means no data — not nil, and never the printed text.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
           typescript: {
             q: "What happens when this runs?",
@@ -914,6 +1109,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "A return type is a promise the compiler checks. Printing is not returning, so a promised number has to come back.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Find the line that hands a value back. Printing is not the same as handing one back.",
+                },
+                {
+                  title: "Then check",
+                  text: "Read what the caller receives when the function ends without a return, then compare that with your answer.",
+                },
+              ],
+            },
           },
         },
       },
@@ -963,6 +1171,19 @@ window.WHYLINE_CURRICULUM = {
           },
         ],
         takeaway: "Last index = length − 1. Asking at length is past the end; the language decides whether that is an error or silence.",
+        unsure: {
+          label: "Not sure yet",
+          blocks: [
+            {
+              title: "Start here",
+              text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+            },
+            {
+              title: "Then check",
+              text: "Compare the last position with the count, then ask what this language does one position past it.",
+            },
+          ],
+        },
         shared: {
           q: "Three items sit at positions 0, 1 and 2. Which statement is true?",
           note: "Reasoning only — this question and its feedback name no language. Positions count from 0 everywhere, but what happens past the end differs: an error, an empty value, or an unchecked read. None of that is assumed here.",
@@ -986,6 +1207,19 @@ window.WHYLINE_CURRICULUM = {
             },
           ],
           takeaway: "Last position = count − 1. Asking at the count is past the end; how the language reacts differs, and none of those reactions makes the position right.",
+          unsure: {
+            label: "Not sure yet",
+            blocks: [
+              {
+                title: "Start here",
+                text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+              },
+              {
+                title: "Then check",
+                text: "Compare the last position with the count, then ask what this language does one position past it.",
+              },
+            ],
+          },
         },
         checkBy: {
           cpp: {
@@ -1011,6 +1245,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = size() − 1. With [] going past the end is undefined behaviour; .at() checks and throws.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           csharp: {
             q: "The array has three items. Which index is last, and what does scores[3] do?",
@@ -1035,6 +1282,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = Length − 1. C# checks every array read, so index 3 throws instead of returning 0.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           go: {
             q: "The slice has three items. Which index is last, and what does scores[3] do?",
@@ -1059,6 +1319,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = len − 1. Go checks indexes at run time and panics; a missing element is never quietly a zero value.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           java: {
             q: "The array has three items. Which index is last, and what does scores[3] do?",
@@ -1083,6 +1356,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = length − 1. Java checks every array read, so index 3 throws instead of returning a value.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           javascript: {
             q: "The array has three items. Which index is last, and what does scores[3] give?",
@@ -1107,6 +1393,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = length − 1. In JavaScript index 3 is a missing property, so you get undefined — not an error.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           kotlin: {
             q: "The array has three items. Which index is last, and what does scores[3] do?",
@@ -1131,6 +1430,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = size − 1. Kotlin checks array indexes and throws; getOrNull(3) is the form that gives null instead.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           php: {
             q: "The array has three items. Which index is last, and what does $scores[3] do?",
@@ -1155,6 +1467,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = count − 1. Reading a missing key warns and gives null in PHP 8; only a write creates the key.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           ruby: {
             q: "The array has three items. Which index is last, and what does scores[3] give?",
@@ -1179,6 +1504,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = length − 1. Bracket access past the end gives nil; fetch raises IndexError.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           rust: {
             q: "The array has three items. Which index is last, and what does scores.get(3) give?",
@@ -1203,6 +1541,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = len − 1. scores[3] panics; scores.get(3) returns None, and the compiler makes you handle it.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           swift: {
             q: "The array has three items. Which index is last, and what does scores[3] do?",
@@ -1227,6 +1578,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = count − 1. Swift traps on a bad index — nothing catches it; scores.last is the optional, safe form.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
           typescript: {
             q: "The array has three items. Which index is last, and what does scores[3] give?",
@@ -1251,6 +1615,19 @@ window.WHYLINE_CURRICULUM = {
               },
             ],
             takeaway: "Last index = length − 1. Types are erased, so at run time TypeScript behaves like JavaScript: index 3 gives undefined unless noUncheckedIndexedAccess is on.",
+            unsure: {
+              label: "Not sure yet",
+              blocks: [
+                {
+                  title: "Start here",
+                  text: "Write the three items with their positions, starting at 0. Do not reach for the length yet.",
+                },
+                {
+                  title: "Then check",
+                  text: "Compare the last position with the count, then ask what this language does one position past it.",
+                },
+              ],
+            },
           },
         },
       },

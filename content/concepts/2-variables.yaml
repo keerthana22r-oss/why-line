@@ -205,7 +205,13 @@ questions:
   - points = points + 2
   - points = points * 2
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the value of points after each line on its own row. Do not combine the lines yet.
+    - title: Then check
+      text: Compare the last row with your answer. The final row is the only one the question asks for.
   hints: []
   solution: null
   takeaway: 'Read assignment one line at a time: evaluate the right side with the current value, then

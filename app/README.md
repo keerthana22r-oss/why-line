@@ -60,11 +60,10 @@ duplicate concept or question, and every language present in `languages.yaml`.
 
 ### Misconception keys
 
-Seventeen keys are authored, and every wrong option on the six **base**
-questions now carries one — the Python form a learner lands on when their
-language has no variant. Seventy-two options on the language and neutral
-variants are still unkeyed; `lint_content` reports them as warnings, so the gap
-is visible instead of hidden. They are the next authoring job.
+Twenty-six keys are authored, and all 90 wrong options carry one: the six base
+checks, the two neutral checks and every language variant. Every question also
+has a "not sure" answer with two blocks of help. `lint_content` reports 0
+errors and 0 warnings.
 
 ## YAML is the only source
 
@@ -102,7 +101,6 @@ them.
 
 - No submit button on the page and no feedback panel; saving from the page is M3.
 - No accounts: `learner_key` is a device string for now.
-- 72 of the 90 wrong options still have no misconception key (see above).
 - No Postgres, no deploy config.
 
 ## Checks run

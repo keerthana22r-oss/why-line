@@ -159,7 +159,14 @@ questions:
   - ''
   - x = f()
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: print talks to a human; return talks to the program. No return gives None — undefined, null
@@ -199,7 +206,14 @@ questions:
   note: Reasoning only — this question and its feedback name no language. Printing and returning go to
     different places, and how a language spells “no value” (or whether it refuses the line) varies, so
     none of that is assumed here.
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: Printing talks to a person; returning hands a value to the program. A function with no return
@@ -217,21 +231,21 @@ questions:
     why: 'You read what appeared on screen as the value that travels back. It does not: printing writes
       to the output, and the return value is the only thing the surrounding code ever sees.'
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: An error, because every function has to return something.
     correct: false
     why: The call itself is fine — the function ran and printed. What differs between languages is what
       the caller ends up holding and whether the assignment is even allowed; neither of those is the function
       failing.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_error
   - label: Zero, the default a function falls back to when it returns nothing.
     correct: false
     why: A missing value is not zero. Zero is a number you could add, compare or store; a function with
       no return supplies something the language treats as absent, and using it as a number is exactly
       the bug to watch for.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_zero
 - kind: language
   language: cpp
   answer_type: multiple_choice
@@ -243,7 +257,14 @@ questions:
   - ''
   - int x = f();
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: A void function returns nothing. C++ refuses the assignment at compile time rather than guess
@@ -261,19 +282,19 @@ questions:
     why: std::cout writes to the console and returns nothing, so the 7 travels to the screen only. Copying
       a void call into an int is a compile error, not a copy of what was printed.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: It compiles, and x holds whatever was in memory.
     correct: false
     why: 'Uninitialised memory is the worry for a bare int x on its own. Here the compiler never gets
       that far: it knows f() has no value and stops at the assignment.'
     blocks: []
-    misconception: null
+    misconception: compile_error_as_runtime
   - label: It compiles, and x is 0.
     correct: false
     why: C++ gives a local int no default, and it does not invent a zero for a void call either. The line
       is rejected before any of that could matter.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_zero
 - kind: language
   language: csharp
   answer_type: multiple_choice
@@ -285,7 +306,14 @@ questions:
   - ''
   - int x = F();
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: void means no value. Printing is a side effect, not a result — the compiler catches the mix-up
@@ -303,19 +331,19 @@ questions:
     why: Console.WriteLine writes to the console; it does not hand the text back. F() is void, so there
       is nothing for x to take — unlike a method that returns 7.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: x is 0 — int has a default value.
     correct: false
     why: The default for an int belongs to a field created without an assignment. x is being assigned
       from F(), and F() produces no value to convert, so compilation stops there.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_zero
   - label: It runs and throws at that line.
     correct: false
     why: 'Nothing is thrown: the assignment is rejected before the program exists. A runtime exception
       would need the line to compile first.'
     blocks: []
-    misconception: null
+    misconception: compile_error_as_runtime
 - kind: language
   language: go
   answer_type: multiple_choice
@@ -327,7 +355,14 @@ questions:
   - ''
   - x := f()
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: A function with no results returns nothing — not 0, not nil. Go makes you state what comes
@@ -345,19 +380,19 @@ questions:
     why: fmt.Println writes to the console and returns nothing. f() therefore has no result, and := cannot
       declare x from it.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: It compiles and x is 0 — Go fills in the zero value.
     correct: false
     why: Zero values are for variables that are declared, as in var x int, not for a call that returns
       nothing. There is no result to fill, so the line is rejected.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_zero
   - label: It compiles and x is nil.
     correct: false
     why: nil is the zero value for pointers, slices, maps, channels, functions and interfaces, and those
       still need a declared type. Here there is no result to name at all.
     blocks: []
-    misconception: null
+    misconception: null_for_no_value
 - kind: language
   language: java
   answer_type: multiple_choice
@@ -369,7 +404,14 @@ questions:
   - ''
   - int x = f();
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: void means no value. print writes to the screen; nothing comes back, so the compiler stops
@@ -387,20 +429,20 @@ questions:
     why: Printing and returning are different channels. System.out.println writes to the console and hands
       back nothing; a void call has no value to store, which is exactly what the compiler reports.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: x is 0 — an int starts at 0.
     correct: false
     why: A field gets a default; a local variable must be assigned, and either way x is being given the
       result of a call. That result is nothing, not zero, so the assignment is rejected before a default
       could apply.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_zero
   - label: It compiles, and x is null.
     correct: false
     why: null is a value for reference types, and int is a primitive that can never hold it. Underneath
       that, no value comes back from a void method for the compiler to convert.
     blocks: []
-    misconception: null
+    misconception: null_for_no_value
 - kind: language
   language: javascript
   answer_type: multiple_choice
@@ -412,7 +454,14 @@ questions:
   - ''
   - const x = f();
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: console.log talks to a human; return talks to the program. No return gives undefined — not
@@ -430,19 +479,19 @@ questions:
     why: You treated what appeared on screen as the value handed back. console.log writes to the terminal
       and returns nothing, so the 7 never reached x.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: It throws — you cannot store a function's result in a new name
     correct: false
     why: 'Storing a call''s result is exactly what const is for. Nothing failed here: x is declared and
       given undefined, which is a perfectly legal value to hold.'
     blocks: []
-    misconception: null
+    misconception: missing_return_is_error
   - label: 'null'
     correct: false
     why: undefined is what you get when nothing was ever given. null is a value someone writes on purpose
       to mean “no object here”. f returns neither — it simply falls off the end.
     blocks: []
-    misconception: null
+    misconception: null_for_no_value
 - kind: language
   language: kotlin
   answer_type: multiple_choice
@@ -455,7 +504,14 @@ questions:
   - val x = f()
   - println(x)
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: Unit is Kotlin's no-value, and it is a real object. The printed 7 is not the call's result.
@@ -472,19 +528,19 @@ questions:
     why: println writes the text and returns Unit. f's body is a statement, not an expression to hand
       back, so its value is Unit — not the 7 it printed.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: 'Nothing compiles: a function with no return type has no value.'
     correct: false
     why: Kotlin models no-value as Unit, a real object, so val x = f() is legal. The type for something
       that never returns is Nothing.
     blocks: []
-    misconception: null
+    misconception: no_value_type_missing
   - label: 'null'
     correct: false
     why: null exists only for nullable types such as Int? and String?, and Unit is not one. A function
       that declares no return type gives Unit, not null.
     blocks: []
-    misconception: null
+    misconception: null_for_no_value
 - kind: language
   language: php
   answer_type: multiple_choice
@@ -496,7 +552,14 @@ questions:
   - ''
   - $x = f();
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: echo talks to a human; return talks to the program. No return gives null — not false, and
@@ -514,19 +577,19 @@ questions:
     why: echo writes to the output buffer and returns nothing, so the 7 went to the page and not to $x.
       Only return hands a value back to the caller.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: It throws an error
     correct: false
     why: Nothing here is an error in PHP. Calling a function that never returns is ordinary; the call
       simply evaluates to null and $x receives it.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_error
   - label: 'false'
     correct: false
     why: false is a real boolean a function returns to report failure, and null is what a missing return
       gives you. Confusing the two is how a failed lookup and a missing return end up treated the same.
     blocks: []
-    misconception: null
+    misconception: false_for_no_value
 - kind: language
   language: ruby
   answer_type: multiple_choice
@@ -538,7 +601,14 @@ questions:
   - ''
   - x = f
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: Ruby returns the last expression; puts returns nil. Printing is not passing a value back.
@@ -555,20 +625,20 @@ questions:
     why: You read the output as the return value. puts writes the 7 and returns nil, so the last expression
       of f is nil, not 7.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: It raises an error
     correct: false
     why: Assigning the result of a call always works in Ruby. f returns nil like any other value, so x
       is simply nil.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_error
   - label: 'false'
     correct: false
     why: 'nil and false are both falsy, so they feel alike in an if. They are different values: false
       is an answer a method gives on purpose, while nil is what puts returns and what Ruby gives when
       there is nothing to hand back.'
     blocks: []
-    misconception: null
+    misconception: false_for_no_value
 - kind: language
   language: rust
   answer_type: multiple_choice
@@ -581,7 +651,14 @@ questions:
   - let x = f();
   - println!("{x:?}");
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: No return type means (), the unit value. Rust has no null — nothing is still something you
@@ -599,19 +676,19 @@ questions:
     why: println! writes to the terminal and returns (). f's value comes from its body, and a block that
       ends in a statement with a semicolon produces unit, not the text it printed.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: 'Nothing compiles: a function with no return type has no value.'
     correct: false
     why: No return type means the return type is (), which is a real value — a tuple with no fields. Rust
       lets you store it, which is why this line is legal.
     blocks: []
-    misconception: null
+    misconception: no_value_type_missing
   - label: null — Rust uses null for a missing value.
     correct: false
     why: Rust has no null. A missing value is the unit type (), an actual value with no data, and that
       is what x holds.
     blocks: []
-    misconception: null
+    misconception: null_for_no_value
 - kind: language
   language: swift
   answer_type: multiple_choice
@@ -624,7 +701,14 @@ questions:
   - let x = f()
   - print(x)
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: Void is (), a real value. No return means no data — not nil, and never the printed text.
@@ -641,19 +725,19 @@ questions:
     why: print writes to the console; it does not return the text. f's body has no return, so its value
       is (), not 7.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: 'Nothing compiles: you cannot store a function that returns nothing.'
     correct: false
     why: Void is a real type — the empty tuple — so let x = f() is legal. Storing it is fine; using it
       where an Int is expected is what fails.
     blocks: []
-    misconception: null
+    misconception: no_value_type_missing
   - label: nil
     correct: false
     why: nil belongs to optionals such as Int? and String?. Here x is Void, not an optional, so there
       is nothing to be nil.
     blocks: []
-    misconception: null
+    misconception: null_for_no_value
 - kind: language
   language: typescript
   answer_type: multiple_choice
@@ -665,7 +749,14 @@ questions:
   - ''
   - 'const x: number = f();'
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Find the line that hands a value back. Printing is not the same as handing one back.
+    - title: Then check
+      text: Read what the caller receives when the function ends without a return, then compare that with
+        your answer.
   hints: []
   solution: null
   takeaway: A return type is a promise the compiler checks. Printing is not returning, so a promised number
@@ -683,16 +774,16 @@ questions:
     why: console.log writes the 7 to the terminal. A return hands a value to the caller, and this function
       has none, which is what the compiler objects to.
     blocks: []
-    misconception: null
+    misconception: print_becomes_return
   - label: It compiles and x is undefined, the way JavaScript behaves.
     correct: false
     why: That is JavaScript after the types are erased. TypeScript checks first and sees a promised number
       that never comes back, so the mistake is caught at build time instead of becoming undefined at runtime.
     blocks: []
-    misconception: null
+    misconception: types_erased_before_check
   - label: It compiles and x is 0 — number defaults to 0.
     correct: false
     why: JavaScript gives undefined when nothing is returned, never 0, and TypeScript's number type has
       no default value. The missing return is an error, not a zero.
     blocks: []
-    misconception: null
+    misconception: missing_return_is_zero

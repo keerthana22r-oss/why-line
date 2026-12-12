@@ -294,7 +294,13 @@ questions:
   - 'else:'
   - '    print("C")'
   note: ''
-  unsure: null
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Test 60 against each condition in order, from the top, and stop at the first true one.
+    - title: Then check
+      text: Compare the branch you stopped at with your answer. The branches below it never run.
   hints: []
   solution: null
   takeaway: In an if / else-if chain, order decides. The first true test wins and the rest are skipped.
