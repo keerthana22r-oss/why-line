@@ -98,6 +98,26 @@ class ClassPageTests(TestCase):
         response = self.client.get("/class/4/?lang=python&hint=99")
         self.assertContains(response, "All 3 hints are shown.")
 
+    def test_repeating_the_same_answer_does_not_add_a_record(self):
+        self.client.post("/class/4/?lang=python", {"choice": "1"})
+        response = self.client.post("/class/4/?lang=python", {"choice": "1"})
+        self.assertContains(response, "That is not right yet.")
+        self.assertEqual(models.Attempt.objects.count(), 1)
+
+    def test_solution_waits_until_every_hint_is_shown(self):
+        response = self.client.get("/class/4/?lang=python&hint=99")
+        self.assertContains(response, "All 3 hints are shown.")
+        self.assertContains(response, "Show the solution")
+        self.assertNotContains(response, "The count is stop")
+
+        response = self.client.get("/class/4/?lang=python&hint=99&solution=1")
+        self.assertContains(response, "The solution")
+        self.assertContains(response, "The count is stop")
+
+    def test_solution_is_not_shown_before_the_hints(self):
+        response = self.client.get("/class/4/?lang=python&hint=1&solution=1")
+        self.assertNotContains(response, "The count is stop")
+
     def test_hints_used_are_saved_with_the_attempt(self):
         response = self.client.post(
             "/class/4/?lang=python",

@@ -105,7 +105,10 @@ them.
   answer makes it shaky; a correct answer makes it shaky with high confidence;
   a correct answer on another day makes it solid. No score is stored.
 - A question with authored hints shows them one at a time through a link. The
-  number revealed is saved with the attempt (`hints_used`).
+  number revealed is saved with the attempt (`hints_used`). The solution reveal
+  appears only after every hint, so the ladder keeps its order.
+- The same answer is one record per day. Submitting it again shows the feedback
+  without a duplicate; another day counts as a new attempt, which mastery needs.
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
@@ -120,7 +123,7 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 11 tests: content, class check, mastery, hints
+.venv/bin/python manage.py test catalog            # 14 tests: content, class check, mastery, hints, solution
 .venv/bin/python manage.py build_curriculum --check
 ```
 

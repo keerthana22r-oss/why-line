@@ -76,6 +76,15 @@ def class_page(request, number):
     options = list(question.options.select_related("misconception").all()) if question else []
     hints = list(question.hints or []) if question else []
     shown_hints = _shown_hints(request, len(hints))
+    solution_note = question.solution_note if question else ""
+    solution_code = list(question.solution_code or []) if question else []
+    solution_revealed = bool(
+        question
+        and (solution_note or solution_code)
+        and request.method == "GET"
+        and request.GET.get("solution") == "1"
+        and shown_hints == len(hints)
+    )
 
     sampled = models.Language.objects.filter(variants__concept=concept).order_by("name").distinct()
 
@@ -114,6 +123,9 @@ def class_page(request, number):
             "shown_hints_list": hints[:shown_hints],
             "next_hint": shown_hints + 1 if shown_hints < len(hints) else None,
             "hints_total": len(hints),
+            "solution_note": solution_note,
+            "solution_code": "\n".join(solution_code),
+            "solution_revealed": solution_revealed,
             "feedback": feedback,
             "mastery": state,
             "mastery_note": _mastery_note(state) if state else "",
@@ -160,6 +172,33 @@ def _record_answer(request, concept, language, question, options, choice, learne
 
     misconception = option.misconception if option else None
     blocks = list(option.blocks or []) if option else list(question.unsure_blocks or [])
+
+    # The same answer is one record per day, however often it is submitted.
+    # Another day is a new attempt, which is how mastery can reach two days.
+    existing = (
+        models.Attempt.objects.filter(
+            learner_key=learner_key,
+            question=question,
+            choice=choice,
+            created_at__date=timezone.localdate(),
+        )
+        .order_by("created_at")
+        .first()
+    )
+    if existing:
+        state = models.ConceptState.objects.filter(learner_key=learner_key, concept=concept).first()
+        return {
+            "tone": "info" if existing.correct else "warning",
+            "title": "That is right." if existing.correct else "That is not right yet.",
+            "saved": True,
+            "duplicate": True,
+            "why": option.why if option else "",
+            "blocks": blocks,
+            "takeaway": question.takeaway,
+            "misconception": misconception,
+            "mastery_note": _mastery_note(state) if state else "Already saved on this device.",
+        }
+
     attempt = models.Attempt.objects.create(
         question=question,
         learner_key=learner_key,

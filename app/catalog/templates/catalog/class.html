@@ -95,7 +95,7 @@
           {% if question.code_text %}
             <pre class="code"><code>{{ question.code_text }}</code></pre>
           {% endif %}
-          {% if question.hints %}
+          {% if question.hints or solution_note or solution_code %}
             <div class="hints">
               {% if shown_hints_list %}
                 <ol class="hint-list">
@@ -104,8 +104,21 @@
               {% endif %}
               {% if next_hint %}
                 <a class="pill" href="?lang={{ language.id }}&hint={{ next_hint }}">Show hint {{ next_hint }} of {{ hints_total }}</a>
-              {% else %}
+              {% elif hints_total %}
                 <p class="caption muted">All {{ hints_total }} hints are shown.</p>
+              {% endif %}
+              {% if not next_hint %}
+                {% if solution_note or solution_code %}
+                  {% if solution_revealed %}
+                    <div class="callout callout--info">
+                      <p class="callout__title">The solution</p>
+                      {% if solution_code %}<pre class="code"><code>{{ solution_code }}</code></pre>{% endif %}
+                      <p>{{ solution_note }}</p>
+                    </div>
+                  {% else %}
+                    <a class="pill" href="?lang={{ language.id }}&hint={{ hints_total }}&solution=1">Show the solution</a>
+                  {% endif %}
+                {% endif %}
               {% endif %}
             </div>
           {% endif %}
