@@ -50,6 +50,8 @@ content/
 
 Content is authored in git. The database is a projection of these files, rebuilt by `manage.py import_content`, never edited by hand in production.
 
+**M1 status:** the YAML files do not exist yet. Until M2, `import_content` reads the prototype's `curriculum.js` through `scripts/dump_content.js` and projects it onto the same models. The Django app lives in `app/catalog/`; the YAML directories above are created when authoring moves out of the prototype.
+
 ## 3. Concept file
 
 ```yaml

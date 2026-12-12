@@ -1,0 +1,26 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Whyline — M1{% endblock %}
+
+{% block main %}
+  <h1 class="headline">The six classes, read from the database</h1>
+  <p class="lede">This is the M1 skeleton. The content was imported from the prototype; the page reads it from SQLite through the models in <code>docs/product/content-schema.md</code>.</p>
+
+  <ul class="stack list">
+    {% for concept in concepts %}
+      <li class="card row">
+        <span class="num">{{ concept.number }}</span>
+        <span>
+          <a href="{% url 'catalog:class' number=concept.number %}">{{ concept.title }}</a>
+          <span class="muted">{{ concept.goal }}</span>
+        </span>
+      </li>
+    {% empty %}
+      <li class="card">No content yet. Run <code>python manage.py import_content</code>.</li>
+    {% endfor %}
+  </ul>
+
+  <h2 class="section-title">What is in the database</h2>
+  <p class="muted">{{ language_count }} languages, {{ variant_count }} code variants, {{ question_count }} questions.</p>
+  <p class="muted">Scoring, saved attempts and the review queue arrive in M3. The page and the read API are real; the submit button is not built yet.</p>
+{% endblock %}

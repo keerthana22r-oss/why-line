@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Whyline{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <link rel="stylesheet" href="{% static 'catalog/class.css' %}">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar__in">
+      <a class="bar__brand" href="{% url 'catalog:index' %}">Whyline</a>
+      <span class="pill">M1 skeleton</span>
+      <a class="muted" href="{% url 'api:course' language='python' %}">API</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="wrap footer muted">
+    Rendered by Django from SQLite. Content imported from
+    <code>prototype/assets/curriculum.js</code>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ concept.title }} — Whyline{% endblock %}
+
+{% block main %}
+  <p class="crumbs muted">
+    <a href="{% url 'catalog:index' %}">All classes</a>
+    <span aria-hidden="true">/</span>
+    Class {{ concept.number }}
+  </p>
+
+  <p class="kicker muted">{{ concept.kicker }} · Class {{ concept.number }} of 6 · {{ concept.minutes }} min</p>
+  <h1 class="headline">{{ concept.title }}</h1>
+  <p class="lede">{{ concept.goal }}</p>
+
+  <section class="card pad stack" aria-labelledby="lang-title">
+    <h2 class="section-title" id="lang-title">Language</h2>
+    <p class="muted">
+      Showing <strong>{{ language.name }}</strong>.
+      {{ language_count }} languages are catalogued; these have a sample for this class:
+    </p>
+    <ul class="langs">
+      {% for item in sampled %}
+        <li>
+          {% if item.id == language.id %}
+            <span class="pill pill--on" aria-current="true">{{ item.name }}</span>
+          {% else %}
+            <a class="pill" href="?lang={{ item.id }}">{{ item.name }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% if not variant %}
+      <p class="callout callout--info">
+        No authored sample for {{ language.name }} in this class.
+        {% if fallback %}The Python version is shown below and labelled, as the prototype does.{% endif %}
+      </p>
+    {% endif %}
+  </section>
+
+  {% for paragraph in concept.teach %}
+    <p class="prose">{{ paragraph }}</p>
+  {% endfor %}
+
+  {% if variant %}
+    <section class="stack" aria-labelledby="code-title">
+      <h2 class="section-title" id="code-title">{{ language.name }} sample</h2>
+      <pre class="code"><code>{{ variant.code_text }}</code></pre>
+      {% if variant.note %}<p class="caption muted">{{ variant.note }}</p>{% endif %}
+    </section>
+  {% elif fallback %}
+    <section class="stack" aria-labelledby="code-title">
+      <h2 class="section-title" id="code-title">Python sample (no {{ language.name }} sample for this class)</h2>
+      <pre class="code"><code>{{ fallback.code_text }}</code></pre>
+      {% if fallback.note %}<p class="caption muted">{{ fallback.note }}</p>{% endif %}
+    </section>
+  {% endif %}
+
+  {% if concept.trap_claim %}
+    <div class="callout callout--warning">
+      <p class="callout__title">{{ concept.trap_claim }}</p>
+      <p>{{ concept.trap_explain }}</p>
+    </div>
+  {% endif %}
+
+  {% if concept.task %}
+    <section class="stack" aria-labelledby="task-title">
+      <h2 class="section-title" id="task-title">Try it</h2>
+      <p class="prose">{{ concept.task }}</p>
+    </section>
+  {% endif %}
+
+  {% if concept.terms %}
+    <section class="stack" aria-labelledby="terms-title">
+      <h2 class="section-title" id="terms-title">Key terms</h2>
+      <dl class="terms">
+        {% for pair in concept.terms %}
+          <dt>{{ pair.0 }}</dt>
+          <dd>{{ pair.1 }}</dd>
+        {% endfor %}
+      </dl>
+    </section>
+  {% endif %}
+
+  {% if question %}
+    <section class="stack" aria-labelledby="check-title">
+      <h2 class="section-title" id="check-title">Check your reasoning — no score</h2>
+      <p class="muted">Pick the answer closest to your thinking. The feedback starts there, not at the right answer.</p>
+      {% if question.note %}<p class="caption muted">{{ question.note }}</p>{% endif %}
+
+      <fieldset class="card pad stack">
+        <legend class="legend">{{ question.prompt }}</legend>
+        {% if question.code_text %}
+          <pre class="code"><code>{{ question.code_text }}</code></pre>
+        {% endif %}
+        <ul class="opts">
+          {% for option in options %}
+            <li class="opt">{{ option.label }}</li>
+          {% endfor %}
+          {% if question.unsure_label %}
+            <li class="opt opt--unsure">{{ question.unsure_label }}</li>
+          {% endif %}
+        </ul>
+        <p class="caption muted">
+          Read-only in M1. The write route is live at <code>POST /api/attempts</code>;
+          feedback and saving arrive with M3.
+        </p>
+      </fieldset>
+    </section>
+  {% endif %}
+
+  <nav class="pager" aria-label="Classes">
+    {% if previous_concept %}
+      <a class="pill" href="{% url 'catalog:class' number=previous_concept.number %}?lang={{ language.id }}">← {{ previous_concept.short }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if next_concept %}
+      <a class="pill" href="{% url 'catalog:class' number=next_concept.number %}?lang={{ language.id }}">{{ next_concept.short }} →</a>
+    {% endif %}
+  </nav>
+{% endblock %}

@@ -1,0 +1,86 @@
+/* M1 page styles. Colour and type come from tokens.css; this file adds layout
+   only, so the app cannot drift from the design system. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-reading);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+a { color: var(--color-brand); }
+a:hover { color: var(--color-brand-hover); }
+
+.wrap { max-width: var(--container-reading); margin-inline: auto; padding-inline: var(--space-4); }
+.page { padding-block: var(--space-6) var(--space-8); display: grid; gap: var(--space-4); }
+
+.bar { border-block-end: 1px solid var(--color-border); background: var(--color-surface); }
+.bar__in { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
+.bar__brand { font-family: var(--font-display); font-size: var(--text-h3); text-decoration: none; }
+.bar__in .muted:last-child { margin-inline-start: auto; }
+
+.headline { font-family: var(--font-display); font-size: var(--text-h1); line-height: var(--leading-h1); margin: 0; }
+.kicker { margin: 0; font-size: var(--text-body-sm); }
+.lede { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); margin: 0; color: var(--color-text-secondary); }
+.prose { margin: 0; max-width: var(--measure-prose); }
+
+.section-title { font-size: var(--text-h2); line-height: var(--leading-h2); margin: 0; }
+.stack { display: grid; gap: var(--space-3); }
+/* Grid children default to min-width:auto, so a long code line would push the
+   page wider than the screen instead of scrolling inside its own box. */
+.page > *, .stack > *, .card { min-width: 0; }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.pad { padding: var(--space-4); }
+.list { list-style: none; padding: 0; margin: 0; }
+.row { display: flex; gap: var(--space-3); padding: var(--space-3); align-items: baseline; }
+.num { font-family: var(--font-code); color: var(--color-text-muted); }
+
+.muted { color: var(--color-text-secondary); }
+.caption { font-size: var(--text-caption); line-height: var(--leading-caption); }
+.pill {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body-sm);
+  text-decoration: none;
+  color: var(--color-text);
+}
+.pill--on { background: var(--color-brand-subtle); border-color: var(--color-brand); font-weight: 600; }
+.langs { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; margin: 0; }
+
+.code {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: var(--text-code);
+  line-height: var(--leading-code);
+}
+.code { max-width: 100%; }
+.code code { font: inherit; color: var(--color-text); white-space: pre; }
+
+.callout { border-radius: var(--radius-md); padding: var(--space-4); border: 1px solid var(--color-border); background: var(--color-info-bg); }
+.callout--info { border-color: var(--color-info-border); }
+.callout--warning { background: var(--color-warning-bg); border-color: var(--color-warning-border); }
+.callout p { margin: 0; }
+.callout__title { font-weight: 600; margin-block-end: var(--space-2); }
+
+.terms { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--color-text-secondary); }
+
+.legend { padding: 0; font-size: var(--text-h3); line-height: var(--leading-h3); font-weight: 600; margin-block-end: var(--space-3); }
+.opts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.opt { padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg); }
+.opt--unsure { color: var(--color-text-secondary); border-style: dashed; }
+
+.pager { display: flex; justify-content: space-between; margin-block-start: var(--space-4); }
+.footer { padding-block: var(--space-5); border-block-start: 1px solid var(--color-border); font-size: var(--text-body-sm); }
