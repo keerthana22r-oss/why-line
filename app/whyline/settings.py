@@ -73,6 +73,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Serving them here keeps one palette; the app adds no colour of its own.
 STATICFILES_DIRS = [REPO / "prototype" / "assets"]
 
+# Authored content lives in git; the database is rebuilt from it.
+CONTENT_DIR = REPO / "content"
+
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],

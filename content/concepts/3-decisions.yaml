@@ -1,0 +1,216 @@
+slug: decisions
+number: 3
+short: Decisions
+title: Making decisions
+kicker: if, else and comparison
+minutes: 3
+goal: Run a line only when a condition is true — and know which branch wins when several could.
+teach:
+- A condition is a question with a yes or no answer, such as score >= 60. If the answer is yes, the block
+  under it runs; if not, the block is skipped entirely.
+- Branches are exclusive and read top to bottom. The first test that answers yes wins, and every later
+  branch is skipped — even if it would also have matched.
+trap:
+  claim: “else if is just a list of extra checks.”
+  explain: Only one branch ever runs. If your first test is too broad, the more specific ones below it
+    are dead code, and the bug looks like the wrong message rather than a wrong condition.
+task: 'Write a pass check: 60 or more prints pass, anything else prints try again. Then test the boundary
+  value 60 itself, and 59. Boundary values are where conditions break.'
+takeaway: In an if / else-if chain, order decides. The first true test wins and the rest are skipped.
+terms:
+- - condition
+  - A question with a true or false answer.
+- - boolean
+  - A value that is either true or false.
+- - branch
+  - A block that runs only when its test passes.
+review_after_days: 3
+variants:
+- language: csharp
+  code:
+  - int score = 60;
+  - ''
+  - if (score >= 60) {
+  - '    Console.WriteLine("pass");'
+  - '} else {'
+  - '    Console.WriteLine("try again");'
+  - '}'
+  note: Braces are the block, and the test goes in parentheses.
+  reference: ''
+  checked_on: null
+- language: cpp
+  code:
+  - int score = 60;
+  - ''
+  - if (score >= 60) {
+  - '    std::cout << "pass\n";'
+  - '} else {'
+  - '    std::cout << "try again\n";'
+  - '}'
+  note: Braces are the block; a single statement can omit them, which invites bugs.
+  reference: ''
+  checked_on: null
+- language: go
+  code:
+  - score := 60
+  - ''
+  - if score >= 60 {
+  - '    fmt.Println("pass")'
+  - '} else {'
+  - '    fmt.Println("try again")'
+  - '}'
+  note: No parentheses around the test, and the opening brace must stay on the same line.
+  reference: ''
+  checked_on: null
+- language: java
+  code:
+  - int score = 60;
+  - ''
+  - if (score >= 60) {
+  - '    System.out.println("pass");'
+  - '} else {'
+  - '    System.out.println("try again");'
+  - '}'
+  note: Braces are the block, and the test goes in parentheses.
+  reference: ''
+  checked_on: null
+- language: javascript
+  code:
+  - const score = 60;
+  - ''
+  - if (score >= 60) {
+  - '  console.log("pass");'
+  - '} else {'
+  - '  console.log("try again");'
+  - '}'
+  note: Braces are the block, and the test goes in parentheses.
+  reference: ''
+  checked_on: null
+- language: kotlin
+  code:
+  - val score = 60
+  - ''
+  - if (score >= 60) {
+  - '    println("pass")'
+  - '} else {'
+  - '    println("try again")'
+  - '}'
+  note: if is an expression here too, so it can hand a value back.
+  reference: ''
+  checked_on: null
+- language: php
+  code:
+  - $score = 60;
+  - ''
+  - if ($score >= 60) {
+  - '    echo "pass\n";'
+  - '} else {'
+  - '    echo "try again\n";'
+  - '}'
+  note: Braces are optional for a single statement; write them anyway.
+  reference: ''
+  checked_on: null
+- language: python
+  code:
+  - score = 60
+  - ''
+  - 'if score >= 60:'
+  - '    print("pass")'
+  - 'else:'
+  - '    print("try again")'
+  note: Indentation is the block. The colon opens it.
+  reference: ''
+  checked_on: null
+- language: ruby
+  code:
+  - score = 60
+  - ''
+  - if score >= 60
+  - '  puts "pass"'
+  - else
+  - '  puts "try again"'
+  - end
+  note: No parentheses and no colon; end closes the block.
+  reference: ''
+  checked_on: null
+- language: rust
+  code:
+  - let score = 60;
+  - ''
+  - if score >= 60 {
+  - '    println!("pass");'
+  - '} else {'
+  - '    println!("try again");'
+  - '}'
+  note: if is an expression, so it can produce a value instead of just running a block.
+  reference: ''
+  checked_on: null
+- language: swift
+  code:
+  - let score = 60
+  - ''
+  - if score >= 60 {
+  - '    print("pass")'
+  - '} else {'
+  - '    print("try again")'
+  - '}'
+  note: Parentheses around the test are optional; the braces are not.
+  reference: ''
+  checked_on: null
+- language: typescript
+  code:
+  - 'const score: number = 60;'
+  - ''
+  - if (score >= 60) {
+  - '  console.log("pass");'
+  - '} else {'
+  - '  console.log("try again");'
+  - '}'
+  note: The type sits on the declaration; braces and parentheses are the same as JavaScript.
+  reference: ''
+  checked_on: null
+questions:
+- kind: base
+  language: null
+  answer_type: multiple_choice
+  prompt: score is 60. Which branch runs?
+  code:
+  - score = 60
+  - ''
+  - 'if score > 60:'
+  - '    print("A")'
+  - 'elif score > 50:'
+  - '    print("B")'
+  - 'else:'
+  - '    print("C")'
+  note: ''
+  unsure: null
+  hints: []
+  solution: null
+  takeaway: In an if / else-if chain, order decides. The first true test wins and the rest are skipped.
+  reasoning_only: false
+  options:
+  - label: B
+    correct: true
+    why: 60 > 60 is false, so A is skipped; 60 > 50 is true, so B runs and the chain stops. Change the
+      first test to >= 60 and A runs instead — one character moves the boundary.
+    blocks: []
+    misconception: null
+  - label: A
+    correct: false
+    why: 'You read > 60 as “60 or more”. It is strictly greater: 60 > 60 is false. The comparison you
+      meant is >=.'
+    blocks: []
+    misconception: strict_gt_read_as_gte
+  - label: C
+    correct: false
+    why: You treated else as “whenever the first test fails”, forgetting the test in between. else runs
+      only after every earlier test has failed, and 60 > 50 succeeds.
+    blocks: []
+    misconception: else_means_any_failure
+  - label: A and B
+    correct: false
+    why: 'You read the branches as independent checks that all run. They are one chain: the first true
+      test runs its block, and every branch below it is skipped even if its test would also pass.'
+    blocks: []
+    misconception: all_branches_run

@@ -1,0 +1,413 @@
+slug: start
+number: 1
+short: First program
+title: Your first program
+kicker: Hello, world
+minutes: 2
+goal: One line that puts text on the screen — and what that line actually asks the computer to do.
+teach:
+- 'Every course starts here, because a program is only useful once it produces something you can see.
+  In every language on this site, one short line is enough: you hand a piece of text to a built-in command
+  that prints it.'
+- 'You are not expected to memorise the line. Read it out loud: this language prints this text. Everything
+  after today builds on that one habit — know what each line does before you add the next one.'
+trap:
+  claim: “It printed, so I understand the language.”
+  explain: One line proves your tools work. It does not prove you can program. The thinking starts with
+    the next class, where a value has to be named and changed.
+task: Change the text inside the quotes and predict the output before you run it. Then break it on purpose
+  — delete a closing quote — and read the error message. Errors are the language talking to you, not a
+  verdict on you.
+takeaway: One line proves the tool works. Understanding starts when you can predict what a change will
+  do.
+terms:
+- - program
+  - Instructions a computer runs in order.
+- - statement
+  - One complete instruction.
+- - string
+  - Text between quotes.
+- - output
+  - What the program shows you.
+review_after_days: 3
+variants:
+- language: ada
+  code:
+  - with Ada.Text_IO;
+  - ''
+  - procedure Hello is
+  - begin
+  - '   Ada.Text_IO.Put_Line("Hello, world");'
+  - end Hello;
+  note: The procedure name must match the file name.
+  reference: ''
+  checked_on: null
+- language: assembly
+  code:
+  - ; x86-64 Linux, assembled with nasm
+  - global _start
+  - section .text
+  - '_start:'
+  - '    mov rax, 1          ; write'
+  - '    mov rdi, 1          ; stdout'
+  - '    mov rsi, message'
+  - '    mov rdx, 13         ; byte count'
+  - '    syscall'
+  - '    mov rax, 60         ; exit'
+  - '    xor rdi, rdi'
+  - '    syscall'
+  - section .data
+  - 'message: db "Hello, world", 10'
+  note: 'Reading only: this is specific to one CPU and operating system.'
+  reference: ''
+  checked_on: null
+- language: bash
+  code:
+  - echo "Hello, world"
+  note: echo is a program, not syntax — the shell just finds it on PATH.
+  reference: ''
+  checked_on: null
+- language: c
+  code:
+  - '#include <stdio.h>'
+  - ''
+  - int main(void) {
+  - '    puts("Hello, world");'
+  - '    return 0;'
+  - '}'
+  note: puts adds the newline for you and needs the stdio header.
+  reference: ''
+  checked_on: null
+- language: csharp
+  code:
+  - using System;
+  - ''
+  - class Program {
+  - '    static void Main() {'
+  - '        Console.WriteLine("Hello, world");'
+  - '    }'
+  - '}'
+  note: Top-level statements exist now, but the Main method is still the shape you will read most.
+  reference: ''
+  checked_on: null
+- language: cpp
+  code:
+  - '#include <iostream>'
+  - ''
+  - int main() {
+  - '    std::cout << "Hello, world\n";'
+  - '}'
+  note: You include what you use and provide the entry point.
+  reference: ''
+  checked_on: null
+- language: cobol
+  code:
+  - IDENTIFICATION DIVISION.
+  - PROGRAM-ID. HELLO.
+  - PROCEDURE DIVISION.
+  - '    DISPLAY "Hello, world".'
+  - '    STOP RUN.'
+  note: Fixed divisions and full stops; verbose by design.
+  reference: ''
+  checked_on: null
+- language: clojure
+  code:
+  - (println "Hello, world")
+  note: 'Code is data: a function call is a list inside parentheses.'
+  reference: ''
+  checked_on: null
+- language: crystal
+  code:
+  - puts "Hello, world"
+  note: Ruby-shaped code, compiled to a native binary.
+  reference: ''
+  checked_on: null
+- language: dart
+  code:
+  - void main() {
+  - '  print(''Hello, world'');'
+  - '}'
+  note: Single quotes work as well as double quotes in Dart.
+  reference: ''
+  checked_on: null
+- language: elixir
+  code:
+  - IO.puts("Hello, world")
+  note: One line works in iex; a project would put it in a module.
+  reference: ''
+  checked_on: null
+- language: erlang
+  code:
+  - -module(hello).
+  - -export([main/0]).
+  - ''
+  - main() ->
+  - '    io:format("Hello, world~n").'
+  note: ~n is the newline inside a format string.
+  reference: ''
+  checked_on: null
+- language: fsharp
+  code:
+  - printfn "Hello, world"
+  note: F# infers types and keeps functions first-class.
+  reference: ''
+  checked_on: null
+- language: fortran
+  code:
+  - program hello
+  - '  implicit none'
+  - '  print *, "Hello, world"'
+  - end program hello
+  note: implicit none is the modern default worth keeping.
+  reference: ''
+  checked_on: null
+- language: go
+  code:
+  - package main
+  - ''
+  - import "fmt"
+  - ''
+  - func main() {
+  - '    fmt.Println("Hello, world")'
+  - '}'
+  note: A package, an import, a main function. Nothing is implicit.
+  reference: ''
+  checked_on: null
+- language: groovy
+  code:
+  - println "Hello, world"
+  note: Parentheses are optional, as in Ruby.
+  reference: ''
+  checked_on: null
+- language: haskell
+  code:
+  - 'main :: IO ()'
+  - main = putStrLn "Hello, world"
+  note: The type line is optional; main is the entry point.
+  reference: ''
+  checked_on: null
+- language: java
+  code:
+  - public class Main {
+  - '    public static void main(String[] args) {'
+  - '        System.out.println("Hello, world");'
+  - '    }'
+  - '}'
+  note: Every Java program starts from a class with a main method.
+  reference: ''
+  checked_on: null
+- language: javascript
+  code:
+  - console.log("Hello, world");
+  note: The browser already has console; nothing to install.
+  reference: ''
+  checked_on: null
+- language: julia
+  code:
+  - println("Hello, world")
+  note: Julia reads like Python and compiles like a numerical language.
+  reference: ''
+  checked_on: null
+- language: kotlin
+  code:
+  - fun main() {
+  - '    println("Hello, world")'
+  - '}'
+  note: Kotlin keeps the JVM but drops the class-and-static ceremony for entry points.
+  reference: ''
+  checked_on: null
+- language: lua
+  code:
+  - print("Hello, world")
+  note: The runtime is tiny, which is why games embed it.
+  reference: ''
+  checked_on: null
+- language: matlab
+  code:
+  - disp("Hello, world")
+  note: Everything here is a matrix, including a single string.
+  reference: ''
+  checked_on: null
+- language: nim
+  code:
+  - echo "Hello, world"
+  note: Nim reads like Python and compiles to native code.
+  reference: ''
+  checked_on: null
+- language: ocaml
+  code:
+  - print_endline "Hello, world"
+  note: The function adds the newline; the string needs no brackets.
+  reference: ''
+  checked_on: null
+- language: objectivec
+  code:
+  - '#import <Foundation/Foundation.h>'
+  - ''
+  - int main() {
+  - '    printf("Hello, world\n");'
+  - '    return 0;'
+  - '}'
+  note: Objective-C is C with objects added, so C code still compiles.
+  reference: ''
+  checked_on: null
+- language: php
+  code:
+  - <?php
+  - echo "Hello, world\n";
+  note: A file starts in HTML mode; <?php switches to code.
+  reference: ''
+  checked_on: null
+- language: perl
+  code:
+  - print "Hello, world\n";
+  note: Parentheses are optional here; the semicolon is not.
+  reference: ''
+  checked_on: null
+- language: powershell
+  code:
+  - Write-Output "Hello, world"
+  note: Commands pass objects, so the text arrives as data, not raw bytes.
+  reference: ''
+  checked_on: null
+- language: prolog
+  code:
+  - :- initialization(main, main).
+  - ''
+  - main :-
+  - '    writeln(''Hello, world'').'
+  note: You state a fact, and the engine runs the goal you name.
+  reference: ''
+  checked_on: null
+- language: python
+  code:
+  - print("Hello, world")
+  note: 'No semicolons, no setup: quotes mark the text, print sends it to the screen.'
+  reference: ''
+  checked_on: null
+- language: r
+  code:
+  - cat("Hello, world\n")
+  note: cat writes text; print shows a value with R's own formatting.
+  reference: ''
+  checked_on: null
+- language: ruby
+  code:
+  - puts "Hello, world"
+  note: No parentheses, no semicolon, no import.
+  reference: ''
+  checked_on: null
+- language: rust
+  code:
+  - fn main() {
+  - '    println!("Hello, world");'
+  - '}'
+  note: The ! marks a macro, not a function call.
+  reference: ''
+  checked_on: null
+- language: sql
+  code:
+  - SELECT 'Hello, world' AS greeting;
+  note: SQL asks a database questions rather than running a program. Some engines need FROM dual after
+    the SELECT.
+  reference: ''
+  checked_on: null
+- language: scala
+  code:
+  - '@main def hello() = println("Hello, world")'
+  note: Scala 3 style; older code wraps this in an object with a main method.
+  reference: ''
+  checked_on: null
+- language: scheme
+  code:
+  - (display "Hello, world")
+  - (newline)
+  note: display does not add a newline, so you print one yourself.
+  reference: ''
+  checked_on: null
+- language: solidity
+  code:
+  - pragma solidity ^0.8.0;
+  - ''
+  - contract Hello {
+  - '    function greet() public pure returns (string memory) {'
+  - '        return "Hello, world";'
+  - '    }'
+  - '}'
+  note: Contracts do not print; the caller reads the returned value.
+  reference: ''
+  checked_on: null
+- language: swift
+  code:
+  - print("Hello, world")
+  note: Plain text output needs no import.
+  reference: ''
+  checked_on: null
+- language: typescript
+  code:
+  - 'const greeting: string = "Hello, world";'
+  - console.log(greeting);
+  note: 'Types are checked, then erased: this runs as JavaScript.'
+  reference: ''
+  checked_on: null
+- language: vbnet
+  code:
+  - Module Program
+  - '    Sub Main()'
+  - '        Console.WriteLine("Hello, world")'
+  - '    End Sub'
+  - End Module
+  note: Blocks close with End, not braces.
+  reference: ''
+  checked_on: null
+- language: zig
+  code:
+  - const std = @import("std");
+  - ''
+  - pub fn main() void {
+  - '    std.debug.print("Hello, world\n", .{});'
+  - '}'
+  note: Zig makes allocation and imports explicit; nothing is implicit.
+  reference: ''
+  checked_on: null
+questions:
+- kind: base
+  language: null
+  answer_type: multiple_choice
+  prompt: It prints Hello, world. Which sentence is the most accurate about what you now know?
+  code:
+  - print("Hello, world")
+  note: ''
+  unsure: null
+  hints: []
+  solution: null
+  takeaway: One line proves the tool works. Understanding starts when you can predict what a change will
+    do.
+  reasoning_only: false
+  options:
+  - label: The tool works, and I can predict what this line does.
+    correct: true
+    why: 'That is all one line can prove: the command exists, it reaches the screen, and your prediction
+      matched. Every later class adds a claim you can test the same way.'
+    blocks: []
+    misconception: null
+  - label: I know the language now — the rest is just more commands.
+    correct: false
+    why: You have seen one built-in command, one string and one pair of quotes. Syntax is the rules for
+      statements, blocks, types and errors, and none of those appeared here. Printing is the first step
+      of the course, not a summary of it.
+    blocks: []
+    misconception: line_proves_language
+  - label: I know the syntax, because it ran without an error.
+    correct: false
+    why: No error means this one line followed the rules it touched. It says nothing about variables,
+      conditions or functions — each has rules you have not met yet. A clean run is evidence about one
+      statement, not a certificate for the language.
+    blocks: []
+    misconception: run_means_syntax_known
+  - label: Not much — a real program needs setup I haven't seen.
+    correct: false
+    why: 'This is a complete program. It has everything the computer needs to run it: one statement, executed
+      in order, producing output. The next class does not add missing setup; it adds a value with a name.'
+    blocks: []
+    misconception: real_program_needs_setup

@@ -1,0 +1,192 @@
+slug: variables
+number: 2
+short: Variables
+title: Variables and values
+kicker: Naming a value
+minutes: 3
+goal: Attach a name to a value, change it safely, and stop reading = as an equation.
+teach:
+- A variable is a name attached to a value. In score = 10 the right side is evaluated first, then the
+  name score is attached to the result. The name is a label, not an equation.
+- A later score = 12 does not edit the number 10. It moves the name to a new value, and anything that
+  reads score afterwards sees 12. The idea is identical in all 42 languages here; only the decoration
+  around the name changes — a type, a keyword, or a dollar sign.
+trap:
+  claim: “x = x + 1 looks like an equation.”
+  explain: 'It is not. It means: read the current value of x, add 1, attach the name x to the result.
+    Assignment uses one equals sign; comparison uses two (or ===).'
+task: 'Write three lines: points = 3, then points = points + 2, then points = points * 2. Predict the
+  final value before running it. Then swap the order of the last two lines and predict again.'
+takeaway: 'Read assignment one line at a time: evaluate the right side with the current value, then move
+  the name.'
+terms:
+- - variable
+  - A name that refers to a value.
+- - assignment
+  - Attaching a name to the result on the right.
+- - rebinding
+  - Pointing the same name at a new value.
+- - comparison
+  - Asking whether two values are equal.
+review_after_days: 3
+variants:
+- language: csharp
+  code:
+  - int score = 10;
+  - Console.WriteLine(score);   // 10
+  - ''
+  - score = 12;
+  - Console.WriteLine(score);   // 12
+  note: var would infer int; the rules are the same.
+  reference: ''
+  checked_on: null
+- language: cpp
+  code:
+  - int score = 10;
+  - std::cout << score << "\n";   // 10
+  - ''
+  - score = 12;
+  - std::cout << score << "\n";   // 12
+  note: The type is fixed at the declaration.
+  reference: ''
+  checked_on: null
+- language: go
+  code:
+  - score := 10
+  - fmt.Println(score)   // 10
+  - ''
+  - score = 12
+  - fmt.Println(score)   // 12
+  note: := declares; = assigns to a name that already exists.
+  reference: ''
+  checked_on: null
+- language: java
+  code:
+  - int score = 10;
+  - System.out.println(score);   // 10
+  - ''
+  - score = 12;
+  - System.out.println(score);   // 12
+  note: The type is written once, at the declaration.
+  reference: ''
+  checked_on: null
+- language: javascript
+  code:
+  - let score = 10;
+  - console.log(score);   // 10
+  - ''
+  - score = 12;
+  - console.log(score);   // 12
+  note: let allows a new value; const would not.
+  reference: ''
+  checked_on: null
+- language: kotlin
+  code:
+  - var score = 10
+  - println(score)   // 10
+  - ''
+  - score = 12
+  - println(score)   // 12
+  note: val is read-only; var can change.
+  reference: ''
+  checked_on: null
+- language: php
+  code:
+  - $score = 10;
+  - echo $score, "\n";   // 10
+  - ''
+  - $score = 12;
+  - echo $score, "\n";   // 12
+  note: Every variable name carries a $.
+  reference: ''
+  checked_on: null
+- language: python
+  code:
+  - score = 10
+  - 'print(score)   # 10'
+  - ''
+  - score = 12
+  - 'print(score)   # 12 — the name moved'
+  note: No type to declare. The name simply points at a new value.
+  reference: ''
+  checked_on: null
+- language: ruby
+  code:
+  - score = 10
+  - 'puts score   # 10'
+  - ''
+  - score = 12
+  - 'puts score   # 12'
+  note: Plain names are local variables; @score would belong to an object.
+  reference: ''
+  checked_on: null
+- language: rust
+  code:
+  - let mut score = 10;
+  - println!("{score}");   // 10
+  - ''
+  - score = 12;
+  - println!("{score}");   // 12
+  note: let is immutable by default; mut opts into a new value.
+  reference: ''
+  checked_on: null
+- language: swift
+  code:
+  - var score = 10
+  - print(score)   // 10
+  - ''
+  - score = 12
+  - print(score)   // 12
+  note: let is a constant; var can change.
+  reference: ''
+  checked_on: null
+- language: typescript
+  code:
+  - 'let score: number = 10;'
+  - score = 12;
+  - console.log(score);   // 12
+  note: The type is a promise the compiler checks; let still allows a new value.
+  reference: ''
+  checked_on: null
+questions:
+- kind: base
+  language: null
+  answer_type: multiple_choice
+  prompt: What is points after these three lines?
+  code:
+  - points = 3
+  - points = points + 2
+  - points = points * 2
+  note: ''
+  unsure: null
+  hints: []
+  solution: null
+  takeaway: 'Read assignment one line at a time: evaluate the right side with the current value, then
+    move the name.'
+  reasoning_only: false
+  options:
+  - label: '10'
+    correct: true
+    why: 3 becomes 5, then 5 becomes 10. Each line reads the value the line before it left, and nothing
+      remembers 3 once the name has moved.
+    blocks: []
+    misconception: null
+  - label: '7'
+    correct: false
+    why: 'You read the three lines as one expression and multiplied before adding, the way 3 + 2 * 2 works.
+      But these are three separate statements: the first stores 3, the second stores 5, and only then
+      does the third read 5.'
+    blocks: []
+    misconception: precedence_misread
+  - label: '6'
+    correct: false
+    why: 'You applied only the last line to the original 3, as if the middle line had not happened. It
+      did: by the time points * 2 runs, points is 5, so the result is 10.'
+    blocks: []
+    misconception: dropped_middle_line
+  - label: '5'
+    correct: false
+    why: You stopped after the middle line. The third line runs too, and it reads the 5 that the second
+      line left behind.
+    blocks: []
+    misconception: stopped_before_last_line

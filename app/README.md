@@ -28,6 +28,42 @@ Open <http://localhost:8000/>. `admin/` needs a superuser
 | `/api/courses/<lang>/` | The six classes for a language |
 | `POST /api/attempts/` | Records one answer and returns the authored feedback |
 
+## Content lives in `content/` (M2)
+
+```
+content/
+  languages.yaml        42 languages and their tier
+  misconceptions.yaml   the named misunderstandings, by key
+  concepts/
+    1-start.yaml        one file per concept: prose, variants, questions, options
+    2-variables.yaml
+    ...
+```
+
+One concept file holds its own variants and questions, so a change to a class
+and its answer stay in one diff. The whole set is small enough to read: about
+90 kB.
+
+```bash
+python manage.py lint_content     # check before import; non-zero on error
+python manage.py lint_content --strict   # warnings become errors
+python manage.py import_content   # YAML -> database
+python manage.py export_content   # database -> YAML (overwrites the files)
+```
+
+The linter enforces the rules in [content-schema.md](../docs/product/content-schema.md) §5:
+exactly one correct option, a `why` on every wrong one, a known misconception
+key when one is set, three hints or none, no code on a neutral question, no
+duplicate concept or question, and every language present in `languages.yaml`.
+
+### Misconception keys
+
+Seventeen keys are authored, and every wrong option on the six **base**
+questions now carries one — the Python form a learner lands on when their
+language has no variant. Seventy-two options on the language and neutral
+variants are still unkeyed; `lint_content` reports them as warnings, so the gap
+is visible instead of hidden. They are the next authoring job.
+
 ## How the import works
 
 `scripts/dump_content.js` loads `prototype/assets/curriculum.js` and the
@@ -58,8 +94,10 @@ them. Move authoring into YAML when M2 starts.
 
 - No submit button on the page and no feedback panel; saving from the page is M3.
 - No accounts: `learner_key` is a device string for now.
-- Every option has `misconception = null`; the prototype does not carry keys, so
-  they arrive with the M2 authoring pass. The schema and the field exist.
+- 72 of the 90 wrong options still have no misconception key (see above).
+- The prototype still holds a copy of the content; `export_content` is the way
+  to see when the two drift. In M2's second half the prototype becomes
+  read-only and YAML is the only source.
 - No tests, no Postgres, no deploy config.
 
 ## Checks run

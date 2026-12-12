@@ -1,0 +1,228 @@
+slug: loops
+number: 4
+short: Loops
+title: Loops and boundaries
+kicker: Repeat without one extra pass
+minutes: 3
+goal: Repeat work the right number of times — the single most common beginner bug is one pass too many.
+teach:
+- A loop repeats a block while a condition holds, or once for each value in a range. The number you write
+  as the end of that range is usually the first number that does not run.
+- Before every pass the loop asks its question again. When the answer finally becomes no, the body is
+  skipped and the program continues on the line after the loop. That is why a loop that “reaches 5” can
+  still run only four times.
+trap:
+  claim: “It reaches 5, so it runs five times.”
+  explain: Reaching a value is not running with it. The loop reaches 5 only to fail the check and exit.
+    If you need five passes, the bound has to include 5 — and the way you write that differs by language.
+task: 'Add the numbers 1 to 4 with a loop and predict the total before you run it. Then change the bound
+  to include 5 and predict again: the answer should grow by exactly 5, not by 6.'
+takeaway: The stop value is the first value that fails. With a step of 1, passes = stop − start.
+terms:
+- - iteration
+  - One pass of the loop body.
+- - bound
+  - The value where the loop stops.
+- - off-by-one
+  - A result that is one pass or one item wrong.
+review_after_days: 3
+variants:
+- language: csharp
+  code:
+  - int total = 0;
+  - for (int i = 1; i < 5; i++) {
+  - '    total += i;'
+  - '}'
+  - Console.WriteLine(total);   // 10
+  note: The test is checked before each pass.
+  reference: ''
+  checked_on: null
+- language: cpp
+  code:
+  - int total = 0;
+  - for (int i = 1; i < 5; ++i) {
+  - '    total += i;'
+  - '}'
+  - std::cout << total << "\n";   // 10
+  note: ++i and i++ behave the same here; both run four times.
+  reference: ''
+  checked_on: null
+- language: go
+  code:
+  - total := 0
+  - for i := 1; i < 5; i++ {
+  - '    total += i'
+  - '}'
+  - fmt.Println(total)   // 10
+  note: Go has one loop keyword; while-style loops drop the other clauses.
+  reference: ''
+  checked_on: null
+- language: java
+  code:
+  - int total = 0;
+  - for (int i = 1; i < 5; i++) {
+  - '    total += i;'
+  - '}'
+  - System.out.println(total);   // 10
+  note: i < 5 is checked before each pass.
+  reference: ''
+  checked_on: null
+- language: javascript
+  code:
+  - let total = 0;
+  - for (let i = 1; i < 5; i++) {
+  - '  total += i;'
+  - '}'
+  - console.log(total);   // 10
+  note: 'The test runs before each pass: at 5 it fails and the loop ends.'
+  reference: ''
+  checked_on: null
+- language: kotlin
+  code:
+  - var total = 0
+  - for (i in 1 until 5) {
+  - '    total += i'
+  - '}'
+  - println(total)   // 10
+  note: until excludes the end; 1..5 would include 5.
+  reference: ''
+  checked_on: null
+- language: php
+  code:
+  - $total = 0;
+  - for ($i = 1; $i < 5; $i++) {
+  - '    $total += $i;'
+  - '}'
+  - echo $total, "\n";   // 10
+  note: Same three-part for as C and Java.
+  reference: ''
+  checked_on: null
+- language: python
+  code:
+  - total = 0
+  - 'for i in range(1, 5):'
+  - '    total += i'
+  - ''
+  - 'print(total)   # 10 — four passes, not five'
+  note: range(1, 5) stops before 5.
+  reference: ''
+  checked_on: null
+- language: ruby
+  code:
+  - total = 0
+  - (1...5).each do |i|
+  - '  total += i'
+  - end
+  - ''
+  - 'puts total   # 10'
+  note: Three dots excludes 5; two dots would include it.
+  reference: ''
+  checked_on: null
+- language: rust
+  code:
+  - let mut total = 0;
+  - for i in 1..5 {
+  - '    total += i;'
+  - '}'
+  - println!("{total}");   // 10
+  note: 1..5 stops before 5, exactly like Python's range.
+  reference: ''
+  checked_on: null
+- language: swift
+  code:
+  - var total = 0
+  - for i in 1..<5 {
+  - '    total += i'
+  - '}'
+  - print(total)   // 10
+  note: 1..<5 excludes 5; 1...5 includes it.
+  reference: ''
+  checked_on: null
+- language: typescript
+  code:
+  - 'let total: number = 0;'
+  - for (let i = 1; i < 5; i++) {
+  - '  total += i;'
+  - '}'
+  - console.log(total);   // 10
+  note: Same loop as JavaScript; the type only exists at build time.
+  reference: ''
+  checked_on: null
+questions:
+- kind: base
+  language: null
+  answer_type: multiple_choice
+  prompt: What is total, and how many passes ran?
+  code:
+  - total = 0
+  - 'for i in range(1, 5):'
+  - '    total += i'
+  - ''
+  - print(total)
+  note: ''
+  unsure:
+    label: Not sure yet
+    blocks:
+    - title: Start here
+      text: Write the values the counter takes, one per line. Don't count yet — just list them.
+    - title: Then check
+      text: Count the list. That number is how many times the body runs.
+  hints:
+  - Write the values the counter takes, in order, before you count the passes.
+  - 'The stop value is a boundary: the loop ends before it, not at it.'
+  - Count the values in your list, then say what the test finds when the counter reaches the stop value.
+  solution:
+    code: []
+    note: The count is stop − start and the stop value is never added, so the total is 10. Read the snippet
+      above, then move the bound by one and predict the new total.
+  takeaway: The stop value is the first value that fails. With a step of 1, passes = stop − start.
+  reasoning_only: false
+  options:
+  - label: 10, after four passes
+    correct: true
+    why: i takes 1, 2, 3 and 4. The total is 1 + 2 + 3 + 4 = 10, and at 5 the test fails before the body
+      runs.
+    blocks:
+    - title: The model
+      text: The stop value is the first value that fails the test, so the body never runs for it. With
+        a step of one, passes = stop − start.
+    - title: Why it matters
+      text: This is the same rule that makes a loop counting from zero produce exactly n values — the
+        basis of index loops.
+    misconception: null
+  - label: 15, after five passes
+    correct: false
+    why: 'You counted 5 as a pass. The loop stops before 5: it asks about 5 only to fail and exit, so
+      the body never adds it.'
+    blocks:
+    - title: The model
+      text: 'A stop value is a boundary, not an included value: start is included, stop is not.'
+    - title: See it
+      text: Step the loop and watch the counter reach the stop value without the body running.
+      link:
+        label: Step the loop
+        href: lesson.html
+    - title: A simpler case
+      text: 'A loop from 0 up to 2 runs twice: 0 and 1. Raising the stop by one adds exactly one pass.'
+    misconception: stop_value_included
+  - label: 6, after three passes
+    correct: false
+    why: You stopped after 1 + 2 + 3. The test is i < 5, so 4 is still a pass; only 5 is excluded.
+    blocks:
+    - title: The model
+      text: Every value below the stop value passes the test; only the stop value itself fails it.
+    - title: See it
+      text: Step to the last pass and pause when the counter is one below the stop value.
+      link:
+        label: Step the loop
+        href: lesson.html
+    misconception: off_by_one_early
+  - label: 9, after three passes
+    correct: false
+    why: You added 2 + 3 + 4 and skipped the first value. The loop starts at 1, so the first pass adds
+      1.
+    blocks:
+    - title: The model
+      text: The start value is included. Being off by one at the start loses a whole pass, just as being
+        off by one at the end adds one.
+    misconception: start_value_skipped

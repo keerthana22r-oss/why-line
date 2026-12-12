@@ -1,0 +1,52 @@
+- key: all_branches_run
+  name: Branches read as independent checks
+  repair: A chain runs one branch. The tests below the first true one never run.
+- key: checked_read_is_quiet
+  name: A past-the-end read expected to give a value
+  repair: A checked read raises. An unchecked read gives whatever lies there, which is not a value.
+- key: count_as_last_index
+  name: The length used as the last index
+  repair: Positions start at 0, so the last index is length − 1.
+- key: dropped_middle_line
+  name: A statement in the middle is skipped
+  repair: Draw one line per statement. The input of line 3 is the output of line 2.
+- key: else_means_any_failure
+  name: else read as “the first test failed”
+  repair: else runs only after every earlier test has failed.
+- key: line_proves_language
+  name: One line proves the language
+  repair: A run proves the statement, not the language. Name the rules this line did not touch.
+- key: missing_return_is_error
+  name: A missing return expected to stop the program
+  repair: A function may end without returning. Whether that is an error is the language's rule, not the
+    call's.
+- key: missing_return_is_zero
+  name: No value read as zero
+  repair: No value is not zero. Zero is a real number you could add to.
+- key: off_by_one_early
+  name: One pass too few
+  repair: Check the value just below the stop. It passes the test, so it runs.
+- key: precedence_misread
+  name: Three statements read as one expression
+  repair: Run statements one at a time. Each right side uses the value the line before left behind.
+- key: print_becomes_return
+  name: Printed output read as the return value
+  repair: The screen and the caller are different places. print writes to one; return hands to the other.
+- key: real_program_needs_setup
+  name: A real program needs setup
+  repair: One statement is a whole program. The next step is a name for a value, not hidden setup.
+- key: run_means_syntax_known
+  name: Ran, so the syntax is known
+  repair: A clean run checks only the rules the line touched. Say which rules it did not touch.
+- key: start_value_skipped
+  name: The start value skipped
+  repair: The start value passes the test, so it is the first pass.
+- key: stop_value_included
+  name: The stop value counted as a pass
+  repair: The stop value fails the test, so its body never runs.
+- key: stopped_before_last_line
+  name: Stops one line early
+  repair: Read to the last line before you answer.
+- key: strict_gt_read_as_gte
+  name: '> read as “or more”'
+  repair: '> excludes its value; >= includes it.'

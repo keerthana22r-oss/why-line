@@ -50,7 +50,17 @@ content/
 
 Content is authored in git. The database is a projection of these files, rebuilt by `manage.py import_content`, never edited by hand in production.
 
-**M1 status:** the YAML files do not exist yet. Until M2, `import_content` reads the prototype's `curriculum.js` through `scripts/dump_content.js` and projects it onto the same models. The Django app lives in `app/catalog/`; the YAML directories above are created when authoring moves out of the prototype.
+**M2 status:** the YAML exists. One concept file holds its concept, its variants and its questions — not one file per entity, because a class and its answer then share a diff. `content/languages.yaml` and `content/misconceptions.yaml` are single files, because every concept reads them.
+
+```
+content/languages.yaml        42 rows: id, name, tier
+content/misconceptions.yaml   17 keys: key, name, repair
+content/concepts/1-start.yaml one concept: prose, variants, questions, options
+```
+
+`manage.py lint_content` enforces §5 below. `import_content` reads YAML by default; `--from-prototype` reads `curriculum.js` through `scripts/dump_content.js` instead. `export_content` writes the database back out, so drift between the prototype and the YAML is visible in a diff.
+
+**Authoring progress:** all 18 wrong options on the six base checks carry a key. The 72 wrong options on the language and neutral variants are unkeyed and reported as lint warnings.
 
 ## 3. Concept file
 

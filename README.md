@@ -4,7 +4,7 @@
 >
 > **Naming:** *Whyline* is the product name. *Concept Lab* survives only as the internal codename for the static prototype and repo identifiers — it is not learner-facing copy.
 
-**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) signed off — [PRD](docs/product/PRD.md) plus the five decisions in [decisions.md](docs/product/decisions.md); Phase 3 (UI/UX) delivered as the static prototype in [prototype/](prototype/README.md); Phase 4 (Architecture) fixes the stack, data model and content schema in [content-schema.md](docs/product/content-schema.md); Phase 5 has begun — **M1 is running in [app/](app/README.md)**: Django + DRF, the schema as models, the prototype content imported, and one class page rendered from the database.**
+**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) signed off — [PRD](docs/product/PRD.md) plus the five decisions in [decisions.md](docs/product/decisions.md); Phase 3 (UI/UX) delivered as the static prototype in [prototype/](prototype/README.md); Phase 4 (Architecture) fixes the stack, data model and content schema in [content-schema.md](docs/product/content-schema.md); Phase 5 has begun — **M1 is running in [app/](app/README.md)**: Django + DRF, the schema as models, the prototype content imported, and one class page rendered from the database. M2 has started: content now lives as YAML in [content/](content/), with `lint_content`, `import_content` and `export_content` around it, and 17 authored misconception keys.**
 
 This repository holds the research and planning artefacts that should exist *before* the first line of product code. Phase 2 (Product Definition) needs a small number of decisions from you; they are at the end of this file.
 
