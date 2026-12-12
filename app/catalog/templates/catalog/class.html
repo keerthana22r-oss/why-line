@@ -95,6 +95,21 @@
           {% if question.code_text %}
             <pre class="code"><code>{{ question.code_text }}</code></pre>
           {% endif %}
+          {% if question.hints %}
+            <div class="hints">
+              {% if shown_hints_list %}
+                <ol class="hint-list">
+                  {% for hint in shown_hints_list %}<li>{{ hint }}</li>{% endfor %}
+                </ol>
+              {% endif %}
+              {% if next_hint %}
+                <a class="pill" href="?lang={{ language.id }}&hint={{ next_hint }}">Show hint {{ next_hint }} of {{ hints_total }}</a>
+              {% else %}
+                <p class="caption muted">All {{ hints_total }} hints are shown.</p>
+              {% endif %}
+            </div>
+          {% endif %}
+          <input type="hidden" name="hints_used" value="{{ shown_hints }}">
           <ul class="opts">
             {% for option in choices %}
               <li>

@@ -74,6 +74,8 @@ def class_page(request, number):
 
     question = _question_for(concept, language)
     options = list(question.options.select_related("misconception").all()) if question else []
+    hints = list(question.hints or []) if question else []
+    shown_hints = _shown_hints(request, len(hints))
 
     sampled = models.Language.objects.filter(variants__concept=concept).order_by("name").distinct()
 
@@ -82,7 +84,7 @@ def class_page(request, number):
     correct_position = None
     if request.method == "POST" and question:
         selected = request.POST.get("choice", "")
-        feedback = _record_answer(request, concept, language, question, options, selected, learner_key)
+        feedback = _record_answer(request, concept, language, question, options, selected, learner_key, shown_hints)
         if feedback["saved"]:
             correct_position = next((o.position for o in options if o.correct), None)
 
@@ -108,6 +110,10 @@ def class_page(request, number):
             "question": question,
             "choices": choices,
             "selected": selected,
+            "shown_hints": shown_hints,
+            "shown_hints_list": hints[:shown_hints],
+            "next_hint": shown_hints + 1 if shown_hints < len(hints) else None,
+            "hints_total": len(hints),
             "feedback": feedback,
             "mastery": state,
             "mastery_note": _mastery_note(state) if state else "",
@@ -122,7 +128,17 @@ def class_page(request, number):
     return response
 
 
-def _record_answer(request, concept, language, question, options, choice, learner_key):
+def _shown_hints(request, total):
+    """How many hints of the ladder the learner has revealed, clamped to the list."""
+    raw = request.GET.get("hint", 0) if request.method == "GET" else request.POST.get("hints_used", 0)
+    try:
+        count = int(raw)
+    except (TypeError, ValueError):
+        count = 0
+    return max(0, min(count, total))
+
+
+def _record_answer(request, concept, language, question, options, choice, learner_key, hints_used=0):
     """Save one attempt and update the concept's state. Feedback is authored."""
     option = next((item for item in options if str(item.position) == choice), None)
     unsure = choice == "unsure"
@@ -151,7 +167,7 @@ def _record_answer(request, concept, language, question, options, choice, learne
         choice=choice,
         correct=bool(option and option.correct),
         unsure=unsure,
-        hints_used=0,
+        hints_used=hints_used,
         explanation={
             "question": question.prompt,
             "why": option.why if option else "",

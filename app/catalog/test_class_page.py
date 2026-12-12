@@ -6,6 +6,7 @@ from io import StringIO
 from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
+from django.utils.html import escape
 
 from . import models
 
@@ -69,3 +70,40 @@ class ClassPageTests(TestCase):
         response = self.client.post("/class/6/?lang=typescript", {"choice": ""})
         self.assertContains(response, "Pick an answer first.")
         self.assertEqual(models.Attempt.objects.count(), 0)
+
+    def test_every_language_check_shows_its_authored_feedback(self):
+        questions = models.Question.objects.filter(kind="language").select_related("concept")
+        self.assertEqual(questions.count(), 22)
+        for question in questions:
+            wrong = question.options.filter(correct=False).select_related("misconception").first()
+            response = self.client.post(
+                f"/class/{question.concept.number}/?lang={question.language_id}",
+                {"choice": str(wrong.position)},
+            )
+            self.assertEqual(response.status_code, 200, f"{question.concept.slug}/{question.language_id}")
+            body = response.content.decode()
+            self.assertIn(escape(wrong.why), body, f"{question.concept.slug}/{question.language_id} why")
+            self.assertIsNotNone(wrong.misconception)
+            self.assertIn(escape(wrong.misconception.repair), body, f"{question.concept.slug}/{question.language_id} repair")
+
+    def test_hint_ladder_reveals_hints_one_at_a_time(self):
+        response = self.client.get("/class/4/?lang=python")
+        self.assertContains(response, "Show hint 1 of 3")
+        self.assertNotContains(response, "Write the values the counter takes")
+
+        response = self.client.get("/class/4/?lang=python&hint=1")
+        self.assertContains(response, "Write the values the counter takes")
+        self.assertContains(response, "Show hint 2 of 3")
+
+        response = self.client.get("/class/4/?lang=python&hint=99")
+        self.assertContains(response, "All 3 hints are shown.")
+
+    def test_hints_used_are_saved_with_the_attempt(self):
+        response = self.client.post(
+            "/class/4/?lang=python",
+            {"choice": "1", "hints_used": "2"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "The stop value is a boundary")
+        attempt = models.Attempt.objects.get()
+        self.assertEqual(attempt.hints_used, 2)

@@ -104,13 +104,15 @@ them.
 - Mastery is held in `ConceptState` per device and concept: a wrong or unsure
   answer makes it shaky; a correct answer makes it shaky with high confidence;
   a correct answer on another day makes it solid. No score is stored.
+- A question with authored hints shows them one at a time through a link. The
+  number revealed is saved with the attempt (`hints_used`).
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
-- No hints, review queue or dashboard; those are later milestones.
+- No review queue or dashboard; those come in M5.
 - No Postgres, no deploy config.
 
 ## Checks run
@@ -118,7 +120,7 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 8 tests: content round trip, class check, mastery
+.venv/bin/python manage.py test catalog            # 11 tests: content, class check, mastery, hints
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -126,5 +128,6 @@ The round-trip test imports the YAML, lints it and exports it to a temporary
 folder. The exported tree must be byte-for-byte the same as `content/`.
 
 The class-page tests cover a wrong answer (authored repair shown), an unsure
-answer, an empty submit, a neutral fallback, and mastery turning solid after
-two correct answers on different days.
+answer, an empty submit, a neutral fallback, mastery turning solid after two
+correct answers on different days, the hint ladder, and a wrong answer on
+every one of the 22 language checks.

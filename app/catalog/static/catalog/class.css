@@ -85,6 +85,9 @@ a:hover { color: var(--color-brand-hover); }
 .opt--chosen { border-color: var(--color-brand); background: var(--color-brand-subtle); }
 .opt--correct { border-color: var(--color-success-border); background: var(--color-success-bg); }
 .opt__tag { margin-inline-start: auto; font-size: var(--text-caption); font-weight: 600; white-space: nowrap; }
+.hints { display: grid; gap: var(--space-2); justify-items: start; }
+.hint-list { margin: 0; padding-inline-start: var(--space-5); color: var(--color-text-secondary); }
+.hint-list li + li { margin-block-start: var(--space-2); }
 .spread { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
 .spread p { margin: 0; }
 
