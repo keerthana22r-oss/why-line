@@ -4,7 +4,7 @@
 >
 > **Naming:** *Whyline* is the product name. *Concept Lab* survives only as the internal codename for the static prototype and repo identifiers — it is not learner-facing copy.
 
-**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) drafted in [docs/product/PRD.md](docs/product/PRD.md); Phase 3 static prototype of the six core screens plus a six-class beginner course in [prototype/](prototype/README.md). No application code yet, by design.**
+**Current status: Phase 1 (Deep Research) complete; Phase 2 (Product Definition) signed off — [PRD](docs/product/PRD.md) plus the five decisions in [decisions.md](docs/product/decisions.md); Phase 3 (UI/UX) delivered as the static prototype in [prototype/](prototype/README.md); Phase 4 (Architecture) has the stack, data model and content schema proposed in [content-schema.md](docs/product/content-schema.md). No application code yet, by design — M1 is the next milestone.**
 
 This repository holds the research and planning artefacts that should exist *before* the first line of product code. Phase 2 (Product Definition) needs a small number of decisions from you; they are at the end of this file.
 
@@ -21,6 +21,8 @@ This repository holds the research and planning artefacts that should exist *bef
 | [05-differentiation-playbook.md](docs/research/05-differentiation-playbook.md) | **20 concrete ways to be better than the incumbents**, the eight worth building first, and cheap experiments to prove each |
 | [06-global-and-language-strategy.md](docs/research/06-global-and-language-strategy.md) | Global audience, language tiers with evidence, the concept-first model that makes breadth affordable, i18n, compliance, PPP pricing |
 | **[PRD.md](docs/product/PRD.md)** | **Phase 2 product definition:** four learner journeys, the shared lesson page, the onboarding diagnostic, functional requirements and release criteria |
+| **[decisions.md](docs/product/decisions.md)** | **Phase 2 sign-off:** the five open decisions, answered, with what each one fixes |
+| **[content-schema.md](docs/product/content-schema.md)** | **Final content schema:** concept, variant, question, misconception, tables and API — the contract M1 is built on |
 | **[design-system.md](docs/design/design-system.md)** | **Design system:** tokens, measured contrast, typography, components, patterns, accessibility contract |
 | **[core-screens.md](docs/design/core-screens.md)** | **Implementation spec for the core screens**, with wireframes, states, keyboard behaviour, acceptance criteria, the concept primer and stored-progress rules |
 | **[prototype/](prototype/README.md)** | **Clickable static prototype of the six core screens** — token-driven, dependency-free, plus global search, a 42-language catalog, a six-class tutor course (first program → variables → decisions → loops → functions → collections) with code in 12 languages, five tool topics (Docker, Kubernetes, Git, HTTP, testing), saved attempts, a focus-session dialog and a monthly locked-in total |
@@ -78,14 +80,16 @@ Deliberately **not** in v1: community, certificates, a multi-language judge, vid
 
 ---
 
-## Decisions needed before Phase 2
+## Decisions settled (Phase 2 sign-off)
 
-| # | Decision | My recommendation |
+All five are answered in [decisions.md](docs/product/decisions.md):
+
+| # | Decision | Answer |
 |---|---|---|
-| 1 | **Tier-0 languages** | Python + JavaScript executable; Java + C++ as read-only variants to prove the variant model |
-| 2 | **Second axis of breadth:** more programming languages vs. non-language technical tracks (DSA, OS, DBMS, networks, system design) | Non-language tracks after the first path — they add breadth with **zero** execution-adapter cost |
-| 3 | **Build shape** | Django + DRF + Next.js if ≥13 weeks part-time; Django + HTMX islands if you need to ship in 7 |
-| 4 | **Localisation policy** | English at launch; UI + misconception feedback translated by measured demand, content only after that |
-| 5 | **Public or private pilot** | Private pilot first (10–20 learners), then public with real outcome data |
+| 1 | **Tier-0 languages** | Python + JavaScript executable; Java + C++ as read-only variants |
+| 2 | **Second axis of breadth** | Non-language tracks after the first path — zero execution-adapter cost |
+| 3 | **Build shape** | Django + DRF + Next.js, 14 weeks part-time; HTMX only if the date slips below 8 |
+| 4 | **Localisation policy** | English at launch; feedback translated before prose, by measured demand |
+| 5 | **Pilot shape** | Private pilot first (10–20 learners, 3 countries), then public with outcome data |
 
-Once settled, Phase 2 produces: one-page PRD, three user journeys, design tokens, and the final concept/variant schema — still no product code.
+Phase 2 is complete: PRD, four journeys, design tokens and the final concept/variant schema exist. No product code yet — **M1** (skeleton plus schema) is the next milestone.

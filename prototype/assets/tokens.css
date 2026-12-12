@@ -122,6 +122,11 @@
   --color-info-border: #B2DDFF;
   --color-focus: #0F766E;
   --color-overlay: rgba(15, 23, 42, 0.48);
+  --color-code-comment: #556370;
+  --color-code-string: #0B5F2E;
+  --color-code-number: #8A4B00;
+  --color-code-keyword: #0E5A5A;
+  --color-code-function: #175CD3;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -155,6 +160,11 @@
     --color-info-border: #1E3A5F;
     --color-focus: #7FD8CD;
     --color-overlay: rgba(0, 0, 0, 0.64);
+    --color-code-comment: #8A97A8;
+    --color-code-string: #6EE7B7;
+    --color-code-number: #FCD34D;
+    --color-code-keyword: #7FD8CD;
+    --color-code-function: #93C5FD;
   }
 }
 
@@ -188,6 +198,11 @@
   --color-info-border: #1E3A5F;
   --color-focus: #7FD8CD;
   --color-overlay: rgba(0, 0, 0, 0.64);
+  --color-code-comment: #8A97A8;
+  --color-code-string: #6EE7B7;
+  --color-code-number: #FCD34D;
+  --color-code-keyword: #7FD8CD;
+  --color-code-function: #93C5FD;
 }
 
 [data-theme="light"] {
@@ -220,6 +235,11 @@
   --color-info-border: #B2DDFF;
   --color-focus: #0F766E;
   --color-overlay: rgba(15, 23, 42, 0.48);
+  --color-code-comment: #556370;
+  --color-code-string: #0B5F2E;
+  --color-code-number: #8A4B00;
+  --color-code-keyword: #0E5A5A;
+  --color-code-function: #175CD3;
 }
 
 /* Type utilities */

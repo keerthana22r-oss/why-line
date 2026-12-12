@@ -57,6 +57,11 @@ Two themes, identical semantics. Tokens: `color.light.*` / `color.dark.*` in [`t
 | `info` on `info-bg` | **5.57** | **8.94** | 4.5 |
 | `focus` on `bg` (UI) | **5.47** | **11.39** | 3.0 |
 | `text` on `brand-subtle` | **15.69** | **12.32** | 4.5 |
+| `code-comment` on `bg-subtle` | **5.75** | **6.00** | 4.5 |
+| `code-string` on `bg-subtle` | **7.27** | **11.69** | 4.5 |
+| `code-number` on `bg-subtle` | **6.34** | **12.36** | 4.5 |
+| `code-keyword` on `bg-subtle` | **7.44** | **10.69** | 4.5 |
+| `code-function` on `bg-subtle` | **5.58** | **9.88** | 4.5 |
 
 **One banned combination:** `text-muted` on `bg-subtle` measures **4.43** (light) — below 4.5. Use `text-secondary` (7.06) there. Disabled text is exempt under WCAG, but do not rely on the exemption.
 
@@ -67,6 +72,10 @@ Two themes, identical semantics. Tokens: `color.light.*` / `color.dark.*` in [`t
 - Brand colour is for **actions and links**, not for large decorative areas.
 - Charts/mastery maps must remain readable in greyscale and with deuteranopia; use icon + label, not hue.
 - Max two accent colours visible per viewport.
+
+### Code colour
+
+Five roles colour code samples: `code-comment`, `code-string`, `code-number`, `code-keyword`, `code-function`. Every role clears 4.5:1 on `bg-subtle` in both themes (rows above), because code sits on that surface. The colours are decoration: the scanner only wraps existing characters in spans, so the text, the copy-paste result and the screen-reader output never change. Meaning never depends on hue — the words and punctuation carry it.
 
 ---
 

@@ -76,7 +76,7 @@ Every class and topic carries a diagram next to the prose, because some ideas su
 ## What is real
 
 - **Tokens are generated, not copied.** `assets/tokens.css` is produced from `docs/design/tokens.json`; the build fails if the light and dark palettes diverge.
-- **The Whyline identity ships with the prototype.** A teal brand palette (contrast documented in `design-system.md`), a self-hosted Fraunces display face for headings and the wordmark (OFL, files in `assets/fonts/`), an inline SVG trace mark in every header, and `assets/favicon.svg` linked from all seven pages.
+- **The Whyline identity ships with the prototype.** A teal brand palette (contrast documented in `design-system.md`), a self-hosted Fraunces display face for headings and the wordmark (OFL, files in `assets/fonts/`), an inline SVG trace mark in every header, and `assets/favicon.svg` linked from all twelve pages.
 - **Install and share assets are real files, generated from the mark.** `assets/icons/icon-192.png`, `icon-512.png`, `icon-512-maskable.png`, `icon-1024.png`, `assets/icons/favicon-32.png`, `assets/apple-touch-icon.png`, `assets/social/whyline-share-1200x630.png` and the dark alternate `assets/social/whyline-share-dark-1200x630.png`; the installable manifest is `site.webmanifest`. Regenerate with `python3 scripts/build_brand_assets.py` (needs Pillow; the OFL font used for rasterising is vendored in `scripts/assets/`). The hub carries Open Graph and Twitter tags using the light card.
 - **One deployment caveat:** `og:image` is a relative path so the static prototype works anywhere; a deployed host should rewrite it to an absolute URL for social scrapers.
 - **Accessibility mechanics**: skip link, landmarks, one `h1`, native radios in `fieldset`/`legend`, roving-tabindex tabs with arrow keys, visible focus, `aria-live` announcements, 44 px targets, focus moved to feedback headings.
@@ -103,7 +103,7 @@ Every class and topic carries a diagram next to the prose, because some ideas su
 
 ## Known gaps (deliberate)
 
-- **No syntax highlighting.** The syntax palette has not had a contrast pass, so code is monochrome on purpose (see design-system limitations).
+- **Syntax colouring is a small local scanner, not a parser.** `app.js` wraps comments, strings, numbers, keywords and call names in spans with five token roles, each measured at 4.5:1 on the code background in both themes. It is deliberately shallow: no regex literals, no multi-line strings, no embedded languages. The text itself is untouched, so copy-paste and screen readers get exactly the sample.
 - Practice has one wired question and one lab; every class page also ends with a reasoning check. The other question types (Parsons, find-the-error, fill-in-the-blank) are specified but not prototyped.
 - Language switching changes the code sample but the lab stays Python; Java/C++ show a "reading mode" note as specified.
 - No routing framework: each screen is its own HTML file, linked from the shared header.

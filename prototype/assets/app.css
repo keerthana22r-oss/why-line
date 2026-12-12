@@ -273,6 +273,11 @@ a:hover { color: var(--color-brand-hover); }
   tab-size: 2;
 }
 .code code { font: inherit; white-space: pre; color: var(--color-text); }
+.code .tok-com { color: var(--color-code-comment); }
+.code .tok-str { color: var(--color-code-string); }
+.code .tok-num { color: var(--color-code-number); }
+.code .tok-key { color: var(--color-code-keyword); }
+.code .tok-fn { color: var(--color-code-function); }
 .code--scroll { max-height: 20rem; overflow-y: auto; }
 
 /* ---------- Answer options ---------- */

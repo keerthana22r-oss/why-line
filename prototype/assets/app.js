@@ -23,6 +23,110 @@
     return element;
   }
 
+  /* ---------- Code colouring ----------
+     A short scanner paints comments, strings, numbers, keywords and call
+     names. Colour is decoration only: the text is unchanged, so copy-paste
+     and a screen reader still get the same code. */
+  var CODE_WORDS = ("and as assert async await break case catch class const continue def default defn delete do done elif else esac except export extends false final finally fi fn for from func function global go if impl implements import in instanceof interface is lambda let local loop match mod module new nil None not null of or pass private protected public pub raise rescue return self static struct switch then this throw true try type undefined unless until use val var void when where while with yield end").split(" ");
+
+  var CODE_MARKERS = {
+    hash: { python: 1, ruby: 1, r: 1, julia: 1, elixir: 1, perl: 1, crystal: 1, bash: 1, powershell: 1, nim: 1 },
+    dash: { sql: 1, haskell: 1, lua: 1, ada: 1 },
+    semi: { assembly: 1, clojure: 1, scheme: 1 },
+    percent: { erlang: 1, matlab: 1, prolog: 1 }
+  };
+
+  function codeMarkers(langId) {
+    if (CODE_MARKERS.hash[langId]) return ["#"];
+    if (CODE_MARKERS.dash[langId]) return ["--"];
+    if (CODE_MARKERS.semi[langId]) return [";"];
+    if (CODE_MARKERS.percent[langId]) return ["%"];
+    return ["//", "/*"];
+  }
+
+  function paintCode(host, text, langId) {
+    var markers = codeMarkers(langId);
+    var length = text.length;
+    var i = 0;
+    var plain = "";
+
+    function flush() {
+      if (plain) {
+        host.appendChild(document.createTextNode(plain));
+        plain = "";
+      }
+    }
+
+    function paint(className, value) {
+      flush();
+      host.appendChild(node("span", className, value));
+    }
+
+    function markerAt(position) {
+      for (var m = 0; m < markers.length; m += 1) {
+        if (text.substr(position, markers[m].length) === markers[m]) return markers[m];
+      }
+      return "";
+    }
+
+    while (i < length) {
+      var ch = text.charAt(i);
+      var before = i === 0 ? " " : text.charAt(i - 1);
+      var marker = /[\s()\[\]{},;:=]/.test(before) ? markerAt(i) : "";
+
+      if (marker === "/*") {
+        var close = text.indexOf("*/", i + 2);
+        close = close === -1 ? length : close + 2;
+        paint("tok-com", text.slice(i, close));
+        i = close;
+        continue;
+      }
+      if (marker) {
+        var lineEnd = text.indexOf("\n", i);
+        lineEnd = lineEnd === -1 ? length : lineEnd;
+        paint("tok-com", text.slice(i, lineEnd));
+        i = lineEnd;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") {
+        var j = i + 1;
+        while (j < length) {
+          var inside = text.charAt(j);
+          if (inside === "\\") { j += 2; continue; }
+          if (inside === ch) { j += 1; break; }
+          if (inside === "\n" && ch !== "`") break;
+          j += 1;
+        }
+        paint("tok-str", text.slice(i, j));
+        i = j;
+        continue;
+      }
+      if (ch >= "0" && ch <= "9") {
+        var number = /^(?:0[xX][0-9a-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/.exec(text.substr(i, 24));
+        paint("tok-num", number[0]);
+        i += number[0].length;
+        continue;
+      }
+      if (/[A-Za-z_$]/.test(ch)) {
+        var word = /^[A-Za-z_$][A-Za-z0-9_$]*/.exec(text.substr(i, 64))[0];
+        if (CODE_WORDS.indexOf(word) !== -1) paint("tok-key", word);
+        else if (text.charAt(i + word.length) === "(") paint("tok-fn", word);
+        else plain += word;
+        i += word.length;
+        continue;
+      }
+      plain += ch;
+      i += 1;
+    }
+    flush();
+  }
+
+  function codePre(text, langId) {
+    var pre = node("pre", "code");
+    paintCode(pre, text, langId);
+    return pre;
+  }
+
   function calloutBox(kind, title, text) {
     var box = node("div", "callout callout--" + kind);
     box.appendChild(node("p", "callout__title", title));
@@ -546,11 +650,7 @@
     form.setAttribute("novalidate", "");
     var group = node("fieldset", "option-group");
     group.appendChild(node("legend", null, check.q));
-    if (code) {
-      var pre = node("pre", "code");
-      pre.appendChild(node("code", null, code.join("\n")));
-      group.appendChild(pre);
-    }
+    if (code) group.appendChild(codePre(code.join("\n"), lang.id));
 
     check.options.forEach(function (option, index) {
       optionRow(group, "answer", option.label, String(index), { correct: option.correct === true });
@@ -627,9 +727,7 @@
       solutionPanel.hidden = true;
       solutionPanel.appendChild(node("h3", "subsection-title", code ? "Full solution" : "The full reasoning"));
       if (code) {
-        var solutionPre = node("pre", "code");
-        solutionPre.appendChild(node("code", null, code.join("\n")));
-        solutionPanel.appendChild(solutionPre);
+        solutionPanel.appendChild(codePre(code.join("\n"), lang.id));
       }
       solutionPanel.appendChild(node("p", "muted", check.solution.note));
       feedback.appendChild(solutionPanel);
@@ -1908,7 +2006,8 @@
       var codeNote = host.querySelector("[data-intro-code-note]");
       var noCode = host.querySelector("[data-intro-no-code]");
       if (sample && codeWrap && code) {
-        code.textContent = Array.isArray(sample.code) ? sample.code.join("\n") : sample.code;
+        code.textContent = "";
+        paintCode(code, Array.isArray(sample.code) ? sample.code.join("\n") : sample.code, lang.id);
         codeWrap.hidden = false;
         if (codeNote) codeNote.textContent = sample.note || "";
         if (noCode) noCode.hidden = true;
@@ -2101,11 +2200,7 @@
     form.setAttribute("novalidate", "");
     var group = node("fieldset", "option-group");
     group.appendChild(node("legend", null, check.q));
-    if (code) {
-      var pre = node("pre", "code");
-      pre.appendChild(node("code", null, code.join("\n")));
-      group.appendChild(pre);
-    }
+    if (code) group.appendChild(codePre(code.join("\n"), lang.id));
     var name = "reason-" + lesson.id;
     check.options.forEach(function (option, index) {
       optionRow(group, name, option.label, String(index));
@@ -2263,11 +2358,7 @@
         group.appendChild(node("legend", null, "Class " + lesson.n + " · " + lesson.short + " — " + resolved.check.q));
         var note = checkNote(resolved, lang);
         if (note) group.appendChild(note);
-        if (resolved.code) {
-          var pre = node("pre", "code");
-          pre.appendChild(node("code", null, resolved.code.join("\n")));
-          group.appendChild(pre);
-        }
+        if (resolved.code) group.appendChild(codePre(resolved.code.join("\n"), lang.id));
         var name = "placement-" + lesson.id;
         resolved.check.options.forEach(function (option, index) {
           var label = node("label", "option");
@@ -2528,11 +2619,9 @@
       return pack && pack[lesson.id] ? pack[lesson.id] : null;
     }
 
-    function codeBlock(sample) {
+    function codeBlock(sample, lang) {
       var wrap = node("div", "stack");
-      var pre = node("pre", "code");
-      pre.appendChild(node("code", null, sample.code.join("\n")));
-      wrap.appendChild(pre);
+      wrap.appendChild(codePre(sample.code.join("\n"), lang.id));
       if (sample.note) wrap.appendChild(node("p", "caption", sample.note));
       return wrap;
     }
@@ -2658,7 +2747,7 @@
       var codeSection = node("section", "stack");
       codeSection.appendChild(node("h2", "section-title", "In " + lang.name));
       if (sample) {
-        codeSection.appendChild(codeBlock(sample));
+        codeSection.appendChild(codeBlock(sample, lang));
       } else {
         codeSection.appendChild(calloutBox("info", "No " + lang.name + " sample for this class yet",
           "The explanation above is complete on its own — the idea is the same in every language here. This prototype has not authored a " + lang.name + " sample for this class, so it does not invent one."));
@@ -2899,9 +2988,7 @@
       topic.steps.forEach(function (step) {
         var wrap = node("div", "stack");
         wrap.setAttribute("style", "gap: var(--space-1)");
-        var pre = node("pre", "code");
-        pre.appendChild(node("code", null, step.cmd));
-        wrap.appendChild(pre);
+        wrap.appendChild(codePre(step.cmd, "bash"));
         wrap.appendChild(node("p", "caption", step.note));
         steps.appendChild(wrap);
       });
