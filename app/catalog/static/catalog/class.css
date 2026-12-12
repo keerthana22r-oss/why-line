@@ -19,7 +19,7 @@ a:hover { color: var(--color-brand-hover); }
 .page { padding-block: var(--space-6) var(--space-8); display: grid; gap: var(--space-4); }
 
 .bar { border-block-end: 1px solid var(--color-border); background: var(--color-surface); }
-.bar__in { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
+.bar__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
 .bar__brand { font-family: var(--font-display); font-size: var(--text-h3); text-decoration: none; }
 .bar__in .muted:last-child { margin-inline-start: auto; }
 
@@ -97,6 +97,9 @@ a:hover { color: var(--color-brand-hover); }
 .vars { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; font-family: var(--font-code); }
 .vars dt { color: var(--color-text-secondary); }
 .vars dd { margin: 0; }
+.progress-row { align-items: start; }
+.progress-main { display: grid; gap: var(--space-1); min-width: 0; }
+.progress-row .pill { margin-inline-start: auto; }
 
 .pager { display: flex; justify-content: space-between; margin-block-start: var(--space-4); }
 .footer { padding-block: var(--space-5); border-block-start: 1px solid var(--color-border); font-size: var(--text-body-sm); }

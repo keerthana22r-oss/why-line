@@ -1,6 +1,7 @@
 """Server-rendered pages. M3 makes the class check save an attempt and update mastery."""
 
 import uuid
+from datetime import timedelta
 
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -251,6 +252,88 @@ def _record_answer(request, concept, language, question, options, choice, learne
         "misconception": misconception,
         "mastery_note": _mastery_note(state),
     }
+
+
+def progress(request):
+    """The learner's mastery, the due review queue and the next class."""
+    learner_key = _learner_key(request)
+    concepts = list(models.Concept.objects.prefetch_related("prerequisites"))
+    states = {
+        state.concept_id: state
+        for state in models.ConceptState.objects.filter(learner_key=learner_key)
+    }
+    latest = {}
+    for attempt in (
+        models.Attempt.objects.filter(learner_key=learner_key)
+        .select_related("question", "language")
+        .order_by("-created_at")
+    ):
+        latest.setdefault(attempt.question.concept_id, attempt)
+
+    today = timezone.localdate()
+    solid = {concept_id for concept_id, state in states.items() if state.state == "solid"}
+    rows = []
+    for concept in concepts:
+        state = states.get(concept.id)
+        attempt = latest.get(concept.id)
+        if state and state.state == "solid":
+            status = "solid"
+            due = None
+        elif state and state.state == "shaky":
+            status = "shaky"
+            if state.confidence == "low":
+                due = today
+            elif attempt:
+                due = attempt.created_at.date() + timedelta(days=concept.review_after_days)
+            else:
+                due = today
+        else:
+            status = "unknown"
+            due = today
+        language = attempt.language if attempt else None
+        rows.append(
+            {
+                "concept": concept,
+                "state": state,
+                "status": status,
+                "label": {"solid": "Solid", "shaky": "Worth checking", "unknown": "Not started"}[status],
+                "due": due,
+                "overdue_days": (today - due).days if due and due < today else 0,
+                "language": language,
+                "ready": all(prerequisite.pk in solid for prerequisite in concept.prerequisites.all()),
+            }
+        )
+
+    review = sorted(
+        (row for row in rows if row["status"] != "solid" and row["due"] <= today),
+        key=lambda row: (row["due"], row["concept"].number),
+    )
+    later = sorted(
+        (row for row in rows if row["status"] != "solid" and row["due"] > today),
+        key=lambda row: (row["due"], row["concept"].number),
+    )
+    next_row = next(
+        (row for row in sorted(rows, key=lambda item: item["concept"].number) if row["status"] != "solid" and row["ready"]),
+        None,
+    )
+
+    response = render(
+        request,
+        "catalog/progress.html",
+        {
+            "rows": rows,
+            "review": review,
+            "later": later,
+            "next_row": next_row,
+            "solid_count": len(solid),
+            "shaky_count": sum(1 for row in rows if row["status"] == "shaky"),
+            "unknown_count": sum(1 for row in rows if row["status"] == "unknown"),
+            "language": models.Language.objects.filter(pk=DEFAULT_LANGUAGE).first(),
+        },
+    )
+    if request.COOKIES.get(LEARNER_COOKIE) != learner_key:
+        response.set_cookie(LEARNER_COOKIE, learner_key, max_age=COOKIE_MAX_AGE, httponly=True, samesite="Lax")
+    return response
 
 
 def lab_page(request, number):

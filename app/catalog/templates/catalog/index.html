@@ -22,5 +22,5 @@
 
   <h2 class="section-title">What is in the database</h2>
   <p class="muted">{{ language_count }} languages, {{ variant_count }} code variants, {{ question_count }} questions.</p>
-  <p class="muted">Each class check now saves an attempt on this device and updates mastery. The review queue and the dashboard arrive in M5.</p>
+  <p class="muted">Each class check saves an attempt on this device and updates mastery. <a href="{% url 'catalog:progress' %}">Your progress</a> shows the review queue and the next class.</p>
 {% endblock %}

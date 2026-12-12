@@ -1,0 +1,70 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Your progress — Whyline{% endblock %}
+
+{% block main %}
+  <p class="crumbs muted">
+    <a href="{% url 'catalog:index' %}">All classes</a>
+    <span aria-hidden="true">/</span>
+    Progress
+  </p>
+
+  <h1 class="headline">Your progress</h1>
+  <p class="lede">Mastery is counted per class, on this device. A class becomes solid after a correct answer on two different days. There is no score and no percentage.</p>
+
+  <section class="card pad stack" aria-labelledby="summary-title">
+    <h2 class="section-title" id="summary-title">Summary</h2>
+    <p class="muted">{{ solid_count }} solid · {{ shaky_count }} worth checking · {{ unknown_count }} not started.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="next-title">
+    <h2 class="section-title" id="next-title">Next up</h2>
+    {% if next_row %}
+      <div class="card pad stack">
+        <p class="kicker muted">Class {{ next_row.concept.number }} of 6</p>
+        <h3 class="section-title">{{ next_row.concept.title }}</h3>
+        <p class="prose">{{ next_row.concept.goal }}</p>
+        <p><a class="btn btn-primary" href="{% url 'catalog:class' number=next_row.concept.number %}?lang={{ next_row.language.id|default:'python' }}">Start this class</a></p>
+      </div>
+    {% else %}
+      <div class="callout callout--info">
+        <p class="callout__title">All six classes are solid.</p>
+        <p>Come back in a few days for a review, or read a class again now.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="stack" aria-labelledby="review-title">
+    <h2 class="section-title" id="review-title">Review now</h2>
+    {% for row in review %}
+      <div class="card row progress-row">
+        <span class="num" aria-hidden="true">{{ row.concept.number }}</span>
+        <span class="progress-main">
+          <a href="{% url 'catalog:class' number=row.concept.number %}?lang={{ row.language.id|default:'python' }}">{{ row.concept.title }}</a>
+          <span class="muted">{{ row.label }} · {% if row.overdue_days %}{{ row.overdue_days }} day{{ row.overdue_days|pluralize }} late{% else %}due today{% endif %}</span>
+        </span>
+        <span class="pill">{{ row.language.name|default:"Python" }}</span>
+      </div>
+    {% empty %}
+      <p class="muted">Nothing is due today. Your next review appears here when it is time.</p>
+    {% endfor %}
+  </section>
+
+  {% if later %}
+    <section class="stack" aria-labelledby="later-title">
+      <h2 class="section-title" id="later-title">Scheduled later</h2>
+      {% for row in later %}
+        <div class="card row progress-row">
+          <span class="num" aria-hidden="true">{{ row.concept.number }}</span>
+          <span class="progress-main">
+            <a href="{% url 'catalog:class' number=row.concept.number %}?lang={{ row.language.id|default:'python' }}">{{ row.concept.title }}</a>
+            <span class="muted">{{ row.label }} · from {{ row.due|date:"j M" }}</span>
+          </span>
+          <span class="pill">{{ row.language.name|default:"Python" }}</span>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <p class="caption muted">Progress is stored in a cookie on this device. Clearing it starts you fresh.</p>
+{% endblock %}

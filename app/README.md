@@ -27,6 +27,7 @@ Open <http://localhost:8000/>. `admin/` needs a superuser
 | `/class/<n>/?lang=<id>` | One class: prose, the language sample, the trap, the task, terms and the reasoning check |
 | `POST /class/<n>/?lang=<id>` | Saves the check answer, shows the authored feedback and updates mastery |
 | `/class/<n>/lab/?lang=<id>&step=<k>` | The authored step-through lab, one step per page |
+| `/progress/` | Mastery per class, the due review queue and the next class |
 | `/api/concepts/` | All concepts, with `sampled` for `?lang=` |
 | `/api/concepts/<slug>/` | One concept with every variant and question |
 | `/api/courses/<lang>/` | The six classes for a language |
@@ -114,6 +115,10 @@ them.
   output and one note per step. Python and JavaScript adapters are authored; a
   language without one gets the Python trace with a clear note. Every control is
   a link, so the lab works with the keyboard and without JavaScript.
+- `/progress/` reads the learner's states and attempts. It lists the due review
+  queue (wrong answers first, then classes not yet started), classes due later,
+  and one next class. A class with an unmet prerequisite is never recommended.
+  Dates follow each concept's `review_after_days`.
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
@@ -121,7 +126,8 @@ them.
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
 - Only one lab (loops) and two adapters (Python, JavaScript).
-- No review queue or dashboard; those come in M5.
+- The review queue uses a simple date rule, not a full spaced-repetition model.
+- No accounts, notifications or Postgres.
 - No Postgres, no deploy config.
 
 ## Checks run
@@ -129,7 +135,7 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 21 tests: content, class check, mastery, hints, lab
+.venv/bin/python manage.py test catalog            # 26 tests: content, class check, hints, lab, progress
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -141,4 +147,6 @@ answer, an empty submit, a neutral fallback, mastery turning solid after two
 correct answers on different days, the hint ladder, and a wrong answer on
 every one of the 22 language checks. The lab tests cover the link, the current
 line, values, output, step clamping, the JavaScript adapter, the fallback and a
-class with no lab.
+class with no lab. The progress tests cover an empty history, a wrong answer in
+the queue, a correct answer due later, mastery turning solid, and a blocked
+prerequisite.
