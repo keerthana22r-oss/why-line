@@ -13,6 +13,10 @@
   <h1 class="headline">{{ concept.title }}</h1>
   <p class="lede">{{ concept.goal }}</p>
 
+  {% if due_cue %}
+    <p class="caption muted">{{ due_cue }} <a href="{% url 'catalog:progress' %}">See your progress</a>.</p>
+  {% endif %}
+
   <section class="card pad stack" aria-labelledby="lang-title">
     <h2 class="section-title" id="lang-title">Language</h2>
     <p class="muted">

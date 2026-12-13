@@ -1,9 +1,10 @@
 """Server-rendered pages. M3 makes the class check save an attempt and update mastery."""
 
+import json
 import uuid
 from datetime import timedelta
 
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
@@ -99,6 +100,10 @@ def class_page(request, number):
             correct_position = next((o.position for o in options if o.correct), None)
 
     state = models.ConceptState.objects.filter(learner_key=learner_key, concept=concept).first()
+    due_cue = ""
+    if request.method == "GET":
+        rows, _ = _review_rows(learner_key)
+        due_cue = _due_cue(next((row for row in rows if row["concept"].pk == concept.pk), None))
     choices = [
         {
             "position": option.position,
@@ -130,6 +135,7 @@ def class_page(request, number):
             "feedback": feedback,
             "mastery": state,
             "mastery_note": _mastery_note(state) if state else "",
+            "due_cue": due_cue,
             "sampled": sampled,
             "language_count": models.Language.objects.count(),
             "next_concept": concept.next_concept,
@@ -254,9 +260,8 @@ def _record_answer(request, concept, language, question, options, choice, learne
     }
 
 
-def progress(request):
-    """The learner's mastery, the due review queue and the next class."""
-    learner_key = _learner_key(request)
+def _review_rows(learner_key):
+    """One row per class: mastery status and the day its review is due."""
     concepts = list(models.Concept.objects.prefetch_related("prerequisites"))
     states = {
         state.concept_id: state
@@ -295,6 +300,7 @@ def progress(request):
             {
                 "concept": concept,
                 "state": state,
+                "attempt": attempt,
                 "status": status,
                 "label": {"solid": "Solid", "shaky": "Worth checking", "unknown": "Not started"}[status],
                 "due": due,
@@ -303,7 +309,80 @@ def progress(request):
                 "ready": all(prerequisite.pk in solid for prerequisite in concept.prerequisites.all()),
             }
         )
+    return rows, solid
 
+
+def _due_cue(row):
+    """A short plain sentence for the class page, from the same date rule."""
+    if row is None:
+        return ""
+    if row["status"] == "solid":
+        return "This class is solid. Come back in a few days to keep it fresh."
+    if row["status"] == "unknown":
+        return "This class is new to you."
+    if row["due"] is None:
+        return ""
+    if row["due"] <= timezone.localdate():
+        if row["overdue_days"]:
+            days = row["overdue_days"]
+            return f"A review is due: it is {days} day{'s' if days != 1 else ''} late."
+        return "A review is due today."
+    return f"A review is due from {row['due'].day} {row['due'].strftime('%B')}."
+
+
+def _export_rows(rows):
+    """The progress rows as plain data, for a JSON download."""
+    export = []
+    for row in rows:
+        concept = row["concept"]
+        attempt = row.get("attempt")
+        export.append(
+            {
+                "class": concept.number,
+                "slug": concept.slug,
+                "title": concept.title,
+                "status": row["status"],
+                "due": row["due"].isoformat() if row["due"] else None,
+                "review_after_days": concept.review_after_days,
+                "language": row["language"].id if row["language"] else None,
+                "last_answer_date": attempt.created_at.date().isoformat() if attempt else None,
+                "last_answer_correct": bool(attempt and attempt.correct),
+                "confidence": row["state"].confidence if row["state"] else "",
+            }
+        )
+    return export
+
+
+def progress_export(request):
+    """Download this device's progress as JSON. No score, just what the page shows."""
+    learner_key = _learner_key(request)
+    rows, solid = _review_rows(learner_key)
+    payload = {
+        "generated": timezone.now().replace(microsecond=0).isoformat(),
+        "learner_key": learner_key,
+        "rule": "A class is solid after a correct answer on two different days.",
+        "summary": {
+            "solid": len(solid),
+            "worth_checking": sum(1 for row in rows if row["status"] == "shaky"),
+            "not_started": sum(1 for row in rows if row["status"] == "unknown"),
+        },
+        "classes": _export_rows(rows),
+    }
+    response = HttpResponse(
+        json.dumps(payload, indent=2, ensure_ascii=False),
+        content_type="application/json; charset=utf-8",
+    )
+    response["Content-Disposition"] = 'attachment; filename="whyline-progress.json"'
+    if request.COOKIES.get(LEARNER_COOKIE) != learner_key:
+        response.set_cookie(LEARNER_COOKIE, learner_key, max_age=COOKIE_MAX_AGE, httponly=True, samesite="Lax")
+    return response
+
+
+def progress(request):
+    """The learner's mastery, the due review queue and the next class."""
+    learner_key = _learner_key(request)
+    rows, solid = _review_rows(learner_key)
+    today = timezone.localdate()
     review = sorted(
         (row for row in rows if row["status"] != "solid" and row["due"] <= today),
         key=lambda row: (row["due"], row["concept"].number),

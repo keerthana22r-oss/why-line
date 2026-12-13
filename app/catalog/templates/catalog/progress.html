@@ -66,5 +66,8 @@
     </section>
   {% endif %}
 
-  <p class="caption muted">Progress is stored in a cookie on this device. Clearing it starts you fresh.</p>
+  <p>
+    <a class="pill" href="{% url 'catalog:progress_export' %}" download>Download my progress (JSON)</a>
+  </p>
+  <p class="caption muted">The file has the same facts as this page: each class, its state and its review date. It holds no score. Progress is stored in a cookie on this device. Clearing it starts you fresh.</p>
 {% endblock %}

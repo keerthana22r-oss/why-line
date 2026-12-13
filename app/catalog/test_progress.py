@@ -51,6 +51,46 @@ class ProgressTests(TestCase):
             [row["concept"].title for row in response.context["review"] + response.context["later"]],
         )
 
+    def test_class_page_cue_matches_the_review_rule(self):
+        response = self.client.get("/class/2/?lang=python")
+        self.assertContains(response, "This class is new to you.")
+        self.assertContains(response, "See your progress")
+
+        concept = models.Concept.objects.get(number=2)
+        question = concept.questions.filter(kind="base").first()
+        wrong = question.options.filter(correct=False).first()
+        right = question.options.filter(correct=True).first()
+
+        self.client.post("/class/2/?lang=python", {"choice": str(wrong.position)})
+        response = self.client.get("/class/2/?lang=python")
+        self.assertContains(response, "A review is due today.")
+
+        models.Attempt.objects.all().delete()
+        self.client.post("/class/2/?lang=python", {"choice": str(right.position)})
+        response = self.client.get("/class/2/?lang=python")
+        self.assertContains(response, "A review is due from ")
+
+    def test_export_is_json_with_the_same_facts(self):
+        self.client.post("/class/6/?lang=typescript", {"choice": "1"})
+        response = self.client.get("/progress/export.json")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("application/json", response["Content-Type"])
+        self.assertIn("attachment", response["Content-Disposition"])
+        payload = response.json()
+        self.assertEqual(payload["summary"]["worth_checking"], 1)
+        self.assertEqual(len(payload["classes"]), 6)
+        collections = next(item for item in payload["classes"] if item["slug"] == "collections")
+        self.assertEqual(collections["status"], "shaky")
+        self.assertEqual(collections["language"], "typescript")
+        self.assertFalse(collections["last_answer_correct"])
+        self.assertNotIn("score", payload)
+
+    def test_export_needs_no_answers(self):
+        response = self.client.get("/progress/export.json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["summary"]["not_started"], 6)
+        self.assertTrue(all(item["due"] is not None for item in response.json()["classes"]))
+
     def test_next_class_skips_a_blocked_prerequisite(self):
         self.client.get("/progress/")  # sets the device cookie
         learner = self.client.cookies["whyline-learner"].value

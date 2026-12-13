@@ -119,6 +119,10 @@ them.
   queue (wrong answers first, then classes not yet started), classes due later,
   and one next class. A class with an unmet prerequisite is never recommended.
   Dates follow each concept's `review_after_days`.
+- The class page shows one cue from the same rule: new, due today, late, due
+  from a date, or solid. So the date on the class page and `/progress/` agree.
+- `/progress/export.json` downloads the same facts as JSON: the summary and one
+  row per class with its state, review date and last answer. It holds no score.
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
@@ -135,7 +139,7 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 26 tests: content, class check, hints, lab, progress
+.venv/bin/python manage.py test catalog            # 29 tests: content, class check, hints, lab, progress, export
 .venv/bin/python manage.py build_curriculum --check
 ```
 
