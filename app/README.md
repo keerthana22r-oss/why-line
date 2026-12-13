@@ -111,7 +111,7 @@ them.
   appears only after every hint, so the ladder keeps its order.
 - The same answer is one record per day. Submitting it again shows the feedback
   without a duplicate; another day counts as a new attempt, which mastery needs.
-- Classes 3, 4 and 6 have a step-through lab: the code, the current line, the
+- Classes 1, 3, 4 and 6 have a step-through lab: the code, the current line, the
   variables, the output and one note per step. Python and JavaScript adapters
   are authored; a
   language without one gets the Python trace with a clear note. Every control is
@@ -153,7 +153,8 @@ tests run that check in a fresh process.
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
-- Three labs (decisions, loops, collections) and two adapters (Python, JavaScript).
+- Two labs still to write (classes 2 and 5). Four labs exist, with two adapters
+  (Python, JavaScript).
 - The review queue uses a simple date rule, not a full spaced-repetition model.
 - No deploy config for a specific host, and no Postgres yet.
 
@@ -162,7 +163,7 @@ tests run that check in a fresh process.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 46 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 51 tests: content, class check, hints, lab, progress, export, pages, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -174,7 +175,7 @@ answer, an empty submit, a neutral fallback, mastery turning solid after two
 correct answers on different days, the hint ladder, and a wrong answer on
 every one of the 22 language checks. The lab tests cover the link, the current
 line, values, output, step clamping, the JavaScript adapter, the fallback and a
-class with no lab, for each of the three labs. The deploy tests start
+class with no lab, for each of the four labs. The deploy tests start
 `check --deploy` in a new process with production variables, and with each
 required variable removed. The progress tests cover an empty history, a wrong answer in
 the queue, a correct answer due later, mastery turning solid, and a blocked

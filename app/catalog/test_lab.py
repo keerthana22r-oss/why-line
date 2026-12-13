@@ -100,6 +100,31 @@ class LabTests(TestCase):
         response = self.client.get("/class/3/?lang=python")
         self.assertContains(response, "Step through the branches")
 
+    def test_first_program_lab_shows_the_quotes_deciding_the_output(self):
+        response = self.client.get("/class/1/lab/?lang=python")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Step 1 of 4")
+        self.assertContains(response, "prints the characters as they are")
+
+        response = self.client.get("/class/1/lab/?lang=python&step=4")
+        self.assertContains(response, "Step 4 of 4")
+        self.assertContains(response, "The result is 5")
+        self.assertContains(response, "2 + 3\n5")
+
+    def test_first_program_lab_has_a_javascript_adapter(self):
+        response = self.client.get("/class/1/lab/?lang=javascript&step=1")
+        self.assertContains(response, "console.log(2 + 3);")
+        self.assertContains(response, "JavaScript code")
+
+    def test_first_program_lab_falls_back_with_a_note(self):
+        response = self.client.get("/class/1/lab/?lang=rust")
+        self.assertContains(response, "No Rust adapter yet.")
+        self.assertContains(response, "Python code")
+
+    def test_class_one_links_to_its_lab(self):
+        response = self.client.get("/class/1/?lang=python")
+        self.assertContains(response, "Step through one line")
+
     def test_a_class_without_a_lab_returns_404(self):
         response = self.client.get("/class/5/lab/?lang=python")
         self.assertEqual(response.status_code, 404)

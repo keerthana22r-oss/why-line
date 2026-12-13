@@ -13,6 +13,7 @@ PAGES = (
     "/class/4/?lang=python",
     "/class/5/?lang=python",
     "/class/6/?lang=python",
+    "/class/1/lab/?lang=python",
     "/class/3/lab/?lang=python",
     "/class/4/lab/?lang=python",
     "/class/6/lab/?lang=python",
@@ -32,6 +33,10 @@ class PageLandmarkTests(TestCase):
             for landmark in ("<header", "<main", "<footer"):
                 self.assertIn(landmark, body, f"{path}: {landmark}")
             self.assertIn('class="skip-link" href="#main"', body, f"{path}: skip link")
+
+    def test_the_page_list_covers_every_class_with_a_lab(self):
+        for number in (1, 3, 4, 6):
+            self.assertIn(f"/class/{number}/lab/?lang=python", PAGES)
 
     def test_the_skip_link_target_can_take_focus(self):
         body = self.client.get("/class/4/?lang=python").content.decode()

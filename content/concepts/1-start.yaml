@@ -29,6 +29,54 @@ terms:
   - Text between quotes.
 - - output
   - What the program shows you.
+lab:
+  title: Step through one line
+  goal: See how the quotes decide whether the computer prints the characters or works out the value.
+  adapters:
+    python:
+      code:
+      - print("2 + 3")
+      - print(2 + 3)
+      steps:
+      - line: 1
+        note: The text sits inside quotes, so the computer prints the characters as they are. It does
+          not add them.
+      - line: 1
+        output:
+        - 2 + 3
+        note: That is the whole output of the first line. The plus sign is only a character here.
+      - line: 2
+        output:
+        - 2 + 3
+        note: The second line has no quotes. This time the computer works out 2 + 3 before it prints anything.
+      - line: 2
+        output:
+        - 2 + 3
+        - '5'
+        note: The result is 5. Two lines that look alike give two different answers, because the quotes
+          change the meaning.
+    javascript:
+      code:
+      - console.log("2 + 3");
+      - console.log(2 + 3);
+      steps:
+      - line: 1
+        note: The text sits inside quotes, so the computer prints the characters as they are. It does
+          not add them.
+      - line: 1
+        output:
+        - 2 + 3
+        note: That is the whole output of the first line. The plus sign is only a character here.
+      - line: 2
+        output:
+        - 2 + 3
+        note: The second line has no quotes. This time the computer works out 2 + 3 before it prints anything.
+      - line: 2
+        output:
+        - 2 + 3
+        - '5'
+        note: The result is 5. Two lines that look alike give two different answers, because the quotes
+          change the meaning.
 review_after_days: 3
 variants:
 - language: ada
