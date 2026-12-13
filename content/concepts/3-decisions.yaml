@@ -24,6 +24,91 @@ terms:
   - A value that is either true or false.
 - - branch
   - A block that runs only when its test passes.
+lab:
+  title: Step through the branches
+  goal: Watch the first true test win, and see the branch below it become dead code.
+  adapters:
+    python:
+      code:
+      - score = 72
+      - 'if score >= 60:'
+      - '    print("pass")'
+      - 'elif score >= 90:'
+      - '    print("top marks")'
+      - 'else:'
+      - '    print("try again")'
+      - print("done")
+      steps:
+      - line: 1
+        variables:
+          score: 72
+        note: The score is 72. The chain below asks about it in order, from the top.
+      - line: 2
+        variables:
+          score: 72
+        note: The first test asks whether 72 is at least 60. It is, so this branch runs.
+      - line: 3
+        variables:
+          score: 72
+        output:
+        - pass
+        note: The body prints pass.
+      - line: 4
+        variables:
+          score: 72
+        output:
+        - pass
+        note: This test is never asked. The chain already found a true branch, so it skips every branch
+          below.
+      - line: 8
+        variables:
+          score: 72
+        output:
+        - pass
+        - done
+        note: The program continues after the chain. Because 60 is checked first, top marks can never
+          print for 72. Swap the two tests and the answer changes.
+    javascript:
+      code:
+      - const score = 72;
+      - if (score >= 60) {
+      - '  console.log("pass");'
+      - '} else if (score >= 90) {'
+      - '  console.log("top marks");'
+      - '} else {'
+      - '  console.log("try again");'
+      - '}'
+      - console.log("done");
+      steps:
+      - line: 1
+        variables:
+          score: 72
+        note: The score is 72. The chain below asks about it in order, from the top.
+      - line: 2
+        variables:
+          score: 72
+        note: The first test asks whether 72 is at least 60. It is, so this branch runs.
+      - line: 3
+        variables:
+          score: 72
+        output:
+        - pass
+        note: The body prints pass.
+      - line: 4
+        variables:
+          score: 72
+        output:
+        - pass
+        note: This test is never asked. The chain already found a true branch, so it skips every branch
+          below.
+      - line: 9
+        variables:
+          score: 72
+        output:
+        - pass
+        - done
+        note: The program continues after the chain. Because 60 is checked first, top marks can never
+          print for 72. Swap the two tests and the answer changes.
 review_after_days: 3
 variants:
 - language: csharp

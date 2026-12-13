@@ -77,6 +77,29 @@ class LabTests(TestCase):
         response = self.client.get("/class/6/?lang=python")
         self.assertContains(response, "Step through the list")
 
-    def test_a_class_without_a_lab_returns_404(self):
+    def test_decisions_lab_shows_the_first_true_branch_winning(self):
         response = self.client.get("/class/3/lab/?lang=python")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Step 1 of 5")
+        self.assertContains(response, "score")
+
+        response = self.client.get("/class/3/lab/?lang=python&step=4")
+        self.assertContains(response, "This test is never asked")
+
+        response = self.client.get("/class/3/lab/?lang=python&step=5")
+        self.assertContains(response, "top marks can never print")
+        self.assertContains(response, "pass\ndone")
+
+    def test_decisions_lab_has_a_javascript_adapter(self):
+        response = self.client.get("/class/3/lab/?lang=javascript&step=5")
+        self.assertContains(response, "const score = 72;")
+        self.assertContains(response, "JavaScript code")
+        self.assertContains(response, "top marks can never print")
+
+    def test_decisions_lab_link_is_on_the_class_page(self):
+        response = self.client.get("/class/3/?lang=python")
+        self.assertContains(response, "Step through the branches")
+
+    def test_a_class_without_a_lab_returns_404(self):
+        response = self.client.get("/class/5/lab/?lang=python")
         self.assertEqual(response.status_code, 404)
