@@ -61,7 +61,9 @@ python manage.py test catalog     # import, lint, export and the generated file
 The linter enforces the rules in [content-schema.md](../docs/product/content-schema.md) §5:
 exactly one correct option, a `why` on every wrong one, a known misconception
 key when one is set, three hints or none, no code on a neutral question, no
-duplicate concept or question, and every language present in `languages.yaml`.
+duplicate concept or question, every lab code line is text (a line that ends in a
+colon parses as a mapping unless it is quoted), and every language present in
+`languages.yaml`.
 
 ### Misconception keys
 
@@ -111,10 +113,10 @@ them.
   appears only after every hint, so the ladder keeps its order.
 - The same answer is one record per day. Submitting it again shows the feedback
   without a duplicate; another day counts as a new attempt, which mastery needs.
-- Classes 1, 2, 3, 4 and 6 have a step-through lab: the code, the current line, the
+- All six classes have a step-through lab: the code, the current line, the
   variables, the output and one note per step. Python and JavaScript adapters
-  are authored; a
-  language without one gets the Python trace with a clear note. Every control is
+  are authored for all six; a language without one gets the Python trace with a
+  clear note. Every control is
   a link, so the lab works with the keyboard and without JavaScript.
 - `/progress/` reads the learner's states and attempts. It lists the due review
   queue (wrong answers first, then classes not yet started), classes due later,
@@ -153,8 +155,8 @@ tests run that check in a fresh process.
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
-- One lab still to write (class 5). Five labs exist, with two adapters (Python,
-  JavaScript).
+- Only two adapters (Python, JavaScript); every other language gets the labelled
+  Python trace.
 - The review queue uses a simple date rule, not a full spaced-repetition model.
 - No deploy config for a specific host, and no Postgres yet.
 
@@ -163,7 +165,7 @@ tests run that check in a fresh process.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 55 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 60 tests: content, class check, hints, lab, progress, export, pages, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -175,7 +177,7 @@ answer, an empty submit, a neutral fallback, mastery turning solid after two
 correct answers on different days, the hint ladder, and a wrong answer on
 every one of the 22 language checks. The lab tests cover the link, the current
 line, values, output, step clamping, the JavaScript adapter, the fallback and a
-class with no lab, for each of the five labs. The deploy tests start
+class with no lab, for each of the six labs. The deploy tests start
 `check --deploy` in a new process with production variables, and with each
 required variable removed. The progress tests cover an empty history, a wrong answer in
 the queue, a correct answer due later, mastery turning solid, and a blocked

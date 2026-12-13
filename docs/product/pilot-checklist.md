@@ -12,13 +12,13 @@ opinion.
 | Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
 | Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 55 tests, all pass | Done |
+| App tests | `manage.py test catalog` — 60 tests, all pass | Done |
 | Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
 | Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
-| Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 13 pages |
+| Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 14 pages |
 | Keyboard-only completion | `Tab` through every page; focus follows the hint, the feedback and the lab step ([keyboard-pass.md](keyboard-pass.md)) | Done, and the five problems it found are fixed |
 | axe scan | no serious or critical findings on every page | Not started: no axe tooling in the project |
-| 320 px and 360 px | no horizontal overflow on every page ([width-sweep.md](width-sweep.md)) | Done: 13 pages at both widths |
+| 320 px and 360 px | no horizontal overflow on every page ([width-sweep.md](width-sweep.md)) | Done: 14 pages at both widths |
 | Screen reader read-through | one class, one lab, one wrong answer | Not possible in this environment |
 
 ## 2. Pilot deploy
@@ -60,7 +60,6 @@ Each item is done when its evidence exists, as in the table above.
 | Item | Why it matters | Done when |
 |---|---|---|
 | axe scan, fix serious findings | M4 acceptance gate | the scan output is saved and clean |
-| Lab for the last class (5) | one lab per trap, not one per course | each lab has steps and a test in `catalog/test_lab.py` |
 | Copy edit of all six classes with one outside reader | the tutor voice is the product | the reader's notes are closed, lint still 0/0 |
 | Host config, static files, first deploy | M6 deploy gate | `check --deploy` clean on the host, pages load over https |
 | Pre/post instrument and consent text | M6 pilot gate | five questions in both forms, consent text saved |

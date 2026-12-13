@@ -1,7 +1,7 @@
 # 320 px and 360 px sweep
 
 Run on 13 December 2026 in the browser, against the Django app on the preview
-host. Each of the 13 pages was loaded at 320 px wide and at 360 px wide, and the
+host. Each of the 14 pages was loaded at 320 px wide and at 360 px wide, and the
 page width was compared with the window width. A page fails when its own
 document is wider than the window; code that scrolls inside its box is not a
 failure.
@@ -27,6 +27,7 @@ window edge.
 | `/class/2/lab/?lang=python` | no overflow | no overflow |
 | `/class/3/lab/?lang=python` | no overflow | no overflow |
 | `/class/4/lab/?lang=python` | no overflow | no overflow |
+| `/class/5/lab/?lang=python` | no overflow | no overflow |
 | `/class/6/lab/?lang=python` | no overflow | no overflow |
 | `/progress/` | no overflow | no overflow |
 

@@ -102,7 +102,14 @@ class Command(BaseCommand):
                         errors.append(f"{where}: no code")
                     if not steps:
                         errors.append(f"{where}: no steps")
+                    for number, code_line in enumerate(code, start=1):
+                        # A line that ends in a colon parses as a mapping, not text.
+                        if not isinstance(code_line, str):
+                            errors.append(f"{where}: code line {number} is not text (quote it)")
                     for index, step in enumerate(steps, start=1):
+                        for output_line in step.get("output") or []:
+                            if not isinstance(output_line, str):
+                                errors.append(f"{where}: step {index} output line {output_line!r} is not text")
                         line = step.get("line")
                         if not isinstance(line, int) or not 1 <= line <= len(code):
                             errors.append(f"{where}: step {index} has no valid line")

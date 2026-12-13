@@ -26,6 +26,88 @@ terms:
   - A value passed into a call.
 - - return
   - Handing a value back to the caller.
+lab:
+  title: Step through print and return
+  goal: Watch a function print a value and hand nothing back, so the name that receives it stays empty.
+  adapters:
+    python:
+      code:
+      - 'def add(a, b):'
+      - '    print(a + b)'
+      - ''
+      - total = add(2, 3)
+      - print(total)
+      steps:
+      - line: 1
+        note: The def line gives the function a name and two empty slots, a and b. Nothing runs yet.
+      - line: 2
+        variables:
+          a: 2
+          b: 3
+        note: The body reaches print, which works out 2 plus 3 and sends 5 to the screen. Printing is
+          all this function does.
+      - line: 2
+        variables:
+          a: 2
+          b: 3
+        output:
+        - '5'
+        note: 5 is on the screen. The caller still has nothing, because print does not hand a value back.
+      - line: 4
+        variables:
+          total: null
+        output:
+        - '5'
+        note: The call ends and returns None. The name total receives that None, not the 5 that went to
+          the screen.
+      - line: 5
+        variables:
+          total: null
+        output:
+        - '5'
+        - None
+        note: The last line prints None. A name that holds None cannot be added to or used, which is why
+          return, not print, is how a function answers its caller.
+    javascript:
+      code:
+      - function add(a, b) {
+      - '  console.log(a + b);'
+      - '}'
+      - ''
+      - let total = add(2, 3);
+      - console.log(total);
+      steps:
+      - line: 1
+        note: The function line gives the function a name and two empty slots, a and b. Nothing runs yet.
+      - line: 2
+        variables:
+          a: 2
+          b: 3
+        note: The body reaches console.log, which works out 2 plus 3 and sends 5 to the screen. Printing
+          is all this function does.
+      - line: 2
+        variables:
+          a: 2
+          b: 3
+        output:
+        - '5'
+        note: 5 is on the screen. The caller still has nothing, because console.log does not hand a value
+          back.
+      - line: 5
+        variables:
+          total: undefined
+        output:
+        - '5'
+        note: The call ends and returns undefined. The name total receives that undefined, not the 5 that
+          went to the screen.
+      - line: 6
+        variables:
+          total: undefined
+        output:
+        - '5'
+        - undefined
+        note: The last line prints undefined. A name that holds undefined cannot be added to or used,
+          which is why return, not a print, is how a function answers its caller.
 review_after_days: 3
 variants:
 - language: csharp
