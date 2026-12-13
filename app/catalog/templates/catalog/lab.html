@@ -28,7 +28,7 @@
 
   <section class="card pad stack" aria-labelledby="step-title">
     <p class="kicker muted">Step {{ current }} of {{ total }}</p>
-    <h2 class="section-title" id="step-title" tabindex="-1">What happens here</h2>
+    <h2 class="section-title" id="step-title" tabindex="-1"{% if focus_step %} data-focus{% endif %}>What happens here</h2>
     <p class="prose">{{ step.note }}</p>
 
     {% if variables %}

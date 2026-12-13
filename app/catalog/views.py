@@ -132,6 +132,8 @@ def class_page(request, number):
             "solution_note": solution_note,
             "solution_code": "\n".join(solution_code),
             "solution_revealed": solution_revealed,
+            "focus_hints": request.method == "GET"
+            and ("hint" in request.GET or "solution" in request.GET),
             "feedback": feedback,
             "mastery": state,
             "mastery_note": _mastery_note(state) if state else "",
@@ -458,6 +460,7 @@ def lab_page(request, number):
             "variables": list((step.get("variables") or {}).items()),
             "output": step.get("output") or [],
             "current": current,
+            "focus_step": "step" in request.GET,
             "total": len(steps),
             "previous_step": current - 1 if current > 1 else None,
             "next_step": current + 1 if current < len(steps) else None,

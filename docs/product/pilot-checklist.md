@@ -1,34 +1,44 @@
 # Pilot checklist (M6)
 
-What must be true before 15 learners in three countries use Whyline, and what
-is still open. Each item says how it is checked, so "done" means evidence, not
-an opinion.
+What must be true before 15 learners in three countries use Whyline (the pilot
+shape in [decisions.md](decisions.md) #5), and what is still open. Each gate
+names the command or file that proves it, so "done" means evidence, not an
+opinion.
 
 ## 1. Gates
 
 | Gate | How it is checked | Status |
 |---|---|---|
-| Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done |
-| Content round trip | import, lint and export leave `content/` byte-identical | Done |
+| Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
+| Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 40 tests | Done |
-| Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — 0 warnings | Done |
-| Secret and hosts from the environment | app refuses to start when either is missing | Done |
-| Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` | Done |
-| Keyboard-only completion | tab through a class, check, hint ladder, solution, lab | Not done on the app |
-| axe scan | no serious or critical findings on every route | Not started (no axe tooling installed) |
-| 320 px and 360 px | no horizontal overflow on every route | Checked on five routes only |
-| Screen reader read-through | one class, one lab, one wrong answer | Not possible in this VM |
+| App tests | `manage.py test catalog` — 46 tests, all pass | Done |
+| Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
+| Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
+| Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 11 pages |
+| Keyboard-only completion | `Tab` through every page; focus follows the hint, the feedback and the lab step ([keyboard-pass.md](keyboard-pass.md)) | Done, and the five problems it found are fixed |
+| axe scan | no serious or critical findings on every page | Not started: no axe tooling in the project |
+| 320 px and 360 px | no horizontal overflow on every page | Checked on some pages only, with screenshots that are not committed |
+| Screen reader read-through | one class, one lab, one wrong answer | Not possible in this environment |
 
 ## 2. Pilot deploy
 
-- Host the app with a real secret, host list, CSRF origins and HTTPS redirect.
-- Serve static files with a web server; `collectstatic` needs a host config.
+- Host the app with a real secret, host list, CSRF origins and HTTPS redirect;
+  the variable table is in [app/README.md](../../app/README.md).
+- Serve static files with a web server. `collectstatic` writes to
+  `app/staticfiles` (`STATIC_ROOT` in `app/whyline/settings.py`); no host
+  config serves that folder yet.
 - Run `migrate` and `import_content` on first boot.
-- Keep SQLite for 15 learners; move to Postgres only after the pilot.
+- Keep SQLite for the pilot: decisions.md #5 keeps it private and small; move
+  to Postgres only after it.
 - Log one line per answer, so the pre/post result can be joined to mastery.
+  Not built yet: an `Attempt` row exists per answer, but no log line is
+  written.
 
 ## 3. Study protocol
+
+The shape comes from decisions.md #5: 15 learners, 3 countries, a pre/post
+inventory and a written report.
 
 - 15 learners, three countries, beginner level, one language each.
 - Pre-test: five reasoning questions from the six classes, unseen before.
@@ -42,23 +52,23 @@ an opinion.
   day than move it the other way. No score is shown, so the study reads
   mastery states, not points.
 
-## 4. Open work, in order
+## 4. Open work, in gate order
 
-| Item | Why it matters | Estimate |
+No item carries a time estimate here: none can be checked, so none is claimed.
+Each item is done when its evidence exists, as in the table above.
+
+| Item | Why it matters | Done when |
 |---|---|---|
-| Keyboard pass on the app, fix what it finds | M4 acceptance gate | 1 session |
-| axe scan, fix serious findings | M4 acceptance gate | 1 session |
-| 320 and 360 px sweep of all 9 app routes | M4 acceptance gate | 1 session |
-| Labs for the remaining three classes | one lab per trap, not one per course | 3 sessions |
-| Copy edit of all six classes with one outside reader | the tutor voice is the product | 1 session |
-| Host config, static files, first deploy | M6 deploy gate | 1–2 sessions |
-| Pre/post instrument and consent text | M6 pilot gate | 1 session |
-| Pilot run and report | M6 | 2 weeks calendar |
+| axe scan, fix serious findings | M4 acceptance gate | the scan output is saved and clean |
+| 320 and 360 px sweep of all 11 pages | M4 acceptance gate | a screenshot per page, no overflow |
+| Labs for the remaining three classes (1, 2, 5) | one lab per trap, not one per course | each lab has steps and a test in `catalog/test_lab.py` |
+| Copy edit of all six classes with one outside reader | the tutor voice is the product | the reader's notes are closed, lint still 0/0 |
+| Host config, static files, first deploy | M6 deploy gate | `check --deploy` clean on the host, pages load over https |
+| Pre/post instrument and consent text | M6 pilot gate | five questions in both forms, consent text saved |
+| Pilot run and report | M6 | the report answers the success signal |
 
-Rough total before the pilot starts: 9–11 focused sessions, about two to three
-weeks part-time. The pilot itself is two calendar weeks. A full spaced-
-repetition model, accounts, Postgres and more languages are deliberately after
-the pilot, and the plan says to decide them from the pilot data.
+A full spaced-repetition model, accounts, Postgres and more languages are
+deliberately after the pilot; the plan decides them from the pilot data.
 
 ## 5. Deliberately out of scope for the pilot
 

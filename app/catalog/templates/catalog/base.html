@@ -18,12 +18,13 @@
     </div>
   </header>
 
-  <main id="main" class="wrap page">
+  <main id="main" class="wrap page" tabindex="-1">
     {% block main %}{% endblock %}
   </main>
 
   <footer class="wrap footer muted">
     Rendered by Django from SQLite. Content imported from <code>content/</code> YAML.
   </footer>
+  <script src="{% static 'catalog/focus.js' %}" defer></script>
 </body>
 </html>

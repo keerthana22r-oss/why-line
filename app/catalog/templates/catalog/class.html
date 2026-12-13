@@ -19,6 +19,7 @@
 
   <section class="card pad stack" aria-labelledby="lang-title">
     <h2 class="section-title" id="lang-title">Language</h2>
+    <p class="caption"><a href="#lesson">Skip the language list</a></p>
     <p class="muted">
       Showing <strong>{{ language.name }}</strong>.
       {{ language_count }} languages are catalogued; these have a sample for this class:
@@ -43,7 +44,7 @@
   </section>
 
   {% for paragraph in concept.teach %}
-    <p class="prose">{{ paragraph }}</p>
+    <p class="prose"{% if forloop.first %} id="lesson" tabindex="-1"{% endif %}>{{ paragraph }}</p>
   {% endfor %}
 
   {% if variant %}
@@ -108,7 +109,7 @@
             <pre class="code"><code>{{ question.code_text }}</code></pre>
           {% endif %}
           {% if question.hints or solution_note or solution_code %}
-            <div class="hints">
+            <div class="hints" id="hints" tabindex="-1"{% if focus_hints %} data-focus{% endif %}>
               {% if shown_hints_list %}
                 <ol class="hint-list">
                   {% for hint in shown_hints_list %}<li>{{ hint }}</li>{% endfor %}
@@ -164,7 +165,7 @@
       </form>
 
       {% if feedback %}
-        <div class="callout callout--{{ feedback.tone }}" role="status">
+        <div class="callout callout--{{ feedback.tone }}" role="status" tabindex="-1" data-focus>
           <p class="callout__title">{{ feedback.title }}</p>
           {% if feedback.message %}<p>{{ feedback.message }}</p>{% endif %}
           {% if feedback.why %}<p>{{ feedback.why }}</p>{% endif %}
