@@ -1,20 +1,73 @@
-"""M1 settings: one Django process, SQLite, DRF and the catalog app.
+"""One Django process, SQLite, DRF and the catalog app.
 
-This is a development skeleton. Production adds Postgres, the secret key from
-the environment and the real hosts; nothing else here should change shape.
+Development needs no setup: DEBUG is on and a throwaway key is used. A real
+deployment sets these environment variables, and the module refuses to start
+when the secret or the hosts are missing:
+
+    WHYLINE_DEBUG=0
+    WHYLINE_SECRET_KEY=<long random value>
+    WHYLINE_ALLOWED_HOSTS=whyline.example,www.whyline.example
+    WHYLINE_CSRF_TRUSTED_ORIGINS=https://whyline.example   # optional
+    WHYLINE_SSL_REDIRECT=1                                 # optional, on by default
+    WHYLINE_HSTS_SECONDS=3600                              # optional
+    WHYLINE_HSTS_PRELOAD=0                                 # optional, on by default
+
+`python manage.py check --deploy` must pass with that environment set.
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPO = BASE_DIR.parent
 
-SECRET_KEY = "dev-only-not-a-secret"
-DEBUG = True
-ALLOWED_HOSTS = ["*"]
-# The preview proxy serves the app from its own host. CSRF needs that origin;
-# this list is for development only and production reads it from the environment.
-CSRF_TRUSTED_ORIGINS = ["https://*.freebuff.site", "https://*.agent37.app"]
+
+def _flag(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _list(name: str, default: list[str]) -> list[str]:
+    raw = os.environ.get(name)
+    if not raw:
+        return default
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
+
+DEBUG = _flag("WHYLINE_DEBUG", True)
+
+SECRET_KEY = os.environ.get("WHYLINE_SECRET_KEY") or (
+    "dev-only-not-a-secret" if DEBUG else ""
+)
+if not SECRET_KEY:
+    raise ImproperlyConfigured("Set WHYLINE_SECRET_KEY when WHYLINE_DEBUG is 0.")
+
+ALLOWED_HOSTS = _list("WHYLINE_ALLOWED_HOSTS", ["*"] if DEBUG else [])
+if not ALLOWED_HOSTS:
+    raise ImproperlyConfigured("Set WHYLINE_ALLOWED_HOSTS when WHYLINE_DEBUG is 0.")
+
+# The preview proxy serves the app from its own host in development. Production
+# names its own origins; without them Django rejects every form POST.
+CSRF_TRUSTED_ORIGINS = _list(
+    "WHYLINE_CSRF_TRUSTED_ORIGINS",
+    ["https://*.freebuff.site", "https://*.agent37.app"] if DEBUG else [],
+)
+
+# TLS ends at the proxy, so the request arrives as http with this header set.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = _flag("WHYLINE_SSL_REDIRECT", not DEBUG)
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_HSTS_SECONDS = int(os.environ.get("WHYLINE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
+# The header only says the site is a candidate; submission to the browser
+# preload list is a separate, deliberate step. Set WHYLINE_HSTS_PRELOAD=0 to
+# leave the header out.
+SECURE_HSTS_PRELOAD = _flag("WHYLINE_HSTS_PRELOAD", not DEBUG)
 
 INSTALLED_APPS = [
     "django.contrib.admin",

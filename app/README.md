@@ -127,20 +127,38 @@ them.
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
+## Deploy settings (M6 gate)
+
+Development needs no setup. A real host sets these variables, and the app
+refuses to start if the secret or the host list is missing:
+
+| Variable | Default in development | Meaning |
+|---|---|---|
+| `WHYLINE_DEBUG` | `1` | `0` turns on the production checks below |
+| `WHYLINE_SECRET_KEY` | a throwaway dev key | Required when `WHYLINE_DEBUG=0` |
+| `WHYLINE_ALLOWED_HOSTS` | `*` | Comma list; required when `WHYLINE_DEBUG=0` |
+| `WHYLINE_CSRF_TRUSTED_ORIGINS` | the preview hosts | Comma list of the site's own origins |
+| `WHYLINE_SSL_REDIRECT` | on when not debug | Sends http to https; TLS ends at the proxy |
+| `WHYLINE_HSTS_SECONDS` | `3600` when not debug | `0` in development |
+| `WHYLINE_HSTS_PRELOAD` | on when not debug | Only adds the header, not a browser submission |
+
+With `WHYLINE_DEBUG=0`, secure cookies and the forwarded-proto header are on.
+`manage.py check --deploy` passes with a long secret and a real host, and three
+tests run that check in a fresh process.
+
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
 - Three labs (decisions, loops, collections) and two adapters (Python, JavaScript).
 - The review queue uses a simple date rule, not a full spaced-repetition model.
-- No accounts, notifications or Postgres.
-- No Postgres, no deploy config.
+- No deploy config for a specific host, and no Postgres yet.
 
 ## Checks run
 
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 37 tests: content, class check, hints, lab, progress, export
+.venv/bin/python manage.py test catalog            # 40 tests: content, class check, hints, lab, progress, export, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -152,6 +170,8 @@ answer, an empty submit, a neutral fallback, mastery turning solid after two
 correct answers on different days, the hint ladder, and a wrong answer on
 every one of the 22 language checks. The lab tests cover the link, the current
 line, values, output, step clamping, the JavaScript adapter, the fallback and a
-class with no lab. The progress tests cover an empty history, a wrong answer in
+class with no lab, for each of the three labs. The deploy tests start
+`check --deploy` in a new process with production variables, and with each
+required variable removed. The progress tests cover an empty history, a wrong answer in
 the queue, a correct answer due later, mastery turning solid, and a blocked
 prerequisite.
