@@ -12,7 +12,7 @@ opinion.
 | Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
 | Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 60 tests, all pass | Done |
+| App tests | `manage.py test catalog` — 63 tests, all pass | Done |
 | Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
 | Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
 | Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 14 pages |

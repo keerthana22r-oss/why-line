@@ -44,8 +44,7 @@ lab:
         variables:
           a: 2
           b: 3
-        note: The body reaches print, which works out 2 plus 3 and sends 5 to the screen. Printing is
-          all this function does.
+        note: The body reaches print, which works out 2 plus 3 and sends 5 to the screen.
       - line: 2
         variables:
           a: 2
@@ -83,8 +82,7 @@ lab:
         variables:
           a: 2
           b: 3
-        note: The body reaches console.log, which works out 2 plus 3 and sends 5 to the screen. Printing
-          is all this function does.
+        note: The body reaches console.log, which works out 2 plus 3 and sends 5 to the screen.
       - line: 2
         variables:
           a: 2

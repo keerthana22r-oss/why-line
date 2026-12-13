@@ -9,7 +9,6 @@
     Lab
   </p>
 
-  <p class="kicker muted">{{ concept.title }} · step-through lab</p>
   <h1 class="headline">{{ lab.title }}</h1>
   <p class="lede">{{ lab.goal }}</p>
 
@@ -60,8 +59,4 @@
       {% endif %}
     </nav>
   </section>
-
-  <p class="muted">
-    <a href="{% url 'catalog:class' number=concept.number %}?lang={{ language.id }}">Back to the class and its check</a>
-  </p>
 {% endblock %}

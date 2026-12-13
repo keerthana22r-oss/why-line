@@ -18,6 +18,19 @@ QUESTION_TYPES = {"multiple_choice", "predict_output", "parsons", "find_error", 
 QUESTION_KINDS = {"base", "neutral", "language"}
 
 
+def non_text(code, where, label="code line"):
+    """Errors for code lines that are not text.
+
+    A line that ends in a colon parses as a mapping, so an unquoted
+    `def add(a, b):` reaches the page as a dict instead of the source line.
+    """
+    return [
+        f"{where}: {label} {number} is not text (quote it)"
+        for number, line in enumerate(code or [], start=1)
+        if not isinstance(line, str)
+    ]
+
+
 class Command(BaseCommand):
     help = "Validate content/ against the schema rules. Exits non-zero on an error."
 
@@ -102,14 +115,9 @@ class Command(BaseCommand):
                         errors.append(f"{where}: no code")
                     if not steps:
                         errors.append(f"{where}: no steps")
-                    for number, code_line in enumerate(code, start=1):
-                        # A line that ends in a colon parses as a mapping, not text.
-                        if not isinstance(code_line, str):
-                            errors.append(f"{where}: code line {number} is not text (quote it)")
+                    errors += non_text(code, where)
                     for index, step in enumerate(steps, start=1):
-                        for output_line in step.get("output") or []:
-                            if not isinstance(output_line, str):
-                                errors.append(f"{where}: step {index} output line {output_line!r} is not text")
+                        errors += non_text(step.get("output"), where, f"step {index} output line")
                         line = step.get("line")
                         if not isinstance(line, int) or not 1 <= line <= len(code):
                             errors.append(f"{where}: step {index} has no valid line")
@@ -128,6 +136,8 @@ class Command(BaseCommand):
                 variant_languages.add(language)
                 if not variant.get("code"):
                     errors.append(f"{name}: variant {language!r} has no code")
+                errors += non_text(variant.get("code"), f"{name}/variant/{language}")
+                errors += non_text(variant.get("check_code"), f"{name}/variant/{language}/check")
                 counts["variants"] += 1
 
             question_keys = set()
@@ -152,6 +162,8 @@ class Command(BaseCommand):
                     errors.append(f"{where}: no prompt")
                 if not question.get("takeaway"):
                     errors.append(f"{where}: no takeaway")
+                errors += non_text(question.get("code"), where)
+                errors += non_text((question.get("solution") or {}).get("code"), where, "solution line")
 
                 hints = question.get("hints") or []
                 if len(hints) not in (0, 3):

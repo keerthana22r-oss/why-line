@@ -61,7 +61,7 @@ python manage.py test catalog     # import, lint, export and the generated file
 The linter enforces the rules in [content-schema.md](../docs/product/content-schema.md) §5:
 exactly one correct option, a `why` on every wrong one, a known misconception
 key when one is set, three hints or none, no code on a neutral question, no
-duplicate concept or question, every lab code line is text (a line that ends in a
+duplicate concept or question, every code line is text (a line that ends in a
 colon parses as a mapping unless it is quoted), and every language present in
 `languages.yaml`.
 
@@ -165,7 +165,7 @@ tests run that check in a fresh process.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 60 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 63 tests: content, class check, hints, lab, progress, export, pages, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 

@@ -29,12 +29,12 @@ hint 2 of 3"; after a step, the step heading; after a submit, the feedback.
 | `/class/4/?lang=python` | 25 | "Skip to content" | 2 px on every stop |
 | `/class/5/?lang=python` | 23 | "Skip to content" | 2 px on every stop |
 | `/class/6/?lang=python` | 23 | "Skip to content" | 2 px on every stop |
-| `/class/1/lab/?lang=python` | 8 |
-| `/class/2/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
-| `/class/3/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
-| `/class/4/lab/?lang=python` | 8 |
-| `/class/5/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
-| `/class/6/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
+| `/class/1/lab/?lang=python` | 7 |
+| `/class/2/lab/?lang=python` | 7 | "Skip to content" | 2 px on every stop |
+| `/class/3/lab/?lang=python` | 7 | "Skip to content" | 2 px on every stop |
+| `/class/4/lab/?lang=python` | 7 |
+| `/class/5/lab/?lang=python` | 7 | "Skip to content" | 2 px on every stop |
+| `/class/6/lab/?lang=python` | 7 | "Skip to content" | 2 px on every stop |
 | `/progress/` | 13 | "Skip to content" | 2 px on every stop |
 
 No stop had a zero-size box, so nothing focusable is invisible. The radio

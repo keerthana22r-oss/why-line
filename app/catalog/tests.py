@@ -8,6 +8,8 @@ from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 
+from catalog.management.commands.lint_content import non_text
+
 
 def tree(folder: pathlib.Path) -> dict:
     folder = pathlib.Path(folder)
@@ -29,3 +31,19 @@ class ContentRoundTripTests(TestCase):
 
     def test_prototype_curriculum_is_generated_from_yaml(self):
         call_command("build_curriculum", check=True, stdout=StringIO())
+
+
+class CodeTextRuleTests(TestCase):
+    def test_a_code_line_that_is_not_text_is_an_error(self):
+        self.assertEqual(
+            non_text(["a = 1", {"if x": None}], "start/lab/python"),
+            ["start/lab/python: code line 2 is not text (quote it)"],
+        )
+
+    def test_text_lines_and_a_missing_list_pass(self):
+        self.assertEqual(non_text(["a = 1", ""], "start/lab/python"), [])
+        self.assertEqual(non_text(None, "start/lab/python"), [])
+
+    def test_the_real_content_passes_the_linter(self):
+        # lint_content raises CommandError when any code line is not text.
+        call_command("lint_content", stdout=StringIO())
