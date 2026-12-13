@@ -51,6 +51,32 @@ class LabTests(TestCase):
         self.assertContains(response, "Python code")
         self.assertContains(response, "total = 0")
 
+    def test_the_last_step_shows_the_full_output(self):
+        response = self.client.get("/class/6/lab/?lang=python&step=13")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Step 13 of 13")
+        self.assertContains(response, "prints done")
+        self.assertContains(response, "9\ndone")
+
+    def test_the_collections_lab_stops_at_the_length(self):
+        response = self.client.get("/class/6/lab/?lang=python&step=12")
+        self.assertContains(response, "3 is not less than 3")
+        self.assertContains(response, "<dt>i</dt>", html=False)
+
+    def test_the_collections_lab_has_a_javascript_adapter(self):
+        response = self.client.get("/class/6/lab/?lang=javascript")
+        self.assertContains(response, "const scores = [10, 12, 9];")
+        self.assertContains(response, "JavaScript code")
+
+    def test_collections_lab_falls_back_with_a_note(self):
+        response = self.client.get("/class/6/lab/?lang=rust")
+        self.assertContains(response, "No Rust adapter yet.")
+        self.assertContains(response, "Python code")
+
+    def test_class_six_links_to_its_lab(self):
+        response = self.client.get("/class/6/?lang=python")
+        self.assertContains(response, "Step through the list")
+
     def test_a_class_without_a_lab_returns_404(self):
         response = self.client.get("/class/3/lab/?lang=python")
         self.assertEqual(response.status_code, 404)

@@ -111,8 +111,9 @@ them.
   appears only after every hint, so the ladder keeps its order.
 - The same answer is one record per day. Submitting it again shows the feedback
   without a duplicate; another day counts as a new attempt, which mastery needs.
-- Class 4 has a step-through lab: the code, the current line, the variables, the
-  output and one note per step. Python and JavaScript adapters are authored; a
+- Classes 4 and 6 have a step-through lab: the code, the current line, the
+  variables, the output and one note per step. Python and JavaScript adapters
+  are authored; a
   language without one gets the Python trace with a clear note. Every control is
   a link, so the lab works with the keyboard and without JavaScript.
 - `/progress/` reads the learner's states and attempts. It lists the due review
@@ -129,7 +130,7 @@ them.
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
-- Only one lab (loops) and two adapters (Python, JavaScript).
+- Two labs (loops, collections) and two adapters (Python, JavaScript).
 - The review queue uses a simple date rule, not a full spaced-repetition model.
 - No accounts, notifications or Postgres.
 - No Postgres, no deploy config.
@@ -139,7 +140,7 @@ them.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 29 tests: content, class check, hints, lab, progress, export
+.venv/bin/python manage.py test catalog            # 34 tests: content, class check, hints, lab, progress, export
 .venv/bin/python manage.py build_curriculum --check
 ```
 

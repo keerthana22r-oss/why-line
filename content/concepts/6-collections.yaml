@@ -27,6 +27,223 @@ terms:
   - How many items are stored.
 - - iterate
   - Visit the items one by one.
+lab:
+  title: Step through the list
+  goal: Walk the list by index, and stop when the index reaches the length — not past it.
+  adapters:
+    python:
+      code:
+      - scores = [10, 12, 9]
+      - i = 0
+      - 'while i < len(scores):'
+      - '    print(scores[i])'
+      - '    i += 1'
+      - print("done")
+      steps:
+      - line: 1
+        variables:
+          scores: '[10, 12, 9]'
+        note: Three scores in one list. Their indexes are 0, 1 and 2; the length is 3.
+      - line: 2
+        variables:
+          scores: '[10, 12, 9]'
+          i: 0
+        note: Start at index 0. The first item is there.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 0
+        note: The test asks whether 0 is less than 3. It is, so the body runs.
+      - line: 4
+        variables:
+          scores: '[10, 12, 9]'
+          i: 0
+        output:
+        - '10'
+        note: Index 0 holds the first score, 10.
+      - line: 5
+        variables:
+          scores: '[10, 12, 9]'
+          i: 1
+        output:
+        - '10'
+        note: The counter moves to 1, the next index.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 1
+        output:
+        - '10'
+        note: 1 is less than 3. The body runs again.
+      - line: 4
+        variables:
+          scores: '[10, 12, 9]'
+          i: 1
+        output:
+        - '10'
+        - '12'
+        note: Index 1 holds 12.
+      - line: 5
+        variables:
+          scores: '[10, 12, 9]'
+          i: 2
+        output:
+        - '10'
+        - '12'
+        note: The counter moves to 2.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 2
+        output:
+        - '10'
+        - '12'
+        note: 2 is less than 3, so the body runs one more time.
+      - line: 4
+        variables:
+          scores: '[10, 12, 9]'
+          i: 2
+        output:
+        - '10'
+        - '12'
+        - '9'
+        note: 'Index 2 holds 9. That is the last item: length minus one.'
+      - line: 5
+        variables:
+          scores: '[10, 12, 9]'
+          i: 3
+        output:
+        - '10'
+        - '12'
+        - '9'
+        note: The counter passes the last index and moves to 3.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 3
+        output:
+        - '10'
+        - '12'
+        - '9'
+        note: 3 is not less than 3, so the loop stops. It never asks for index 3, because 3 is the length
+          and not a position.
+      - line: 6
+        variables:
+          scores: '[10, 12, 9]'
+          i: 3
+        output:
+        - '10'
+        - '12'
+        - '9'
+        - done
+        note: The program continues after the loop and prints done.
+    javascript:
+      code:
+      - const scores = [10, 12, 9];
+      - let i = 0;
+      - while (i < scores.length) {
+      - '  console.log(scores[i]);'
+      - '  i += 1;'
+      - '}'
+      - console.log("done");
+      steps:
+      - line: 1
+        variables:
+          scores: '[10, 12, 9]'
+        note: Three scores in one array. Their indexes are 0, 1 and 2; the length is 3.
+      - line: 2
+        variables:
+          scores: '[10, 12, 9]'
+          i: 0
+        note: Start at index 0. The first item is there.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 0
+        note: The test asks whether 0 is less than 3. It is, so the body runs.
+      - line: 4
+        variables:
+          scores: '[10, 12, 9]'
+          i: 0
+        output:
+        - '10'
+        note: Index 0 holds the first score, 10.
+      - line: 5
+        variables:
+          scores: '[10, 12, 9]'
+          i: 1
+        output:
+        - '10'
+        note: The counter moves to 1, the next index.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 1
+        output:
+        - '10'
+        note: 1 is less than 3. The body runs again.
+      - line: 4
+        variables:
+          scores: '[10, 12, 9]'
+          i: 1
+        output:
+        - '10'
+        - '12'
+        note: Index 1 holds 12.
+      - line: 5
+        variables:
+          scores: '[10, 12, 9]'
+          i: 2
+        output:
+        - '10'
+        - '12'
+        note: The counter moves to 2.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 2
+        output:
+        - '10'
+        - '12'
+        note: 2 is less than 3, so the body runs one more time.
+      - line: 4
+        variables:
+          scores: '[10, 12, 9]'
+          i: 2
+        output:
+        - '10'
+        - '12'
+        - '9'
+        note: 'Index 2 holds 9. That is the last item: length minus one.'
+      - line: 5
+        variables:
+          scores: '[10, 12, 9]'
+          i: 3
+        output:
+        - '10'
+        - '12'
+        - '9'
+        note: The counter passes the last index and moves to 3.
+      - line: 3
+        variables:
+          scores: '[10, 12, 9]'
+          i: 3
+        output:
+        - '10'
+        - '12'
+        - '9'
+        note: 3 is not less than 3, so the loop stops. It never asks for index 3, because 3 is the length
+          and not a position.
+      - line: 7
+        variables:
+          scores: '[10, 12, 9]'
+          i: 3
+        output:
+        - '10'
+        - '12'
+        - '9'
+        - done
+        note: The program continues after the loop and prints done.
 review_after_days: 3
 variants:
 - language: csharp
