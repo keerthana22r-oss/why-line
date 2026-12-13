@@ -31,6 +31,64 @@ terms:
 deep:
   href: variables.html
   label: Variables and values — the longer primer
+lab:
+  title: Step through two assignments
+  goal: Watch each line work out its right side first, then move the name to the new value.
+  adapters:
+    python:
+      code:
+      - points = 3
+      - points = points + 2
+      - points = points * 2
+      steps:
+      - line: 1
+        variables:
+          points: 3
+        note: The name points is attached to 3. Read it as points holds 3, not as an equation.
+      - line: 2
+        variables:
+          points: 3
+        note: The right side is worked out first, using the value the name holds now. 3 plus 2 is 5.
+      - line: 2
+        variables:
+          points: 5
+        note: Then the name moves to 5. The 3 was not edited; the name simply points somewhere else.
+      - line: 3
+        variables:
+          points: 5
+        note: The next line works out its right side too. 5 times 2 is 10.
+      - line: 3
+        variables:
+          points: 10
+        note: The name now holds 10. Swap the last two lines and the answer changes, because each line
+          reads the value the line above it left.
+    javascript:
+      code:
+      - let points = 3;
+      - points = points + 2;
+      - points = points * 2;
+      steps:
+      - line: 1
+        variables:
+          points: 3
+        note: The name points is attached to 3. Read it as points holds 3, not as an equation.
+      - line: 2
+        variables:
+          points: 3
+        note: The right side is worked out first, using the value the name holds now. 3 plus 2 is 5.
+      - line: 2
+        variables:
+          points: 5
+        note: Then the name moves to 5. The 3 was not edited; the name simply points somewhere else.
+      - line: 3
+        variables:
+          points: 5
+        note: The next line works out its right side too. 5 times 2 is 10.
+      - line: 3
+        variables:
+          points: 10
+        note: The name now holds 10. Swap the last two lines and the answer changes, because each line
+          reads the value the line above it left.
 review_after_days: 3
 variants:
 - language: csharp

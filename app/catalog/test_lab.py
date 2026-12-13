@@ -125,6 +125,31 @@ class LabTests(TestCase):
         response = self.client.get("/class/1/?lang=python")
         self.assertContains(response, "Step through one line")
 
+    def test_variables_lab_moves_the_name_one_line_at_a_time(self):
+        response = self.client.get("/class/2/lab/?lang=python&step=1")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Step 1 of 5")
+        self.assertContains(response, "points holds 3")
+
+        response = self.client.get("/class/2/lab/?lang=python&step=5")
+        self.assertContains(response, "Step 5 of 5")
+        self.assertContains(response, "The name now holds 10")
+        self.assertContains(response, "<dt>points</dt>", html=False)
+
+    def test_variables_lab_has_a_javascript_adapter(self):
+        response = self.client.get("/class/2/lab/?lang=javascript&step=2")
+        self.assertContains(response, "let points = 3;")
+        self.assertContains(response, "JavaScript code")
+
+    def test_variables_lab_falls_back_with_a_note(self):
+        response = self.client.get("/class/2/lab/?lang=java")
+        self.assertContains(response, "No Java adapter yet.")
+        self.assertContains(response, "Python code")
+
+    def test_class_two_links_to_its_lab(self):
+        response = self.client.get("/class/2/?lang=python")
+        self.assertContains(response, "Step through two assignments")
+
     def test_a_class_without_a_lab_returns_404(self):
         response = self.client.get("/class/5/lab/?lang=python")
         self.assertEqual(response.status_code, 404)

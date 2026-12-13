@@ -1,6 +1,6 @@
 # Keyboard pass on the app
 
-Run on 13 December 2026 against the Django app in `app/`, on all 12 pages it
+Run on 13 December 2026 against the Django app in `app/`, on all 13 pages it
 renders, at a desktop window. Each page was loaded fresh, then `Tab` was pressed
 until focus repeated a stop or left the document.
 
@@ -29,7 +29,8 @@ hint 2 of 3"; after a step, the step heading; after a submit, the feedback.
 | `/class/4/?lang=python` | 25 | "Skip to content" | 2 px on every stop |
 | `/class/5/?lang=python` | 23 | "Skip to content" | 2 px on every stop |
 | `/class/6/?lang=python` | 23 | "Skip to content" | 2 px on every stop |
-| `/class/1/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
+| `/class/1/lab/?lang=python` | 8 |
+| `/class/2/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
 | `/class/3/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
 | `/class/4/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
 | `/class/6/lab/?lang=python` | 8 | "Skip to content" | 2 px on every stop |
