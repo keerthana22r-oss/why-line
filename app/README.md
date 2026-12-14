@@ -130,6 +130,10 @@ them.
   a lab step or a check submit focus moves to the part that changed, so a `Tab`
   user keeps their place. A class page also has a link past its language list.
   The results are in [keyboard-pass.md](../docs/product/keyboard-pass.md).
+- Every code block is a focusable, named region, so a long line that scrolls
+  sideways is reachable from the keyboard. An axe scan of all 14 pages and the
+  three moved states reports no violation; see
+  [axe-scan.md](../docs/product/axe-scan.md).
 - `POST /api/attempts/` stores the answer with the explanation it showed, and
   returns 201.
 
@@ -165,7 +169,7 @@ tests run that check in a fresh process.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 63 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 64 tests: content, class check, hints, lab, progress, export, pages, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -181,5 +185,6 @@ class with no lab, for each of the six labs. The deploy tests start
 `check --deploy` in a new process with production variables, and with each
 required variable removed. The progress tests cover an empty history, a wrong answer in
 the queue, a correct answer due later, mastery turning solid, and a blocked
-prerequisite. The page tests cover one `h1`, the landmarks and the skip link on
-every page, and the focus target after each of the three navigations.
+prerequisite. The page tests cover one `h1`, the landmarks, the skip link and a focusable
+named code block on every page, and the focus target after each of the three
+navigations.

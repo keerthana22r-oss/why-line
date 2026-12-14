@@ -21,7 +21,7 @@
 
   <section class="stack" aria-labelledby="code-title">
     <h2 class="section-title" id="code-title">{{ adapter_language.name }} code</h2>
-    <pre class="code lab-code" aria-label="The code, with the current line marked"><code>{% for line in code_lines %}<span class="code-line{% if line.current %} code-line--current{% endif %}"{% if line.current %} aria-current="step"{% endif %}><span class="line-no" aria-hidden="true">{{ line.number }}</span>{{ line.text }}{% if not forloop.last %}
+    <pre class="code lab-code" tabindex="0" aria-label="The code, with the current line marked"><code>{% for line in code_lines %}<span class="code-line{% if line.current %} code-line--current{% endif %}"{% if line.current %} aria-current="step"{% endif %}><span class="line-no" aria-hidden="true">{{ line.number }}</span>{{ line.text }}{% if not forloop.last %}
 {% endif %}</span>{% endfor %}</code></pre>
   </section>
 
@@ -44,7 +44,7 @@
     {% if output %}
       <div class="stack">
         <h3 class="section-title">Output</h3>
-        <pre class="code"><code>{% for line in output %}{{ line }}
+        <pre class="code" tabindex="0" aria-label="Output"><code>{% for line in output %}{{ line }}
 {% endfor %}</code></pre>
       </div>
     {% endif %}

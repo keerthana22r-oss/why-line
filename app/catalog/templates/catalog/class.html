@@ -50,13 +50,13 @@
   {% if variant %}
     <section class="stack" aria-labelledby="code-title">
       <h2 class="section-title" id="code-title">{{ language.name }} sample</h2>
-      <pre class="code"><code>{{ variant.code_text }}</code></pre>
+      <pre class="code" tabindex="0" aria-label="{{ language.name }} sample"><code>{{ variant.code_text }}</code></pre>
       {% if variant.note %}<p class="caption muted">{{ variant.note }}</p>{% endif %}
     </section>
   {% elif fallback %}
     <section class="stack" aria-labelledby="code-title">
       <h2 class="section-title" id="code-title">Python sample (no {{ language.name }} sample for this class)</h2>
-      <pre class="code"><code>{{ fallback.code_text }}</code></pre>
+      <pre class="code" tabindex="0" aria-label="Python sample"><code>{{ fallback.code_text }}</code></pre>
       {% if fallback.note %}<p class="caption muted">{{ fallback.note }}</p>{% endif %}
     </section>
   {% endif %}
@@ -106,7 +106,7 @@
         <fieldset class="card pad stack">
           <legend class="legend">{{ question.prompt }}</legend>
           {% if question.code_text %}
-            <pre class="code"><code>{{ question.code_text }}</code></pre>
+            <pre class="code" tabindex="0" aria-label="Code for this question"><code>{{ question.code_text }}</code></pre>
           {% endif %}
           {% if question.hints or solution_note or solution_code %}
             <div class="hints" id="hints" tabindex="-1"{% if focus_hints %} data-focus{% endif %}>
@@ -125,7 +125,7 @@
                   {% if solution_revealed %}
                     <div class="callout callout--info">
                       <p class="callout__title">The solution</p>
-                      {% if solution_code %}<pre class="code"><code>{{ solution_code }}</code></pre>{% endif %}
+                      {% if solution_code %}<pre class="code" tabindex="0" aria-label="The solution code"><code>{{ solution_code }}</code></pre>{% endif %}
                       <p>{{ solution_note }}</p>
                     </div>
                   {% else %}

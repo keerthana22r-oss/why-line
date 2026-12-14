@@ -1,5 +1,6 @@
 """Every page: one h1, landmarks, a skip link, and a focus target after a move."""
 
+import re
 from io import StringIO
 
 from django.core.management import call_command
@@ -44,6 +45,14 @@ class PageLandmarkTests(TestCase):
         body = self.client.get("/class/4/?lang=python").content.decode()
         self.assertIn('<main id="main" class="wrap page" tabindex="-1">', body)
         self.assertIn("catalog/focus.js", body)
+
+    def test_every_code_block_can_take_focus_and_has_a_name(self):
+        for path in PAGES:
+            body = self.client.get(path).content.decode()
+            blocks = re.findall(r'<pre class="code[^"]*"[^>]*>', body)
+            for block in blocks:
+                self.assertIn('tabindex="0"', block, f"{path}: {block}")
+                self.assertIn("aria-label=", block, f"{path}: {block}")
 
     def test_the_language_list_can_be_skipped(self):
         for number in range(1, 7):
