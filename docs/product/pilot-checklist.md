@@ -19,6 +19,8 @@ opinion.
 | Keyboard-only completion | `Tab` through every page; focus follows the hint, the feedback and the lab step ([keyboard-pass.md](keyboard-pass.md)) | Done, and the five problems it found are fixed |
 | axe scan | no serious or critical findings on every page ([axe-scan.md](axe-scan.md)) | Done: 0 violations on 14 pages and the three moved states; one serious finding fixed |
 | 320 px and 360 px | no horizontal overflow on every page ([width-sweep.md](width-sweep.md)) | Done: 14 pages at both widths |
+| Pre/post instrument | five reasoning questions in two forms, covering all six classes ([pre-post.md](pre-post.md)) | Done: two forms, answer key and marking table |
+| Consent text | one page, read aloud, with a way to stop and a way to delete ([consent.md](consent.md)) | Done, but the name and address are still to fill in |
 | Screen reader read-through | one class, one lab, one wrong answer | Not possible in this environment |
 
 ## 2. Pilot deploy
@@ -41,9 +43,10 @@ The shape comes from decisions.md #5: 15 learners, 3 countries, a pre/post
 inventory and a written report.
 
 - 15 learners, three countries, beginner level, one language each.
-- Pre-test: five reasoning questions from the six classes, unseen before.
+- Pre-test: five reasoning questions from the six classes, unseen before
+  ([pre-post.md](pre-post.md)).
 - Sessions: two per learner, a week apart, on their own device.
-- Post-test: the same five questions, new wording.
+- Post-test: the same five questions, new wording ([pre-post.md](pre-post.md)).
 - Observe the first session of three learners; note where they stop and why.
 - Ask one question after the second session: "what did you learn that you
   could not explain before?" The answer is the product claim, so record it
@@ -61,7 +64,7 @@ Each item is done when its evidence exists, as in the table above.
 |---|---|---|
 | Copy edit of all six classes with one outside reader | the tutor voice is the product | the reader's notes are closed, lint still 0/0 |
 | Host config, static files, first deploy | M6 deploy gate | `check --deploy` clean on the host, pages load over https |
-| Pre/post instrument and consent text | M6 pilot gate | five questions in both forms, consent text saved |
+| Consent: the two contact fields | the pilot cannot start without a way to ask for deletion | [consent.md](consent.md) names a person and an address |
 | Pilot run and report | M6 | the report answers the success signal |
 
 A full spaced-repetition model, accounts, Postgres and more languages are

@@ -23,7 +23,9 @@ This repository holds the research and planning artefacts that should exist *bef
 | **[PRD.md](docs/product/PRD.md)** | **Phase 2 product definition:** four learner journeys, the shared lesson page, the onboarding diagnostic, functional requirements and release criteria |
 | **[decisions.md](docs/product/decisions.md)** | **Phase 2 sign-off:** the five open decisions, answered, with what each one fixes |
 | **[content-schema.md](docs/product/content-schema.md)** | **Final content schema:** concept, variant, question, misconception, tables and API — the contract M1 is built on |
-| **[pilot-checklist.md](docs/product/pilot-checklist.md)** | **M6 gate:** what must pass before the pilot, the study protocol, and the open work with estimates |
+| **[pilot-checklist.md](docs/product/pilot-checklist.md)** | **M6 gate:** what must pass before the pilot, the study protocol, and the open work with evidence for each item |
+| **[pre-post.md](docs/product/pre-post.md)** | **Pilot instrument:** five reasoning questions in two forms, the answer key and what each wrong answer shows |
+| **[consent.md](docs/product/consent.md)** | **Pilot consent:** one page, read aloud, with the way to stop and the way to delete |
 | **[design-system.md](docs/design/design-system.md)** | **Design system:** tokens, measured contrast, typography, components, patterns, accessibility contract |
 | **[core-screens.md](docs/design/core-screens.md)** | **Implementation spec for the core screens**, with wireframes, states, keyboard behaviour, acceptance criteria, the concept primer and stored-progress rules |
 | **[app/](app/README.md)** | **M1 application skeleton:** Django + DRF, content models, the importer that reads the content YAML, and the first database-rendered class page |
