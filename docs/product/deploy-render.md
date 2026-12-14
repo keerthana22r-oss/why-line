@@ -80,26 +80,60 @@ the password.
 
 In the Render Dashboard: **New → Blueprint**, pick the repository, and apply
 the file it finds. Render creates the service, the disk and the secret.
+
 ### 3. Watch the first build
 
 Wait for the first build and start. The log should show the migration, then
-   `imported 6 concepts, 102 variants, 30 questions, 120 options`, then
-   `collectstatic`, then `Listening at: http://0.0.0.0:…`.
+`imported 6 concepts, 102 variants, 30 questions, 120 options`, then
+`collectstatic`, then `Listening at: http://0.0.0.0:…`.
+
 ### 4. Check the public URL
 
-Run these against the public URL, and record the results in
-[deploy-run.md](deploy-run.md):
+Replace `NAME` and run these in bash. The `Origin` and `Referer` headers must
+carry `https`, because the host terminates TLS and passes the scheme to the
+app. The csrf cookie is sent by value, because it is marked `Secure`.
 
 ```bash
-curl -sI https://NAME.onrender.com/ | head -1        # 200
-curl -sI http://NAME.onrender.com/ | head -1         # 301 to https
-curl -s -o /dev/null -w '%{http_code}\n' https://NAME.onrender.com/class/1/?lang=python
+HOST=https://NAME.onrender.com
+JAR=$(mktemp)
+
+# 1. Page over https, with the security headers. Expect 200 and HSTS.
+curl -sI "$HOST/" | grep -iE '^(HTTP|strict-transport-security)'
+
+# 2. Plain http moves to https. Expect 301 and a Location with https.
+curl -sI "${HOST/https:/http:}/" | grep -iE '^(HTTP|location)'
+
+# 3. A hashed static file is served by the app. Expect 200, text/css.
+CSS=$(curl -s "$HOST/" | grep -o '/static/[^"]*\.css' | head -1)
+curl -sI "$HOST$CSS" | grep -iE '^(HTTP|content-type)'
+
+# 4. One answer is accepted and the feedback comes back.
+#    Expect 200 and opt--chosen.
+PAGE='/class/1/?lang=python'
+curl -s -c "$JAR" "$HOST$PAGE" -o /tmp/page.html
+TOKEN=$(sed -n 's/.*name="csrfmiddlewaretoken" value="\([^"]*\)".*/\1/p' /tmp/page.html | head -1)
+COOKIE=$(awk '$6 == "csrftoken" {print $7}' "$JAR")
+curl -s -o /tmp/submit.html -w '%{http_code}\n' \
+  -H "Origin: $HOST" -H "Referer: $HOST$PAGE" -b "csrftoken=$COOKIE" \
+  --data-urlencode "csrfmiddlewaretoken=$TOKEN" -d 'choice=1' "$HOST$PAGE"
+grep -o 'opt--chosen' /tmp/submit.html | head -1
 ```
 
-### 5. Prove the disk works
+These commands were run on this machine against the local production run
+(port 3011, with the proxy header and a matching `https` origin). The answer
+came back 200 with `opt--chosen`, and the log got a new `answer date=…` line.
+The TLS handshake and the host's own redirect are what only a real host proves.
 
-Submit one answer in a browser, then use **Manual Deploy → Restart** and check
-that `/progress/` still shows it.
+Record the results in the table in [deploy-run.md](deploy-run.md).
+
+### 5. Prove the disk works, and the log line
+
+Open **Logs** in the dashboard and look for the `answer date=…` line from step
+4. It names the class, the question, the choice, `correct=0|1` and the mastery
+state, and no score.
+
+Then use **Manual Deploy → Restart**, and check that `/progress/` still shows
+the answer. The restart imports the content again; the answer must stay.
 
 ### 6. Close the gate
 

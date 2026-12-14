@@ -76,8 +76,11 @@ steps. In short:
    the secret, mounts a disk at `/var/data`, puts the database there and runs
    `deploy/start.sh`. The host list and the CSRF origins come from Render's own
    variables.
-3. Run this file's table again against the public URL, then mark the gate in
-   [pilot-checklist.md](pilot-checklist.md) as done.
+3. Run this file's table again against the public URL and check the log line,
+   then mark the gate in [pilot-checklist.md](pilot-checklist.md) as done.
+   [deploy-render.md](deploy-render.md) step 4 holds the commands for the table,
+   run against the local production run and confirmed to return 200 with the
+   feedback and a new `answer date=…` line.
 
 Until step 5 passes, the checklist row stays open: a local run is evidence the
 configuration works, not evidence that the pilot site is live.
