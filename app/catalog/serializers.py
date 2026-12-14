@@ -88,7 +88,7 @@ class AttemptSerializer(serializers.Serializer):
             },
         )
         # This path saves no mastery state, so the line says none.
-        log_answer(attempt, source="api")
+        log_answer(attempt, "none")
         return attempt
 
 

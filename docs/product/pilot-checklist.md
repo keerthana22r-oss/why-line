@@ -47,7 +47,7 @@ opinion.
   (`catalog/answer_log.py`), which the `LOGGING` setting sends to the host log:
 
   ```
-  answer learner=<key> class=<slug> question=<id> language=<id|none> choice=<choice> correct=0|1 unsure=0|1 hints=<n> mastery=<state|none> source=web|api
+  answer date=<YYYY-MM-DD> learner=<key> class=<slug> question=<id> language=<id|none> choice=<choice> correct=0|1 mastery=<state|none>
   ```
 
   The line holds the device key, not a name, and no score. A submit with no

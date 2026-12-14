@@ -244,7 +244,7 @@ def _record_answer(request, concept, language, question, options, choice, learne
         state.state = "shaky"
         state.confidence = "low"
     state.save()
-    log_answer(attempt, source="web", mastery=state.state)
+    log_answer(attempt, state.state)
 
     if unsure:
         tone, title = "info", "You are not sure yet."

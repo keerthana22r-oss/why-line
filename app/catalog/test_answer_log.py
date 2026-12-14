@@ -36,18 +36,19 @@ class AnswerLogTests(TestCase):
         self.assertIn("answer ", line)
         self.assertNotIn("\n", line)
 
+        attempt = models.Attempt.objects.get()
+        question = models.Question.objects.get(concept=concept, language="typescript")
         parsed = fields(line)
+        self.assertEqual(parsed["date"], attempt.created_at.date().isoformat())
+        self.assertEqual(parsed["learner"], attempt.learner_key)
+        self.assertEqual(len(parsed["learner"]), 32)
         self.assertEqual(parsed["class"], concept.slug)
-        self.assertEqual(parsed["question"], str(models.Question.objects.get(concept=concept, language="typescript").pk))
+        self.assertEqual(parsed["question"], str(question.pk))
         self.assertEqual(parsed["language"], "typescript")
         self.assertEqual(parsed["choice"], "1")
         self.assertEqual(parsed["correct"], "0")
-        self.assertEqual(parsed["unsure"], "0")
-        self.assertEqual(parsed["hints"], "0")
         self.assertEqual(parsed["mastery"], "shaky")
-        self.assertEqual(parsed["source"], "web")
-        self.assertEqual(len(parsed["learner"]), 32)
-        self.assertEqual(parsed["learner"], models.Attempt.objects.get().learner_key)
+        self.assertEqual(len(parsed), 8)
 
     def test_a_correct_answer_says_so_and_names_the_mastery_state(self):
         with self.assertLogs("whyline.answers", level="INFO") as logs:
@@ -79,14 +80,15 @@ class AnswerLogTests(TestCase):
                 "/api/attempts/",
                 {
                     "question": question.pk,
-                    "learner_key": "abc123",
+                    # A key with a space and a newline must not break the line.
+                    "learner_key": "abc 123\nforged",
                     "choice": "1",
                     "language": "typescript",
                 },
             )
 
         self.assertIn(response.status_code, (200, 201))
+        self.assertEqual(len(logs.records), 1)
         parsed = fields(logs.output[0])
-        self.assertEqual(parsed["source"], "api")
         self.assertEqual(parsed["mastery"], "none")
-        self.assertEqual(parsed["learner"], "abc123")
+        self.assertEqual(parsed["learner"], "abc_123_forged")

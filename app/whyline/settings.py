@@ -170,17 +170,13 @@ STATICFILES_DIRS = [REPO / "prototype" / "assets"]
 # Authored content lives in git; the database is rebuilt from it.
 CONTENT_DIR = REPO / "content"
 
-# One line per saved answer, so the pilot can join the pre/post questions to
-# mastery from the host log. The line is plain text through a stream handler,
-# which writes to stderr; every host keeps both streams. It holds the device key
-# and no score. See catalog/answer_log.py.
+# One line per saved answer, from catalog/answer_log.py. The stream handler
+# writes to stderr, which every host keeps with stdout; no formatter, so the
+# line is exactly the message.
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "formatters": {"plain": {"format": "%(message)s"}},
-    "handlers": {
-        "console": {"class": "logging.StreamHandler", "formatter": "plain"},
-    },
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {
         "whyline.answers": {
             "handlers": ["console"],
