@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from . import models
+from .answer_log import log_answer
 
 
 class OptionSerializer(serializers.ModelSerializer):
@@ -72,7 +73,7 @@ class AttemptSerializer(serializers.Serializer):
         option = None
         if choice != "unsure":
             option = next(o for o in question.options.all() if str(o.position) == choice)
-        return models.Attempt.objects.create(
+        attempt = models.Attempt.objects.create(
             question=question,
             learner_key=validated["learner_key"],
             language=validated.get("language"),
@@ -86,6 +87,9 @@ class AttemptSerializer(serializers.Serializer):
                 "takeaway": question.takeaway,
             },
         )
+        # This path saves no mastery state, so the line says none.
+        log_answer(attempt, source="api")
+        return attempt
 
 
 class AttemptResultSerializer(serializers.ModelSerializer):

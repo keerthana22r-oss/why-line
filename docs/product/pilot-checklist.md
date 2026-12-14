@@ -12,12 +12,13 @@ opinion.
 | Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
 | Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 72 tests, all pass | Done |
+| App tests | `manage.py test catalog` — 77 tests, all pass | Done |
 | Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
 | Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
 | Static files in production | the app serves its own hashed static files with no second web server (`catalog/test_deploy.py`) | Done: 175 files collected, 4 fetched with 200 in the production run ([deploy-run.md](deploy-run.md)) |
 | Render config | `render.yaml` matches the app: start command, plan, disk, secret ([deploy-render.md](deploy-render.md)) | Done, and a test fails when the two drift (`catalog/test_deploy.py`) |
 | Saved answers survive a restart | import the content again; the answers and mastery states stay | Done: [deploy-render.md](deploy-render.md) records the check, and `catalog/tests.py` holds it |
+| Answer log | one `answer ...` line per saved answer, and none for a rejected submit (`catalog/test_answer_log.py`) | Done: 5 tests |
 | Pages over https on a real host | the host's public URL answers `GET /` with 200, and http redirects to https ([deploy-run.md](deploy-run.md)) | Not done: needs the repo on a Git provider and a Render account |
 | Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 14 pages |
 | Keyboard-only completion | `Tab` through every page; focus follows the hint, the feedback and the lab step ([keyboard-pass.md](keyboard-pass.md)) | Done, and the five problems it found are fixed |
@@ -42,8 +43,15 @@ opinion.
 - Keep SQLite for the pilot: decisions.md #5 keeps it private and small; move
   to Postgres only after it.
 - Log one line per answer, so the pre/post result can be joined to mastery.
-  Not built yet: an `Attempt` row exists per answer, but no log line is
-  written.
+  Each saved answer writes one line through the `whyline.answers` logger
+  (`catalog/answer_log.py`), which the `LOGGING` setting sends to the host log:
+
+  ```
+  answer learner=<key> class=<slug> question=<id> language=<id|none> choice=<choice> correct=0|1 unsure=0|1 hints=<n> mastery=<state|none> source=web|api
+  ```
+
+  The line holds the device key, not a name, and no score. A submit with no
+  choice, or the same answer twice on one day, writes nothing.
 
 ## 3. Study protocol
 

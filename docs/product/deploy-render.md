@@ -42,7 +42,7 @@ and a database on a folder that stands in for the disk:
 | Answer submit with CSRF enforced, from the Render origin | 200 with the feedback region; no token gives 403 |
 | Database file | Written to `WHYLINE_DB_PATH` |
 | Restart, which imports the content again | The saved answer and the mastery state are still there; no duplicated concept or question |
-| `manage.py test catalog` | 72 tests pass |
+| `manage.py test catalog` | 77 tests pass, including the answer log |
 
 The restart check found a real fault, now fixed: the import replaced every
 question, and a saved answer was deleted with the question it pointed at. A

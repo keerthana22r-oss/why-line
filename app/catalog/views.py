@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from . import models
+from .answer_log import log_answer
 
 DEFAULT_LANGUAGE = "python"
 LEARNER_COOKIE = "whyline-learner"
@@ -243,6 +244,7 @@ def _record_answer(request, concept, language, question, options, choice, learne
         state.state = "shaky"
         state.confidence = "low"
     state.save()
+    log_answer(attempt, source="web", mastery=state.state)
 
     if unsure:
         tone, title = "info", "You are not sure yet."

@@ -204,7 +204,7 @@ checks it.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 72 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 77 tests: content, class check, hints, lab, progress, export, pages, deploy, answer log
 .venv/bin/python manage.py build_curriculum --check
 ```
 
