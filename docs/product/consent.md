@@ -67,7 +67,14 @@ nothing else: you can still use the app.
 - Read the text aloud. Do not summarise it into a shorter yes.
 - Record the answer and the date on the learner's sheet, not in the app.
 - A learner under 18 needs a parent or guardian to hear the same text and agree.
+- Send one test email to brevilolabs@gmail.com before the first session, and
+  open the reply. If the message bounces or no one answers, do not start: the
+  text promises a way to ask for deletion, so the address must work.
 - If a learner asks to delete their answers, the `Attempt` rows for their
   device key are the record to remove; the export at `/progress/export.json`
   shows exactly what that device holds.
-- Keep the sheets in one place, and destroy them when the report is written.
+- Log each deletion request in one place: the date it came, the device key, and
+  the day the deletion was done. Seven days is the promise in the text, so the
+  log shows whether it was kept.
+- Keep the sheets and the deletion log in one place, and destroy them when the
+  report is written.
