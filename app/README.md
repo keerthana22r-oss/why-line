@@ -152,6 +152,7 @@ refuses to start if the secret or the host list is missing:
 | `WHYLINE_HSTS_SECONDS` | `3600` when not debug | `0` in development |
 | `WHYLINE_HSTS_PRELOAD` | on when not debug | Only adds the header, not a browser submission |
 | `WHYLINE_STATIC_ROOT` | `app/staticfiles` | Where `collectstatic` writes |
+| `WHYLINE_DB_PATH` | `app/db.sqlite3` | The SQLite file; a host puts it on its disk |
 | `WHYLINE_PORT` | `8000` | The port gunicorn listens on |
 | `WHYLINE_WORKERS` | `2` | gunicorn worker count |
 
@@ -174,14 +175,28 @@ plain storage and reads the files where they sit. A container host can use the
 No second web server, no Postgres, no CDN. The local production run and its
 results are in [deploy-run.md](../docs/product/deploy-run.md).
 
+### Render
+
+[render.yaml](../render.yaml) is the host config: one paid web service, a 1 GB
+disk at `/var/data` for the database, a generated secret and `WHYLINE_DEBUG=0`.
+Render sets `RENDER_EXTERNAL_HOSTNAME` and `RENDER_EXTERNAL_URL`, and the app
+fills the host list and the CSRF origins from them, so the file names no domain.
+The start, cost, limits and the remaining account steps are in
+[deploy-render.md](../docs/product/deploy-render.md).
+
+A restart imports the content again. A question keeps its row across that
+import, so a saved answer and its mastery state survive; `catalog/tests.py`
+checks it.
+
 ## Not built yet (on purpose)
 
 - No accounts: `learner_key` comes from the `whyline-learner` cookie for now.
 - Only two adapters (Python, JavaScript); every other language gets the labelled
   Python trace.
 - The review queue uses a simple date rule, not a full spaced-repetition model.
-- No deployment to a public host yet: the start script, the container recipe and
-the static serving are tested locally, but no domain serves the pilot.
+- No deployment to a public host yet: the Render Blueprint, the start script, the
+  container recipe and the static serving are tested locally, but no domain
+  serves the pilot.
 - No Postgres yet.
 
 ## Checks run
@@ -189,7 +204,7 @@ the static serving are tested locally, but no domain serves the pilot.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 67 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 72 tests: content, class check, hints, lab, progress, export, pages, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 

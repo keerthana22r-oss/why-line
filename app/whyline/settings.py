@@ -12,6 +12,10 @@ when the secret or the hosts are missing:
     WHYLINE_HSTS_SECONDS=3600                              # optional
     WHYLINE_HSTS_PRELOAD=0                                 # optional, on by default
     WHYLINE_STATIC_ROOT=/app/app/staticfiles               # optional
+    WHYLINE_DB_PATH=/var/data/whyline.sqlite3              # optional
+
+On Render, RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL fill the host list
+and the CSRF origins, so the Blueprint does not name a domain.
 
 `python manage.py check --deploy` must pass with that environment set.
 
@@ -51,15 +55,25 @@ SECRET_KEY = os.environ.get("WHYLINE_SECRET_KEY") or (
 if not SECRET_KEY:
     raise ImproperlyConfigured("Set WHYLINE_SECRET_KEY when WHYLINE_DEBUG is 0.")
 
-ALLOWED_HOSTS = _list("WHYLINE_ALLOWED_HOSTS", ["*"] if DEBUG else [])
+# Render sets the public host and URL for every web service. They fill the host
+# list and the CSRF origins, so the host config names no domain of its own.
+RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+RENDER_URL = os.environ.get("RENDER_EXTERNAL_URL", "").strip()
+
+ALLOWED_HOSTS = _list(
+    "WHYLINE_ALLOWED_HOSTS",
+    [RENDER_HOST] if RENDER_HOST else (["*"] if DEBUG else []),
+)
 if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("Set WHYLINE_ALLOWED_HOSTS when WHYLINE_DEBUG is 0.")
 
-# The preview proxy serves the app from its own host in development. Production
+# The preview proxy serves the app from its own host in development. A real host
 # names its own origins; without them Django rejects every form POST.
 CSRF_TRUSTED_ORIGINS = _list(
     "WHYLINE_CSRF_TRUSTED_ORIGINS",
-    ["https://*.freebuff.site", "https://*.agent37.app"] if DEBUG else [],
+    [RENDER_URL] if RENDER_URL else (
+        ["https://*.freebuff.site", "https://*.agent37.app"] if DEBUG else []
+    ),
 )
 
 # TLS ends at the proxy, so the request arrives as http with this header set.
@@ -117,10 +131,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "whyline.wsgi.application"
 
+# A host puts the database on its persistent disk; development keeps it next to
+# the code. One file, so the pilot needs no database server.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": Path(os.environ.get("WHYLINE_DB_PATH") or BASE_DIR / "db.sqlite3"),
     }
 }
 

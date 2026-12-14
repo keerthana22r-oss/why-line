@@ -207,7 +207,14 @@ def apply_concept(data, misconceptions: dict) -> dict:
         },
     )
     concept.variants.all().delete()
-    concept.questions.all().delete()
+
+    # A question keeps its row across an import, because a saved answer points
+    # at it. Variants hold no learner data, so they can be replaced.
+    existing = {
+        (question.kind, question.language_id or ""): question
+        for question in concept.questions.all()
+    }
+    kept = set()
 
     variants = 0
     for variant in data.get("variants") or []:
@@ -234,22 +241,25 @@ def apply_concept(data, misconceptions: dict) -> dict:
                 raise ValueError(f"{data['slug']}: unknown question language {data_question['language']!r}")
         unsure = data_question.get("unsure") or {}
         solution = data_question.get("solution") or {}
-        question = models.Question.objects.create(
-            concept=concept,
-            language=language,
-            kind=data_question.get("kind", "base"),
-            answer_type=data_question.get("answer_type", "multiple_choice"),
-            prompt=data_question.get("prompt", ""),
-            code=data_question.get("code") or [],
-            note=data_question.get("note", ""),
-            unsure_label=unsure.get("label", ""),
-            unsure_blocks=unsure.get("blocks") or [],
-            hints=data_question.get("hints") or [],
-            solution_code=solution.get("code") or [],
-            solution_note=solution.get("note", ""),
-            takeaway=data_question.get("takeaway", ""),
-            reasoning_only=bool(data_question.get("reasoning_only")),
-        )
+        kind = data_question.get("kind", "base")
+        natural = (kind, language.id if language else "")
+        question = existing.get(natural) or models.Question(concept=concept, kind=kind, language=language)
+        question.answer_type = data_question.get("answer_type", "multiple_choice")
+        question.prompt = data_question.get("prompt", "")
+        question.code = data_question.get("code") or []
+        question.note = data_question.get("note", "")
+        question.unsure_label = unsure.get("label", "")
+        question.unsure_blocks = unsure.get("blocks") or []
+        question.hints = data_question.get("hints") or []
+        question.solution_code = solution.get("code") or []
+        question.solution_note = solution.get("note", "")
+        question.takeaway = data_question.get("takeaway", "")
+        question.reasoning_only = bool(data_question.get("reasoning_only"))
+        question.save()
+        kept.add(natural)
+        # Options carry no learner data: an answer records the position, so a
+        # replaced option at the same position still means the same choice.
+        question.options.all().delete()
         questions += 1
         for position, option in enumerate(data_question.get("options") or []):
             key = option.get("misconception")
@@ -263,6 +273,16 @@ def apply_concept(data, misconceptions: dict) -> dict:
                 misconception=misconceptions.get(key) if key else None,
             )
             options += 1
+
+    # A question the YAML no longer holds goes, unless a saved answer points at
+    # it: losing one question is better than losing the learner's answers, and
+    # the attempt keeps its own copy of the feedback it showed.
+    for natural, question in existing.items():
+        if natural in kept:
+            continue
+        if question.attempts.exists():
+            continue
+        question.delete()
 
     return {"concepts": 1, "variants": variants, "questions": questions, "options": options}
 

@@ -12,11 +12,13 @@ opinion.
 | Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
 | Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 67 tests, all pass | Done |
+| App tests | `manage.py test catalog` — 72 tests, all pass | Done |
 | Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
 | Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
 | Static files in production | the app serves its own hashed static files with no second web server (`catalog/test_deploy.py`) | Done: 175 files collected, 4 fetched with 200 in the production run ([deploy-run.md](deploy-run.md)) |
-| Pages over https on a real host | the host's public URL answers `GET /` with 200, and http redirects to https ([deploy-run.md](deploy-run.md)) | Not done: the production run is local, and no host account exists |
+| Render config | `render.yaml` matches the app: start command, plan, disk, secret ([deploy-render.md](deploy-render.md)) | Done, and a test fails when the two drift (`catalog/test_deploy.py`) |
+| Saved answers survive a restart | import the content again; the answers and mastery states stay | Done: [deploy-render.md](deploy-render.md) records the check, and `catalog/tests.py` holds it |
+| Pages over https on a real host | the host's public URL answers `GET /` with 200, and http redirects to https ([deploy-run.md](deploy-run.md)) | Not done: needs the repo on a Git provider and a Render account |
 | Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 14 pages |
 | Keyboard-only completion | `Tab` through every page; focus follows the hint, the feedback and the lab step ([keyboard-pass.md](keyboard-pass.md)) | Done, and the five problems it found are fixed |
 | axe scan | no serious or critical findings on every page ([axe-scan.md](axe-scan.md)) | Done: 0 violations on 14 pages and the three moved states; one serious finding fixed |
@@ -27,8 +29,10 @@ opinion.
 
 ## 2. Pilot deploy
 
-- Host the app with a real secret, host list, CSRF origins and HTTPS redirect;
-  the variable table is in [app/README.md](../../app/README.md).
+- The host is Render: [render.yaml](../../render.yaml) builds one service with
+  a disk, a generated secret and production settings, and the app takes the host
+  list from Render's own variables. The steps and the open points are in
+  [deploy-render.md](deploy-render.md).
 - Static files need no second web server: `deploy/start.sh` runs
   `collectstatic` and the app serves the hashed files through WhiteNoise
   (`WHYLINE_STATIC_ROOT`, default `app/staticfiles`). The same script runs
@@ -67,7 +71,7 @@ Each item is done when its evidence exists, as in the table above.
 | Item | Why it matters | Done when |
 |---|---|---|
 | Copy edit of all six classes with one outside reader | the tutor voice is the product | the reader's notes are closed, lint still 0/0 |
-| First deploy on a real host | M6 deploy gate | the [deploy-run.md](deploy-run.md) table passes against the public https URL; the config, the static serving and the local production run are done |
+| Push the repo, apply the Blueprint, first deploy | M6 deploy gate | the [deploy-run.md](deploy-run.md) table passes against the public https URL; the Render config, the static serving, the restart check and the local production run are done |
 | Consent: the two contact fields | the pilot cannot start without a way to ask for deletion | [consent.md](consent.md) names a person and an address |
 | Pilot run and report | M6 | the report answers the success signal |
 

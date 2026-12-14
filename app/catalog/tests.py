@@ -8,6 +8,7 @@ from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 
+from catalog import models
 from catalog.management.commands.lint_content import non_text
 
 
@@ -31,6 +32,33 @@ class ContentRoundTripTests(TestCase):
 
     def test_prototype_curriculum_is_generated_from_yaml(self):
         call_command("build_curriculum", check=True, stdout=StringIO())
+
+
+class ImportKeepsLearnerDataTests(TestCase):
+    """A restart imports the content again. It must not erase saved answers."""
+
+    def test_a_saved_answer_survives_a_second_import(self):
+        out = StringIO()
+        call_command("import_content", stdout=out)
+        self.client.post("/class/6/?lang=typescript", {"choice": "1"})
+        attempt = models.Attempt.objects.get()
+        question = attempt.question
+        state = models.ConceptState.objects.get()
+        questions = models.Question.objects.count()
+
+        call_command("import_content", stdout=out)
+
+        self.assertEqual(models.Attempt.objects.count(), 1)
+        self.assertEqual(models.Attempt.objects.get().question_id, question.pk)
+        self.assertEqual(models.ConceptState.objects.get().pk, state.pk)
+        self.assertEqual(models.Question.objects.count(), questions)
+
+    def test_an_import_does_not_duplicate_the_catalog(self):
+        out = StringIO()
+        call_command("import_content", stdout=out)
+        before = models.Question.objects.count(), models.Option.objects.count()
+        call_command("import_content", stdout=out)
+        self.assertEqual((models.Question.objects.count(), models.Option.objects.count()), before)
 
 
 class CodeTextRuleTests(TestCase):

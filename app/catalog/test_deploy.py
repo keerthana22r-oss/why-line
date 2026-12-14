@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+import yaml
+
 from django.test import SimpleTestCase
 
 APP_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -23,7 +25,11 @@ PRODUCTION = {
 
 
 def clean_env(overrides: dict) -> dict:
-    env = {key: value for key, value in os.environ.items() if not key.startswith("WHYLINE_")}
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("WHYLINE_", "RENDER_"))
+    }
     env.update(overrides)
     return env
 
@@ -98,6 +104,57 @@ class DeployCheckTests(SimpleTestCase):
                 "whitenoise.storage.CompressedManifestStaticFilesStorage",
                 "True",
             ],
+        )
+
+    def test_render_names_the_host_and_the_csrf_origin(self):
+        # The Blueprint sets no domain: Render's own variables fill both, so the
+        # app starts and the deploy check passes without WHYLINE_ALLOWED_HOSTS.
+        env = dict(PRODUCTION)
+        del env["WHYLINE_ALLOWED_HOSTS"]
+        del env["WHYLINE_CSRF_TRUSTED_ORIGINS"]
+        env["RENDER_EXTERNAL_HOSTNAME"] = "whyline.onrender.com"
+        env["RENDER_EXTERNAL_URL"] = "https://whyline.onrender.com"
+
+        result = run_check(env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        read = (
+            "from django.conf import settings as s; "
+            "print('MARK', s.ALLOWED_HOSTS); print('MARK', s.CSRF_TRUSTED_ORIGINS)"
+        )
+        result = run_manage(env, "shell", "-c", read)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            marked(result.stdout),
+            ["['whyline.onrender.com']", "['https://whyline.onrender.com']"],
+        )
+
+    def test_the_database_path_comes_from_the_environment(self):
+        read = "from django.conf import settings as s; print('MARK', s.DATABASES['default']['NAME'])"
+        env = dict(PRODUCTION)
+        env["WHYLINE_DB_PATH"] = "/var/data/whyline.sqlite3"
+        result = run_manage(env, "shell", "-c", read)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(marked(result.stdout), ["/var/data/whyline.sqlite3"])
+
+    def test_the_blueprint_matches_the_app(self):
+        # A guard against drift: the Blueprint's start command must exist, and
+        # the database must sit on the disk the Blueprint mounts.
+        blueprint = pathlib.Path(APP_DIR.parent / "render.yaml")
+        spec = yaml.safe_load(blueprint.read_text())
+        (service,) = spec["services"]
+        self.assertEqual(service["type"], "web")
+        self.assertEqual(service["runtime"], "python")
+
+        script = service["startCommand"].split()[-1]
+        self.assertTrue((APP_DIR.parent / script).exists(), script)
+
+        env = {item["key"]: item.get("value") for item in service["envVars"]}
+        self.assertEqual(env["WHYLINE_DEBUG"], "0")
+        self.assertIn("WHYLINE_SECRET_KEY", [item["key"] for item in service["envVars"]])
+        mount = service["disk"]["mountPath"].rstrip("/")
+        self.assertTrue(
+            env["WHYLINE_DB_PATH"].startswith(mount + "/"), env["WHYLINE_DB_PATH"]
         )
 
     def test_development_keeps_the_plain_static_storage(self):

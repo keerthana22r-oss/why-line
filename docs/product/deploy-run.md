@@ -68,15 +68,15 @@ serve an old stylesheet from a cache.
 
 ## What a host must do (not done)
 
-1. Put the code on a host that runs a container or a Python process, and give it
-   a domain with TLS.
-2. Set `WHYLINE_DEBUG=0`, `WHYLINE_SECRET_KEY` (a long random value),
-   `WHYLINE_ALLOWED_HOSTS` (the domain) and `WHYLINE_CSRF_TRUSTED_ORIGINS`
-   (`https://` plus the domain).
-3. Run `deploy/start.sh`, or the `Dockerfile` with the same variables.
-4. Keep `app/db.sqlite3` on a volume that survives a release, or accept one
-   release for the whole pilot.
-5. Run this file's table again against the public URL, then mark the gate in
+The host is Render; [deploy-render.md](deploy-render.md) holds the config and the
+steps. In short:
+
+1. Push the repo to a Git provider the host can read.
+2. Apply [render.yaml](../../render.yaml). It sets `WHYLINE_DEBUG=0`, generates
+   the secret, mounts a disk at `/var/data`, puts the database there and runs
+   `deploy/start.sh`. The host list and the CSRF origins come from Render's own
+   variables.
+3. Run this file's table again against the public URL, then mark the gate in
    [pilot-checklist.md](pilot-checklist.md) as done.
 
 Until step 5 passes, the checklist row stays open: a local run is evidence the
