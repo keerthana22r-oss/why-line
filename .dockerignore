@@ -1,8 +1,12 @@
 app/.venv
 app/db.sqlite3
+*.sqlite3
 app/staticfiles
 app/**/__pycache__
 **/__pycache__
+# A real environment file must never be baked into an image.
+.env
+.env.*
 .git
 artifacts
 tmp

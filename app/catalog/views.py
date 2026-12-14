@@ -1,6 +1,7 @@
 """Server-rendered pages. M3 makes the class check save an attempt and update mastery."""
 
 import json
+import re
 import uuid
 from datetime import timedelta
 
@@ -14,6 +15,9 @@ from .answer_log import log_answer
 DEFAULT_LANGUAGE = "python"
 LEARNER_COOKIE = "whyline-learner"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365
+# A key we made: 32 hex characters. A cookie we did not make is not trusted,
+# so a hand-typed value cannot name another device or reach the log.
+LEARNER_KEY = re.compile(r"^[0-9a-f]{32}$")
 
 
 def _language(request):
@@ -28,7 +32,10 @@ def _language(request):
 
 def _learner_key(request):
     """A device key until accounts arrive. The client gets it as a cookie."""
-    return request.COOKIES.get(LEARNER_COOKIE) or uuid.uuid4().hex
+    saved = request.COOKIES.get(LEARNER_COOKIE, "")
+    if LEARNER_KEY.match(saved):
+        return saved
+    return uuid.uuid4().hex
 
 
 def _question_for(concept, language):

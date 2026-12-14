@@ -1,5 +1,15 @@
 __pycache__/
 *.pyc
+.venv/
 app/.venv/
+# Never commit a real environment file or a database.
+.env
+.env.*
+*.sqlite3
 app/db.sqlite3
 app/staticfiles/
+staticfiles/
+# Local notes, screenshots and scratch work stay off the repo.
+artifacts/
+tmp/
+.DS_Store
