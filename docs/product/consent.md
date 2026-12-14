@@ -1,8 +1,9 @@
 # Consent text for the pilot
 
 Plain words, one page, read aloud before the first session. A learner who says
-no still uses the app; only the record and the questions stop. Replace the two
-fields marked **to fill in** before use.
+no still uses the app; only the record and the questions stop. The contact
+line names the pilot team and the address that takes deletion requests; change
+it before the first session if a different person answers.
 
 ---
 
@@ -53,8 +54,8 @@ you said, we ask you first, and you can say no.
 - You can ask us to delete your answers. We delete them and the session notes
   within seven days, and you stay in the pilot if you want to.
 
-**Contact.** **to fill in: name** — **to fill in: email**. Ask for the deletion
-or ask any question about the data at this address.
+**Contact.** The Whyline pilot team — brevilolabs@gmail.com. Ask for the
+deletion or ask any question about the data at this address.
 
 **Your answer.** Say yes, no or "I want to think about it". A no changes
 nothing else: you can still use the app.
