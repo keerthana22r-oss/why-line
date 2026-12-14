@@ -4,6 +4,7 @@ the production process must serve its own static files.
 Each test starts a fresh process, because settings are read once at import.
 """
 
+import json
 import os
 import pathlib
 import subprocess
@@ -48,12 +49,38 @@ def run_check(overrides: dict) -> subprocess.CompletedProcess:
     return run_manage(overrides, "check", "--deploy")
 
 
-def marked(stdout: str) -> list[str]:
-    return [
-        line.split("MARK", 1)[1].strip()
-        for line in stdout.splitlines()
-        if "MARK" in line
-    ]
+SETTINGS_MARK = "SETTINGS_JSON "
+
+
+def read_settings(env: dict, *expressions: str) -> list:
+    """Read settings in a fresh process, without `manage.py shell`.
+
+    `shell` prints an autoload notice, and its wording changes between Django
+    versions, so the values come back as one JSON line on stdout instead. Any
+    other line a startup step prints is ignored.
+    """
+    script = (
+        "import json, os\n"
+        "os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'whyline.settings')\n"
+        "import django\n"
+        "django.setup()\n"
+        "from django.conf import settings as s\n"
+        f"values = [{', '.join(expressions)}]\n"
+        f"print({SETTINGS_MARK!r} + json.dumps(values))\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=APP_DIR,
+        env=clean_env(env),
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise AssertionError(result.stdout + result.stderr)
+    for line in result.stdout.splitlines():
+        if line.startswith(SETTINGS_MARK):
+            return json.loads(line[len(SETTINGS_MARK):])
+    raise AssertionError(f"no settings value in: {result.stdout}{result.stderr}")
 
 
 class DeployCheckTests(SimpleTestCase):
@@ -90,19 +117,15 @@ class DeployCheckTests(SimpleTestCase):
             self.assertTrue(list(pathlib.Path(root).glob("tokens.*.css")))
 
     def test_production_settings_name_the_static_middleware_and_storage(self):
-        # `shell` also prints an import notice, so the answer carries a marker.
-        read = (
-            "from django.conf import settings as s; "
-            "print('MARK', s.STORAGES['staticfiles']['BACKEND']); "
-            "print('MARK', 'whitenoise.middleware.WhiteNoiseMiddleware' in s.MIDDLEWARE)"
-        )
-        result = run_manage(PRODUCTION, "shell", "-c", read)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(
-            marked(result.stdout),
+            read_settings(
+                PRODUCTION,
+                "s.STORAGES['staticfiles']['BACKEND']",
+                "'whitenoise.middleware.WhiteNoiseMiddleware' in s.MIDDLEWARE",
+            ),
             [
                 "whitenoise.storage.CompressedManifestStaticFilesStorage",
-                "True",
+                True,
             ],
         )
 
@@ -118,24 +141,18 @@ class DeployCheckTests(SimpleTestCase):
         result = run_check(env)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-        read = (
-            "from django.conf import settings as s; "
-            "print('MARK', s.ALLOWED_HOSTS); print('MARK', s.CSRF_TRUSTED_ORIGINS)"
-        )
-        result = run_manage(env, "shell", "-c", read)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(
-            marked(result.stdout),
-            ["['whyline.onrender.com']", "['https://whyline.onrender.com']"],
+            read_settings(env, "s.ALLOWED_HOSTS", "s.CSRF_TRUSTED_ORIGINS"),
+            [["whyline.onrender.com"], ["https://whyline.onrender.com"]],
         )
 
     def test_the_database_path_comes_from_the_environment(self):
-        read = "from django.conf import settings as s; print('MARK', s.DATABASES['default']['NAME'])"
         env = dict(PRODUCTION)
         env["WHYLINE_DB_PATH"] = "/var/data/whyline.sqlite3"
-        result = run_manage(env, "shell", "-c", read)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(marked(result.stdout), ["/var/data/whyline.sqlite3"])
+        self.assertEqual(
+            read_settings(env, "str(s.DATABASES['default']['NAME'])"),
+            ["/var/data/whyline.sqlite3"],
+        )
 
     def test_the_blueprint_matches_the_app(self):
         # A guard against drift: the Blueprint's start command must exist, and
@@ -158,13 +175,10 @@ class DeployCheckTests(SimpleTestCase):
         )
 
     def test_development_keeps_the_plain_static_storage(self):
-        read = (
-            "from django.conf import settings as s; "
-            "print('MARK', s.STORAGES['staticfiles']['BACKEND'])"
-        )
-        result = run_manage({"WHYLINE_DEBUG": "1"}, "shell", "-c", read)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(
-            marked(result.stdout),
+            read_settings(
+                {"WHYLINE_DEBUG": "1"},
+                "s.STORAGES['staticfiles']['BACKEND']",
+            ),
             ["django.contrib.staticfiles.storage.StaticFilesStorage"],
         )
