@@ -1,4 +1,4 @@
-"""One Django process, SQLite, DRF and the catalog app.
+"""One Django process, one database, DRF and the catalog app.
 
 Development needs no setup: DEBUG is on and a throwaway key is used. A real
 deployment sets these environment variables, and the module refuses to start
@@ -12,7 +12,12 @@ when the secret or the hosts are missing:
     WHYLINE_HSTS_SECONDS=3600                              # optional
     WHYLINE_HSTS_PRELOAD=0                                 # optional, on by default
     WHYLINE_STATIC_ROOT=/app/app/staticfiles               # optional
-    WHYLINE_DB_PATH=/var/data/whyline.sqlite3              # optional
+    WHYLINE_DB_PATH=/var/data/whyline.sqlite3              # optional, SQLite
+    WHYLINE_DATABASE_URL=postgresql://user:pw@host/db      # optional, Postgres
+
+A host whose free plan keeps no local files uses WHYLINE_DATABASE_URL, which
+replaces the SQLite file. Without it the app uses the file, so development and
+the Docker image need no database server.
 
 On Render, RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL fill the host list
 and the CSRF origins, so the Blueprint does not name a domain.
@@ -26,6 +31,7 @@ with `deploy/start.sh`.
 
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -131,14 +137,44 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "whyline.wsgi.application"
 
-# A host puts the database on its persistent disk; development keeps it next to
-# the code. One file, so the pilot needs no database server.
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": Path(os.environ.get("WHYLINE_DB_PATH") or BASE_DIR / "db.sqlite3"),
+def _database() -> dict:
+    """The one database: a Postgres URL if the host gives one, else SQLite.
+
+    A free host keeps no local files, so a free host sets WHYLINE_DATABASE_URL.
+    Development and the Docker image keep the file next to the code, so neither
+    needs a database server. The URL keeps its query: Neon writes
+    `?sslmode=require` there, and that is what the connection needs.
+    """
+    url = os.environ.get("WHYLINE_DATABASE_URL", "").strip()
+    if not url:
+        return {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": Path(os.environ.get("WHYLINE_DB_PATH") or BASE_DIR / "db.sqlite3"),
+        }
+
+    parsed = urlparse(url)
+    if parsed.scheme not in {"postgres", "postgresql"} or not parsed.path.strip("/"):
+        # No password or host in the message: it may be shown in a build log.
+        raise ImproperlyConfigured(
+            "WHYLINE_DATABASE_URL must look like postgresql://user:password@host/db."
+        )
+    options = {key: values[-1] for key, values in parse_qs(parsed.query).items()}
+    return {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": parsed.path.strip("/"),
+        "USER": unquote(parsed.username or ""),
+        "PASSWORD": unquote(parsed.password or ""),
+        "HOST": parsed.hostname or "",
+        "PORT": str(parsed.port or ""),
+        "OPTIONS": options,
+        # A free database may sleep after a few idle minutes. A short reuse and
+        # a health check drop a connection the server already closed.
+        "CONN_MAX_AGE": 60,
+        "CONN_HEALTH_CHECKS": True,
     }
-}
+
+
+DATABASES = {"default": _database()}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

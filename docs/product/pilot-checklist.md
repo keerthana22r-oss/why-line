@@ -12,12 +12,12 @@ opinion.
 | Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
 | Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 77 tests, all pass | Done |
+| App tests | `manage.py test catalog` — 79 tests, all pass | Done |
 | Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
 | Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
 | Static files in production | the app serves its own hashed static files with no second web server (`catalog/test_deploy.py`) | Done: 175 files collected, 4 fetched with 200 in the production run ([deploy-run.md](deploy-run.md)) |
-| Render config | `render.yaml` matches the app: start command, plan, disk, secret ([deploy-render.md](deploy-render.md)) | Done, and a test fails when the two drift (`catalog/test_deploy.py`) |
-| Saved answers survive a restart | import the content again; the answers and mastery states stay | Done: [deploy-render.md](deploy-render.md) records the check, and `catalog/tests.py` holds it |
+| Render config | `render.yaml` matches the app: start command, free plan, secret, database URL ([deploy-render.md](deploy-render.md)) | Done, and a test fails when the two drift (`catalog/test_deploy.py`) |
+| Saved answers survive a restart | import the content again; the answers and mastery states stay | Done: [deploy-render.md](deploy-render.md) records the check, and `catalog/tests.py` holds it. The host keeps no local files, so the data lives in a free Postgres outside the service |
 | Answer log | one `answer ...` line per saved answer, and none for a rejected submit (`catalog/test_answer_log.py`) | Done: 5 tests |
 | Pages over https on a real host | the host's public URL answers `GET /` with 200, and http redirects to https ([deploy-run.md](deploy-run.md)) | Not done: needs the repo on a Git provider and a Render account |
 | Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 14 pages |
@@ -30,9 +30,11 @@ opinion.
 
 ## 2. Pilot deploy
 
-- The host is Render: [render.yaml](../../render.yaml) builds one service with
-  a disk, a generated secret and production settings, and the app takes the host
-  list from Render's own variables. The steps and the open points are in
+- The host is Render's free plan: [render.yaml](../../render.yaml) builds one
+  service with a generated secret and production settings, and the app takes the
+  host list from Render's own variables. It costs nothing. A free service keeps
+  no local files, so the database is a free Neon Postgres, named by
+  `WHYLINE_DATABASE_URL`. The steps and the open points are in
   [deploy-render.md](deploy-render.md).
 - Static files need no second web server: `deploy/start.sh` runs
   `collectstatic` and the app serves the hashed files through WhiteNoise
@@ -40,8 +42,10 @@ opinion.
   `migrate` and `import_content` before it starts gunicorn. See
   [deploy-run.md](deploy-run.md) for the local production run and its results.
 - A host takes either that script or the [Dockerfile](../../Dockerfile).
-- Keep SQLite for the pilot: decisions.md #5 keeps it private and small; move
-  to Postgres only after it.
+- SQLite stays the default off the host: development, the Docker image and the
+  content tests need no database server. The host sets `WHYLINE_DATABASE_URL`
+  (a free Neon Postgres), because a free service keeps no files of its own. The
+  schema is the same either way; decisions.md #5 keeps the pilot small.
 - Log one line per answer, so the pre/post result can be joined to mastery.
   Each saved answer writes one line through the `whyline.answers` logger
   (`catalog/answer_log.py`), which the `LOGGING` setting sends to the host log:
@@ -79,7 +83,7 @@ Each item is done when its evidence exists, as in the table above.
 | Item | Why it matters | Done when |
 |---|---|---|
 | Copy edit of all six classes with one outside reader | the tutor voice is the product | the reader's notes are closed, lint still 0/0 |
-| Push the repo, apply the Blueprint, first deploy | M6 deploy gate | the [deploy-run.md](deploy-run.md) table passes against the public https URL; the Render config, the static serving, the restart check and the local production run are done |
+| Apply the Blueprint with the free database, first deploy | M6 deploy gate | the [deploy-run.md](deploy-run.md) table passes against the public https URL; the Render config, the static serving, the restart check and the local production run are done. The repo is pushed |
 | Pilot run and report | M6 | the report answers the success signal |
 
 A full spaced-repetition model, accounts, Postgres and more languages are

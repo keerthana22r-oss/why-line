@@ -152,7 +152,8 @@ refuses to start if the secret or the host list is missing:
 | `WHYLINE_HSTS_SECONDS` | `3600` when not debug | `0` in development |
 | `WHYLINE_HSTS_PRELOAD` | on when not debug | Only adds the header, not a browser submission |
 | `WHYLINE_STATIC_ROOT` | `app/staticfiles` | Where `collectstatic` writes |
-| `WHYLINE_DB_PATH` | `app/db.sqlite3` | The SQLite file; a host puts it on its disk |
+| `WHYLINE_DB_PATH` | `app/db.sqlite3` | The SQLite file, when no database URL is set |
+| `WHYLINE_DATABASE_URL` | unset | A `postgresql://…` URL; replaces the SQLite file |
 | `WHYLINE_PORT` | `8000` | The port gunicorn listens on |
 | `WHYLINE_WORKERS` | `2` | gunicorn worker count |
 
@@ -172,16 +173,19 @@ cache time, so a release cannot serve a stale stylesheet. Development keeps the
 plain storage and reads the files where they sit. A container host can use the
 [Dockerfile](../Dockerfile) instead; it runs the same script.
 
-No second web server, no Postgres, no CDN. The local production run and its
-results are in [deploy-run.md](../docs/product/deploy-run.md).
+No second web server and no CDN. The database is the SQLite file unless
+`WHYLINE_DATABASE_URL` names a Postgres, which the free host needs because it
+keeps no local files. The local production run and its results are in
+[deploy-run.md](../docs/product/deploy-run.md).
 
 ### Render
 
-[render.yaml](../render.yaml) is the host config: one paid web service, a 1 GB
-disk at `/var/data` for the database, a generated secret and `WHYLINE_DEBUG=0`.
-Render sets `RENDER_EXTERNAL_HOSTNAME` and `RENDER_EXTERNAL_URL`, and the app
-fills the host list and the CSRF origins from them, so the file names no domain.
-The start, cost, limits and the remaining account steps are in
+[render.yaml](../render.yaml) is the host config: one free web service, a
+generated secret, `WHYLINE_DEBUG=0` and `WHYLINE_DATABASE_URL` typed into the
+dashboard. A free service keeps no local files, so the database is a free Neon
+Postgres; Render sets `RENDER_EXTERNAL_HOSTNAME` and `RENDER_EXTERNAL_URL`, and
+the app fills the host list and the CSRF origins from them, so the file names no
+domain. The start, the free limits and the account steps are in
 [deploy-render.md](../docs/product/deploy-render.md).
 
 A restart imports the content again. A question keeps its row across that

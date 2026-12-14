@@ -155,24 +155,57 @@ class DeployCheckTests(SimpleTestCase):
         )
 
     def test_the_blueprint_matches_the_app(self):
-        # A guard against drift: the Blueprint's start command must exist, and
-        # the database must sit on the disk the Blueprint mounts.
+        # A guard against drift: the Blueprint's start command must exist, and a
+        # free service must not keep the database as a file on itself.
         blueprint = pathlib.Path(APP_DIR.parent / "render.yaml")
         spec = yaml.safe_load(blueprint.read_text())
         (service,) = spec["services"]
         self.assertEqual(service["type"], "web")
         self.assertEqual(service["runtime"], "python")
+        self.assertEqual(service["plan"], "free")
+        self.assertNotIn("disk", service)
 
         script = service["startCommand"].split()[-1]
         self.assertTrue((APP_DIR.parent / script).exists(), script)
 
-        env = {item["key"]: item.get("value") for item in service["envVars"]}
-        self.assertEqual(env["WHYLINE_DEBUG"], "0")
-        self.assertIn("WHYLINE_SECRET_KEY", [item["key"] for item in service["envVars"]])
-        mount = service["disk"]["mountPath"].rstrip("/")
-        self.assertTrue(
-            env["WHYLINE_DB_PATH"].startswith(mount + "/"), env["WHYLINE_DB_PATH"]
+        by_key = {item["key"]: item for item in service["envVars"]}
+        self.assertEqual(by_key["WHYLINE_DEBUG"]["value"], "0")
+        self.assertIn("WHYLINE_SECRET_KEY", by_key)
+        # A free service loses every local file, so no SQLite path, and the
+        # database URL is typed into the dashboard, not read from the repo.
+        self.assertNotIn("WHYLINE_DB_PATH", by_key)
+        self.assertFalse(by_key["WHYLINE_DATABASE_URL"].get("sync", True))
+
+    def test_a_database_url_names_a_postgres_database(self):
+        env = dict(PRODUCTION)
+        env["WHYLINE_DATABASE_URL"] = (
+            "postgresql://learner:pw@ep-cool-1.eu-central-1.aws.neon.tech/whyline"
+            "?sslmode=require"
         )
+        self.assertEqual(
+            read_settings(
+                env,
+                "s.DATABASES['default']['ENGINE']",
+                "s.DATABASES['default']['NAME']",
+                "s.DATABASES['default']['USER']",
+                "s.DATABASES['default']['HOST']",
+                "s.DATABASES['default']['OPTIONS']",
+            ),
+            [
+                "django.db.backends.postgresql",
+                "whyline",
+                "learner",
+                "ep-cool-1.eu-central-1.aws.neon.tech",
+                {"sslmode": "require"},
+            ],
+        )
+
+    def test_a_bad_database_url_stops_the_process(self):
+        env = dict(PRODUCTION)
+        env["WHYLINE_DATABASE_URL"] = "mysql://learner:pw@host/whyline"
+        with self.assertRaises(AssertionError) as raised:
+            read_settings(env, "s.DATABASES['default']['ENGINE']")
+        self.assertIn("WHYLINE_DATABASE_URL", str(raised.exception))
 
     def test_development_keeps_the_plain_static_storage(self):
         self.assertEqual(

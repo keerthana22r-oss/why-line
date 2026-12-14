@@ -4,38 +4,35 @@
 # Render reads this file and builds the service below. See
 # docs/product/deploy-render.md for the steps and what is not covered.
 #
-# The plan is paid on purpose: a persistent disk needs paid compute, and the
-# free plan also spins the service down after 15 idle minutes. The disk holds
-# the SQLite file, so answers and mastery survive a deploy.
+# The plan is free, so the pilot costs nothing. Two limits shape the file:
+#   - A free service spins down after 15 idle minutes and takes about a minute
+#     to wake up.
+#   - A free service keeps no local files: everything it writes is lost on a
+#     restart, a deploy or a spin-down. A persistent disk needs paid compute.
+# So the database is not a file in the service. It is a free Postgres elsewhere
+# (Neon), and the service reads its address from WHYLINE_DATABASE_URL. Render's
+# own free Postgres is not used: it expires 30 days after creation.
 services:
   - type: web
     name: whyline
     runtime: python
-    plan: 0.5c-512mb
+    plan: free
     # Fixed for the life of the service. Change it here before the first deploy.
     region: frankfurt
     buildCommand: pip install -r app/requirements.txt
     # Migrate, import the content, collect the static files, then gunicorn.
-    # These run at start, not in a pre-deploy command: Render does not mount the
-    # disk for a pre-deploy command.
     startCommand: sh app/deploy/start.sh
     healthCheckPath: /
-    # A deploy stops the old instance first, because of the disk. Keep a deploy
-    # deliberate, not on every push.
+    # Keep a deploy deliberate, not on every push.
     autoDeployTrigger: 'off'
     envVars:
       - key: WHYLINE_DEBUG
         value: '0'
       - key: WHYLINE_SECRET_KEY
         generateValue: true
-      # Render fills the host list and the CSRF origins from
-      # RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL, so no domain is named
-      # here. Set WHYLINE_ALLOWED_HOSTS only for a custom domain.
-      - key: WHYLINE_DB_PATH
-        value: /var/data/whyline.sqlite3
+      # Render asks for this value when it applies the Blueprint. Paste the
+      # Postgres URL there; it is never in the repository.
+      - key: WHYLINE_DATABASE_URL
+        sync: false
       - key: WHYLINE_WORKERS
         value: '2'
-    disk:
-      name: whyline-data
-      mountPath: /var/data
-      sizeGB: 1

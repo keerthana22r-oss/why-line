@@ -13,7 +13,7 @@ header.
 | Static files served by the app, with a content hash in each name | `WhiteNoiseMiddleware` and `whitenoise.storage.CompressedManifestStaticFilesStorage` in [app/whyline/settings.py](../../app/whyline/settings.py) |
 | A writable static folder for the host | `WHYLINE_STATIC_ROOT` (default `app/staticfiles`) |
 | Container recipe | [Dockerfile](../../Dockerfile) and [.dockerignore](../../.dockerignore) |
-| The checks that keep it true | `catalog/test_deploy.py` (6 tests) |
+| The checks that keep it true | `catalog/test_deploy.py` (11 tests) |
 
 The two new packages are pinned in `app/requirements.txt`: `gunicorn==27.0.1`
 and `whitenoise==6.12.0`.
@@ -63,8 +63,9 @@ serve an old stylesheet from a cache.
   behave as in the table.
 - **Duration.** The run lasted minutes. Battery, memory and disk growth over a
   week of pilot use are unmeasured.
-- **One instance only.** SQLite and the local static folder both assume one
-  running process group, as decisions.md #5 allows for the pilot.
+- **One instance only.** The SQLite file, the local static folder and the free
+  database all assume one running process group, as decisions.md #5 allows for
+  the pilot.
 
 ## What a host must do (not done)
 
@@ -73,9 +74,10 @@ steps. In short:
 
 1. Push the repo to a Git provider the host can read.
 2. Apply [render.yaml](../../render.yaml). It sets `WHYLINE_DEBUG=0`, generates
-   the secret, mounts a disk at `/var/data`, puts the database there and runs
-   `deploy/start.sh`. The host list and the CSRF origins come from Render's own
-   variables.
+   the secret and runs `deploy/start.sh` on the free plan. A free service keeps
+   no local files, so the database is a free Neon Postgres and the Postgres URL
+   is pasted into the dashboard as `WHYLINE_DATABASE_URL`. The host list and the
+   CSRF origins come from Render's own variables.
 3. Run this file's table again against the public URL and check the log line,
    then mark the gate in [pilot-checklist.md](pilot-checklist.md) as done.
    [deploy-render.md](deploy-render.md) step 4 holds the commands for the table,

@@ -3,3 +3,4 @@ djangorestframework==3.18.3
 PyYAML==6.0.4
 gunicorn==27.0.1
 whitenoise==6.12.0
+psycopg[binary]==3.3.10
