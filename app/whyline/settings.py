@@ -11,8 +11,13 @@ when the secret or the hosts are missing:
     WHYLINE_SSL_REDIRECT=1                                 # optional, on by default
     WHYLINE_HSTS_SECONDS=3600                              # optional
     WHYLINE_HSTS_PRELOAD=0                                 # optional, on by default
+    WHYLINE_STATIC_ROOT=/app/app/staticfiles               # optional
 
 `python manage.py check --deploy` must pass with that environment set.
+
+Production also serves its own static files through WhiteNoise, so no second
+web server is needed: run `collectstatic` once per release, then start gunicorn
+with `deploy/start.sh`.
 """
 
 import os
@@ -82,6 +87,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Serves the collected static files from the app itself, so one process
+    # behind the host's proxy is enough. It sits after SecurityMiddleware.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -124,7 +132,21 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+# A host may put the collected files on a writable volume.
+STATIC_ROOT = Path(os.environ.get("WHYLINE_STATIC_ROOT") or BASE_DIR / "staticfiles")
+# Development reads the files where they sit, so a change shows at once.
+# Production serves the collected copies, with a content hash in each name and
+# a long cache time; `collectstatic` must run before the app starts.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        )
+    },
+}
 # The generated tokens and the prototype stylesheet are the design system.
 # Serving them here keeps one palette; the app adds no colour of its own.
 STATICFILES_DIRS = [REPO / "prototype" / "assets"]

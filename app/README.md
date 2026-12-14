@@ -151,10 +151,28 @@ refuses to start if the secret or the host list is missing:
 | `WHYLINE_SSL_REDIRECT` | on when not debug | Sends http to https; TLS ends at the proxy |
 | `WHYLINE_HSTS_SECONDS` | `3600` when not debug | `0` in development |
 | `WHYLINE_HSTS_PRELOAD` | on when not debug | Only adds the header, not a browser submission |
+| `WHYLINE_STATIC_ROOT` | `app/staticfiles` | Where `collectstatic` writes |
+| `WHYLINE_PORT` | `8000` | The port gunicorn listens on |
+| `WHYLINE_WORKERS` | `2` | gunicorn worker count |
 
 With `WHYLINE_DEBUG=0`, secure cookies and the forwarded-proto header are on.
-`manage.py check --deploy` passes with a long secret and a real host, and three
-tests run that check in a fresh process.
+`manage.py check --deploy` passes with a long secret and a real host, and six
+tests run the settings in a fresh process.
+
+### Start it on a host
+
+```bash
+sh deploy/start.sh     # migrate, import_content, collectstatic, gunicorn
+```
+
+One process serves the app and its static files: `WhiteNoiseMiddleware` answers
+`/static/`, and in production the file names carry a content hash with a long
+cache time, so a release cannot serve a stale stylesheet. Development keeps the
+plain storage and reads the files where they sit. A container host can use the
+[Dockerfile](../Dockerfile) instead; it runs the same script.
+
+No second web server, no Postgres, no CDN. The local production run and its
+results are in [deploy-run.md](../docs/product/deploy-run.md).
 
 ## Not built yet (on purpose)
 
@@ -162,14 +180,16 @@ tests run that check in a fresh process.
 - Only two adapters (Python, JavaScript); every other language gets the labelled
   Python trace.
 - The review queue uses a simple date rule, not a full spaced-repetition model.
-- No deploy config for a specific host, and no Postgres yet.
+- No deployment to a public host yet: the start script, the container recipe and
+the static serving are tested locally, but no domain serves the pilot.
+- No Postgres yet.
 
 ## Checks run
 
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py import_content          # 42 languages, 6 concepts, 102 variants, 30 questions, 120 options
-.venv/bin/python manage.py test catalog            # 64 tests: content, class check, hints, lab, progress, export, pages, deploy
+.venv/bin/python manage.py test catalog            # 67 tests: content, class check, hints, lab, progress, export, pages, deploy
 .venv/bin/python manage.py build_curriculum --check
 ```
 
@@ -183,7 +203,8 @@ every one of the 22 language checks. The lab tests cover the link, the current
 line, values, output, step clamping, the JavaScript adapter, the fallback and a
 class with no lab, for each of the six labs. The deploy tests start
 `check --deploy` in a new process with production variables, and with each
-required variable removed. The progress tests cover an empty history, a wrong answer in
+required variable removed, plus `collectstatic` into a temporary folder and
+the static backend in both modes. The progress tests cover an empty history, a wrong answer in
 the queue, a correct answer due later, mastery turning solid, and a blocked
 prerequisite. The page tests cover one `h1`, the landmarks, the skip link and a focusable
 named code block on every page, and the focus target after each of the three

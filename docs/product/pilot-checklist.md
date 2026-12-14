@@ -12,9 +12,11 @@ opinion.
 | Content lint | `manage.py lint_content` — 0 errors, 0 warnings | Done: 6 concepts, 42 languages, 102 variants, 30 questions, 120 options |
 | Content round trip | import, lint and export leave `content/` byte-identical (`catalog/tests.py`) | Done |
 | Prototype | `node scripts/check_prototype.js` — `PROTOTYPE_OK` | Done |
-| App tests | `manage.py test catalog` — 64 tests, all pass | Done |
+| App tests | `manage.py test catalog` — 67 tests, all pass | Done |
 | Deploy settings | `manage.py check --deploy` with `WHYLINE_DEBUG=0` — no warnings (`catalog/test_deploy.py`) | Done |
 | Secret and hosts from the environment | the app refuses to start when either is missing (`catalog/test_deploy.py`) | Done |
+| Static files in production | the app serves its own hashed static files with no second web server (`catalog/test_deploy.py`) | Done: 175 files collected, 4 fetched with 200 in the production run ([deploy-run.md](deploy-run.md)) |
+| Pages over https on a real host | the host's public URL answers `GET /` with 200, and http redirects to https ([deploy-run.md](deploy-run.md)) | Not done: the production run is local, and no host account exists |
 | Skip link and landmarks | every page has "Skip to content", one `h1`, `header`/`main`/`footer` (`catalog/test_pages.py`) | Done: 14 pages |
 | Keyboard-only completion | `Tab` through every page; focus follows the hint, the feedback and the lab step ([keyboard-pass.md](keyboard-pass.md)) | Done, and the five problems it found are fixed |
 | axe scan | no serious or critical findings on every page ([axe-scan.md](axe-scan.md)) | Done: 0 violations on 14 pages and the three moved states; one serious finding fixed |
@@ -27,10 +29,12 @@ opinion.
 
 - Host the app with a real secret, host list, CSRF origins and HTTPS redirect;
   the variable table is in [app/README.md](../../app/README.md).
-- Serve static files with a web server. `collectstatic` writes to
-  `app/staticfiles` (`STATIC_ROOT` in `app/whyline/settings.py`); no host
-  config serves that folder yet.
-- Run `migrate` and `import_content` on first boot.
+- Static files need no second web server: `deploy/start.sh` runs
+  `collectstatic` and the app serves the hashed files through WhiteNoise
+  (`WHYLINE_STATIC_ROOT`, default `app/staticfiles`). The same script runs
+  `migrate` and `import_content` before it starts gunicorn. See
+  [deploy-run.md](deploy-run.md) for the local production run and its results.
+- A host takes either that script or the [Dockerfile](../../Dockerfile).
 - Keep SQLite for the pilot: decisions.md #5 keeps it private and small; move
   to Postgres only after it.
 - Log one line per answer, so the pre/post result can be joined to mastery.
@@ -63,7 +67,7 @@ Each item is done when its evidence exists, as in the table above.
 | Item | Why it matters | Done when |
 |---|---|---|
 | Copy edit of all six classes with one outside reader | the tutor voice is the product | the reader's notes are closed, lint still 0/0 |
-| Host config, static files, first deploy | M6 deploy gate | `check --deploy` clean on the host, pages load over https |
+| First deploy on a real host | M6 deploy gate | the [deploy-run.md](deploy-run.md) table passes against the public https URL; the config, the static serving and the local production run are done |
 | Consent: the two contact fields | the pilot cannot start without a way to ask for deletion | [consent.md](consent.md) names a person and an address |
 | Pilot run and report | M6 | the report answers the success signal |
 
